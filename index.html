@@ -64,7 +64,7 @@ nav.main a[aria-current=page]{background:rgba(188,214,127,.18);color:var(--sage)
 
 /* hero */
 .hero{position:relative;isolation:isolate;padding-top:118px;padding-bottom:44px}
-.hero::before{content:"";position:absolute;z-index:-2;inset:0 0 -60px 0;background:url(images/scene/river.jpg) center 35%/cover no-repeat;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.hero::before{content:"";position:absolute;z-index:-2;inset:0 0 -60px 0;background:url(images/scene/tackle.jpg) center 35%/cover no-repeat;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
 .hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(3,24,20,.76),rgba(3,24,20,.38) 34%,transparent 52%);-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px) 118px;gap:28px;align-items:center}
 .hero h1{font-size:clamp(58px,8.4vw,108px);font-weight:600;line-height:.98;text-shadow:0 6px 28px rgba(0,0,0,.45)}
@@ -117,6 +117,20 @@ nav.main a[aria-current=page]{background:rgba(188,214,127,.18);color:var(--sage)
 .values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:12px 8px}
 .values div{display:flex;gap:12px;align-items:center;font-family:var(--display);text-transform:uppercase;font-size:17px;line-height:1.15;letter-spacing:.03em}
 .values svg{font-size:30px}
+
+/* main product display */
+.show .pills{justify-content:center;margin-bottom:18px}
+.show-grid{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:14px}
+.show-item{display:flex;flex-direction:column;gap:7px;padding:10px;border-radius:16px;border:1px solid var(--hair);background:linear-gradient(150deg,rgba(20,86,72,.9),rgba(6,46,40,.94))}
+.show-item .pic{display:block;width:100%;aspect-ratio:1;background:#fff;border-radius:12px;overflow:hidden}
+.show-item .pic img{width:100%;height:100%;object-fit:contain;transition:transform .3s}
+.show-item .pic:hover img{transform:scale(1.04)}
+.show-item.main{grid-row:span 2;padding:14px}
+.show-item.main .pic{aspect-ratio:auto;flex:1 1 0;min-height:320px;position:relative}
+.show-item.main .pic img{position:absolute;inset:0;padding:12px}
+.show-item.main .name{font-size:18px;min-height:0}
+.show-item .btn{margin-top:auto}
+.show .more{margin-top:18px}
 
 /* inner pages */
 .page{padding-top:104px;min-height:70vh}
@@ -204,6 +218,9 @@ textarea.field{resize:vertical}
   .rail{display:grid;grid-template-columns:repeat(3,1fr)}
   .rail li+li{border-top:0;border-left:1px solid var(--hair)}
   .trio,.brands,.two{grid-template-columns:minmax(0,1fr)}
+  .show-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .show-item.main{grid-row:auto;grid-column:1/-1}
+  .show-item.main .pic{aspect-ratio:1;flex:none;min-height:0}
   .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cat:nth-child(n){border-left:1px solid var(--hair)}
   .cat:nth-child(2n+1){border-left:0}
@@ -222,6 +239,10 @@ textarea.field{resize:vertical}
   .card .btn{font-size:14px;padding:6px 8px}
   .view{grid-template-columns:1fr}
   .panel{padding:22px 14px}
+  .show-item{padding:8px}
+  .show-item .btn{font-size:14px;padding:6px 8px}
+  .values div{min-width:0;font-size:15px;gap:8px}
+  .values span{min-width:0;overflow-wrap:anywhere}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -277,6 +298,14 @@ textarea.field{resize:vertical}
   </div>
 
   <div class="wrap stack">
+    <section class="panel glass show" id="display">
+      <h2 class="head" data-i18n="disp_title">Gear on display</h2>
+      <div class="rule"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z" /> <path d="M18 12v.5" /> <path d="M16 17.93a9.77 9.77 0 0 1 0-11.86" /> <path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33" /> <path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4" /> <path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98" /></svg></div>
+      <div class="pills" id="dtabs" role="group" aria-label="Product category"></div>
+      <div class="show-grid" id="dgrid"></div>
+      <div class="more"><a class="btn go sm" href="#shop" id="dall" data-cat="reels"></a></div>
+    </section>
+
     <section class="panel glass" id="categories">
       <h2 class="head" data-i18n="cats_title">Gear by category</h2>
       <div class="rule"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z" /> <path d="M18 12v.5" /> <path d="M16 17.93a9.77 9.77 0 0 1 0-11.86" /> <path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33" /> <path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4" /> <path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98" /></svg></div>
@@ -407,7 +436,7 @@ const WHATSAPP_NUMBER = "601145349983";
 /* [id, category, brand, name, photo file]. To remove or add a product, edit this list. */
 const PRODUCTS = [[1,"squid","Duel","EZ-Slim Cloth 70mm/80mm A1867/A1626 Squid Hook Candat Sotong Squid Bait","001-duel-ez-slim-cloth-70mm-80mm-a1867-a1626-squid.jpg"],
 [2,"rods","Santec","Maxxim Pole Prawn Fishing","002-santec-maxxim-pole-prawn-fishing.jpg"],
-[3,"terminal","Santec","Big Net With Spring / Double Big Net With Spring Matabom Fishing Net","003-santec-big-net-with-spring-double-big-net-with.jpg"],
+[3,"nets","Santec","Big Net With Spring / Double Big Net With Spring Matabom Fishing Net","003-santec-big-net-with-spring-double-big-net-with.jpg"],
 [4,"hooks","The Anglar","Galah Hooks w/Counterbalance Sinker - 1.6g/1.7g/1.8g/1.9g (Stand Type 4227/Lean Type 4226) Prawn Fishing","004-the-anglar-galah-hooks-w-counterbalance-sinker-1.jpg"],
 [5,"lines","Yo-Zuri","H.D.Carbon Fluorocarbon 100% Leader CL / DP Leader Line 30yds (28m) /100yds (92m)","005-yozuri-h-d-carbon-fluorocarbon-100-leader-cl-dp.jpg"],
 [6,"rods","Santec","Udang Sifu 2 Section Prawn Solid Spinning Rod","006-santec-udang-sifu-2-section-prawn-solid-spinning.jpg"],
@@ -508,7 +537,7 @@ const PRODUCTS = [[1,"squid","Duel","EZ-Slim Cloth 70mm/80mm A1867/A1626 Squid H
 [101,"hooks","Hinotsu","Titan Kevlar 7X7 Wire Assist Jigging Line","101-hinotsu-titan-kevlar-7x7-wire-assist-jigging-line.jpg"],
 [102,"squid","Santec","Twist Squid Jig Cloth 80g/120g Candat Sotong Squid Bait","102-santec-twist-squid-jig-cloth-80g-120g-candat.jpg"],
 [103,"rods","Santec","Drastic 1 Section Boat Spinning Rod","103-santec-drastic-1-section-boat-spinning-rod.jpg"],
-[104,"terminal","Santec","Nylon Bag Jaring Net","104-santec-nylon-bag-jaring-net.jpg"],
+[104,"nets","Santec","Nylon Bag Jaring Net","104-santec-nylon-bag-jaring-net.jpg"],
 [105,"squid","Yo-Zuri","Ultra DX 75mm/95mm/110mm - A1873/A1516/A1518/A1519 Squid Jig Candat Sotong Squid Hook Squid Bait","105-yozuri-ultra-dx-75mm-95mm-110mm-a1873-a1516-a1518.jpg"],
 [106,"rods","Santec","Nessy Graphite 2 Section Spinning Fishing Rod","106-santec-nessy-graphite-2-section-spinning-fishing.jpg"],
 [107,"terminal","Santec","CHW Wire Lead Weight Sinker - Batu Ladung - Batu Timah - Fishing Lead","107-santec-chw-wire-lead-weight-sinker-batu-ladung.jpg"],
@@ -536,17 +565,21 @@ const CATS = {
   hooks:    {en:["Hooks","Single, assist and jig heads"],   bm:["Mata kail","Single, assist, jig head"]},
   sabiki:   {en:["Sabiki","Multi-hook bait rigs"],          bm:["Apollo","Perambut sabiki"]},
   terminal: {en:["Terminal","Swivels, sinkers, floats"],    bm:["Aksesori","Kili, ladung, pelampung"]},
-  nets:     {en:["Nets","Keep and bait nets"],              bm:["Jaring","Jaring ikan dan umpan"]}
+  nets:     {en:["Nets & extras","Nets, holders, bait extras"], bm:["Jaring & lain-lain","Jaring, pemegang, umpan"]}
 };
+/* Main display: five clean photos per category (images/display). The first one is shown large. */
+const DISPLAY = { rods:[67,28,114,19,6], reels:[25,65,27,15,115], lines:[43,89,5,88,29], lures:[35,33,34,44,47],
+  softbaits:[53,54,81,118,74], squid:[97,95,96,94,105], hooks:[117,49,51,73,52], sabiki:[85,83,55,82,84],
+  terminal:[107,111,72,8,62], nets:[104,56,3,16,116] };
 const GROUPS = { g1:["rods","reels"], g2:["lures","softbaits","squid","sabiki"], g3:["lines","hooks","terminal","nets"] };
 
-const EN = {add:"Add to list", added:"Added to your list", price:"Price on request", all:"All", allBrands:"All brands", items:"items", item:"item",
+const EN = {viewAll:"View all", askWa:"Ask on WhatsApp", add:"Add to list", added:"Added to your list", price:"Price on request", all:"All", allBrands:"All brands", items:"items", item:"item",
   none:"No gear matches. Try another word or clear the filters.", empty:"Your list is empty.", browse:"Browse gear", yourName:"Your name (optional)",
   prepare:"Prepare message", copy:"Copy message", copied:"Message copied", selectCopy:"Message selected. Copy it now.", openWa:"Open WhatsApp",
   noNumber:"The WhatsApp number is not set yet. Copy the message for now.", msgT:"Your message", back:"Back", remove:"Remove",
   acc:"Account", accD:"Customer accounts are coming soon.", hello:"Hello Kelip Star, please send me the price and stock for:", helloC:"Hello Kelip Star,", name:"Name", phone:"Phone",
   ph_search:"Search by name or brand"};
-const BM_UI = {add:"Tambah ke senarai", added:"Ditambah ke senarai anda", price:"Tanya harga", all:"Semua", allBrands:"Semua jenama", items:"item", item:"item",
+const BM_UI = {viewAll:"Lihat semua", askWa:"Tanya di WhatsApp", disp_title:"Peralatan pameran", add:"Tambah ke senarai", added:"Ditambah ke senarai anda", price:"Tanya harga", all:"Semua", allBrands:"Semua jenama", items:"item", item:"item",
   none:"Tiada barang sepadan. Cuba perkataan lain atau kosongkan tapisan.", empty:"Senarai anda kosong.", browse:"Lihat peralatan", yourName:"Nama anda (pilihan)",
   prepare:"Sediakan mesej", copy:"Salin mesej", copied:"Mesej disalin", selectCopy:"Mesej dipilih. Salin sekarang.", openWa:"Buka WhatsApp",
   noNumber:"Nombor WhatsApp belum ditetapkan. Salin mesej buat masa ini.", msgT:"Mesej anda", back:"Kembali", remove:"Buang",
@@ -595,10 +628,27 @@ function renderHome(){
     const n = PRODUCTS.filter(p => p[1] === k).length;
     return `<a class="cat" href="#shop" data-cat="${k}"><span class="pic"><img src="images/cats/${k}.png" alt=""></span><h3>${catName(k)}</h3><p>${CATS[k][lang][1]}</p><small>${n} ${t("items")}</small></a>`;
   }).join("");
+  renderDisplay();
   const counts = {};
   PRODUCTS.forEach(p => counts[p[2]] = (counts[p[2]] || 0) + 1);
   const blurb = {Santec:["Rods, reels and tackle","Joran, kekili, aksesori"], "Yo-Zuri":["Lures, squid jigs, lines","Gewang, candat, tali"], Duel:["Lures, jigs and lines","Gewang, candat, tali"], Hayabusa:["Sabiki rigs and soft baits","Apollo dan umpan lembut"]};
   $("#circles").innerHTML = Object.keys(blurb).map(b => `<a class="circle" href="#shop" data-brand="${b}"><span class="ring">${counts[b]}</span><b>${b}</b><span>${blurb[b][lang === "bm" ? 1 : 0]}</span></a>`).join("");
+}
+
+/* ---------- main display ---------- */
+let dcat = "reels";
+function renderDisplay(){
+  $("#dtabs").innerHTML = Object.keys(DISPLAY).map(k => `<button type="button" class="pill" data-dcat="${k}" aria-pressed="${dcat === k}">${esc(catName(k))}</button>`).join("");
+  $("#dgrid").innerHTML = DISPLAY[dcat].map((id,i) => { const p = byId.get(id); return `
+    <article class="show-item${i ? "" : " main"}">
+      <button type="button" class="pic" data-view="${id}" aria-label="${esc(p[3])}"><img src="images/display/${String(id).padStart(3,"0")}.webp" alt="" loading="lazy" width="600" height="600"></button>
+      <span class="brand">${esc(p[2])}</span><h3 class="name" style="font-family:var(--body);text-transform:none;letter-spacing:0">${esc(p[3])}</h3>
+      <span class="price">${t("price")}</span>
+      <a class="btn sm${i ? "" : " go"}" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent((lang === "bm" ? "Saya berminat dengan: " : "I am interested in: ") + p[3])}" target="_blank" rel="noopener">${t("askWa")}</a>
+    </article>`; }).join("");
+  const all = $("#dall");
+  all.dataset.cat = dcat;
+  all.textContent = `${t("viewAll")}: ${catName(dcat)} (${PRODUCTS.filter(p => p[1] === dcat).length})`;
 }
 
 /* ---------- shop ---------- */
@@ -695,6 +745,7 @@ document.addEventListener("click", e => {
   else if (d.scroll) { e.preventDefault(); go("home"); document.getElementById(d.scroll).scrollIntoView({block:"start"}); window.scrollBy(0, -96); }
   else if (d.cat || d.brand) { e.preventDefault(); filter = {cat:d.cat || "all", brand:d.brand || "all", q:""}; shown = 24; $("#q").value = ""; renderShop(); go("shop"); }
   else if (el.tagName === "A" && el.getAttribute("href")?.startsWith("#")) { e.preventDefault(); go(el.getAttribute("href").slice(1)); }
+  else if (d.dcat) { dcat = d.dcat; renderDisplay(); $(`[data-dcat="${dcat}"]`).focus(); }
   else if (d.pill) { filter.cat = d.pill; shown = 24; renderShop(); }
   else if (d.view) openView(+d.view);
   else if (d.add) { list[d.add] = (list[d.add] || 0) + 1; save(); toast(t("added")); }
