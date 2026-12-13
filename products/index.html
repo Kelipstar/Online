@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Kelip Star - Product Data Entry</title>
+<style>
+:root{--navy:#1F3864;--navy2:#2E5597;--ink:#1d2433;--muted:#5b6478;--line:#dfe3ec;--bg:#f3f5f9;--card:#fff;--input:#fffbea;--inputline:#e6d9a2;--key:#fff3a6;--keyline:#d9be00;--calc:#f2f3f5;--ok:#2f6f31;--okbg:#e4f2e5;--warn:#a5520a;--warnbg:#fdecd9;--bad:#a01818;--badbg:#fbe0e0;--amber:#6f5400;--amberbg:#fff3c4;--radius:10px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%}
+h1,h2,h3{line-height:1.25}
+a{color:var(--navy2)}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:10px 20px;background:var(--navy);color:#fff;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo{width:38px;height:38px;border-radius:9px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:800;letter-spacing:.5px;font-size:15px}
+.brand .title{font-weight:700;font-size:16px}
+.brand .sub{font-size:12px;opacity:.8}
+.fileinfo{flex:1;min-width:0;font-size:13px;display:flex;gap:10px;align-items:center;overflow:hidden}
+.fileinfo .fname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.92}
+.pill{display:inline-block;white-space:nowrap;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.pill.unsaved{background:#ffd966;color:#3d2e00}
+.pill.saved{background:rgba(255,255,255,.16);color:#fff}
+.actions{display:flex;gap:8px;flex-shrink:0}
+.btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:0 14px;min-height:44px;font:inherit;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;text-decoration:none}
+.btn:hover{background:#f5f7fb}
+.btn:focus-visible,.tab:focus-visible,.item:focus-visible,.seg button:focus-visible{outline:3px solid rgba(46,85,151,.45);outline-offset:2px}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.primary:hover{background:#18305a}
+.btn.danger{color:var(--bad);border-color:#eec4c4}
+.btn.small{min-height:36px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.topbar .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.topbar .btn:hover{background:rgba(255,255,255,.1)}
+.topbar .btn.primary{background:#fff;color:var(--navy);border-color:#fff}
+.tabs{position:sticky;top:60px;z-index:25;display:flex;gap:2px;padding:0 20px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tab{border:0;background:none;padding:0 14px;min-height:48px;font:inherit;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.tab.active{color:var(--navy);border-bottom-color:var(--navy)}
+main{max-width:1440px;margin:0 auto;padding:20px}
+.welcome{max-width:760px;margin:24px auto}
+.welcome h1{font-size:28px;margin:0 0 6px;color:var(--navy)}
+.lead{color:var(--muted);font-size:16px;margin:0 0 20px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.step b{display:block;color:var(--navy);margin-bottom:4px}
+.step .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:700;margin-bottom:8px}
+.drop{border:2px dashed #b8c3da;border-radius:12px;padding:26px;text-align:center;background:#fff}
+.drop.over{background:#eef3fc;border-color:var(--navy2)}
+.privacy{display:flex;gap:12px;background:#eef3fc;border:1px solid #cfdcf3;border-radius:var(--radius);padding:12px 14px;font-size:14px;margin-top:16px}
+.privacy b{color:var(--navy)}
+.split{display:grid;grid-template-columns:360px minmax(0,1fr);gap:20px;align-items:start}
+.list-pane{position:sticky;top:128px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;max-height:calc(100vh - 148px);overflow:hidden}
+.list-tools{padding:12px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.list-tools .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.list-count{font-size:12px;color:var(--muted);padding:8px 14px;border-bottom:1px solid #eef0f5;background:#fafbfd}
+.list{overflow:auto;flex:1}
+.item{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #eef0f5;background:#fff;padding:12px 14px;cursor:pointer;font:inherit;color:inherit;min-height:64px}
+.item:hover{background:#f7f9fc}
+.item.active{background:#eaf0fb;box-shadow:inset 4px 0 0 var(--navy)}
+.item .l1{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
+.item .name{font-weight:600;margin:2px 0 4px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.item .l3{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12.5px}
+.item .price{margin-left:auto;font-weight:700}
+.sku{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#eceff5;color:#39414f;white-space:nowrap}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.badge.warn{background:var(--warnbg);color:var(--warn)}
+.badge.bad{background:var(--badbg);color:var(--bad)}
+.badge.amber{background:var(--amberbg);color:var(--amber)}
+.badge.blue{background:#e3ebf9;color:#1f3f7a}
+.badge.green{background:var(--okbg);color:var(--ok)}
+.badge.grey{background:#eceff5;color:#59616f}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:16px}
+.card-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
+.card-head h3{margin:0;font-size:15.5px;color:var(--navy)}
+.card-head p{margin:0;color:var(--muted);font-size:13px}
+.card-body{padding:16px 18px}
+.card-body p:first-child{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px 16px;padding:16px 18px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:13px;font-weight:600;color:#30384a}
+.req{color:#c00000}
+.hint{font-size:12px;color:var(--muted)}
+.errmsg{font-size:12px;color:var(--bad);font-weight:600}
+.inp{width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--inputline);background:var(--input);border-radius:8px;font:inherit;font-size:16px;color:#0b2a8a}
+textarea.inp{min-height:84px;resize:vertical;line-height:1.4}
+select.inp{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,#5b6478 50%),linear-gradient(135deg,#5b6478 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.inp:focus{outline:none;border-color:var(--navy2);box-shadow:0 0 0 3px rgba(46,85,151,.18);background-color:#fff}
+.inp.key{background-color:var(--key);border-color:var(--keyline);font-weight:700}
+.inp.err{border-color:#c00000;background-color:#fff5f5}
+.inp.changed{box-shadow:inset 4px 0 0 var(--navy2)}
+.inp.plain{background-color:#fff;border-color:var(--line);color:var(--ink)}
+.affix{position:relative}
+.affix>span{position:absolute;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;pointer-events:none}
+.affix.pre>span{left:12px}
+.affix.pre>.inp{padding-left:42px}
+.affix.post>span{right:12px}
+.affix.post>.inp{padding-right:32px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;padding:0 18px 16px}
+.calc{background:var(--calc);border-radius:8px;padding:10px 12px;min-height:58px}
+.calc .k{font-size:12px;color:var(--muted)}
+.calc .v{font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
+.calc.hl{background:#e7eefb}
+.calc.hl .v{color:var(--navy)}
+.callout{margin:0 18px 16px;padding:12px 14px;border-radius:8px;font-size:14px;border:1px solid transparent}
+.callout.bad{background:var(--badbg);color:var(--bad);border-color:#f0bcbc}
+.callout.warn{background:var(--warnbg);color:var(--warn);border-color:#f2cfa8}
+.callout.amber{background:var(--amberbg);color:var(--amber);border-color:#eedd94}
+.callout.ok{background:var(--okbg);color:var(--ok);border-color:#bfe0c1}
+.callout.info{background:#eef3fc;color:#1f3f7a;border-color:#cfdcf3}
+.inline-actions{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 16px}
+.form-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.fh-title{flex:1;min-width:220px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+.form-head h2{margin:2px 0 0;font-size:22px;color:var(--ink)}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap}
+.seg{display:flex;flex-wrap:wrap;gap:8px;padding:16px 18px}
+.seg button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.footer-bar{position:sticky;bottom:10px;z-index:10;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px rgba(20,30,60,.14);padding:10px 14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.metrics{display:flex;gap:6px 20px;flex:1;flex-wrap:wrap;font-size:12px;color:var(--muted);align-items:center}
+.metrics b{display:block;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+.footer-bar .btns{display:flex;gap:8px;margin-left:auto}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px;padding:0 18px 12px}
+.thumb{width:104px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;font-size:11px;text-decoration:none;color:var(--ink)}
+.thumb .img{width:104px;height:84px;background:#eef0f5 center/cover no-repeat;display:grid;place-items:center;color:var(--muted);font-size:11px;text-align:center;padding:4px}
+.thumb .cap{padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;background:#fafbfd;color:var(--ink);text-decoration:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub-h{font-size:13px;font-weight:700;color:#30384a;padding:12px 18px 8px}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+.overview{display:grid;gap:16px}
+table.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{padding:9px 12px;border-bottom:1px solid #eef0f5;text-align:left;vertical-align:top}
+.tbl th{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);background:#fafbfd}
+.tbl td.num,.tbl th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tbl-wrap{overflow-x:auto}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;padding:16px 18px}
+.modal{position:fixed;inset:0;background:rgba(15,22,40,.55);display:grid;place-items:center;z-index:50;padding:16px}
+.modal-card{background:#fff;border-radius:14px;max-width:760px;width:100%;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal-card h3{margin:0;padding:18px 20px 0;color:var(--navy);font-size:18px}
+.modal-body{padding:12px 20px;overflow:auto;font-size:14.5px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;padding:12px 20px 18px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2433;color:#fff;padding:12px 18px;border-radius:10px;z-index:60;max-width:min(560px,92vw);box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:14px}
+.toast.warn{background:#7a3d00}
+.toast.bad{background:#8a1414}
+.conflict{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.conflict .opt{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.conflict .opt input{width:20px;height:20px;margin-top:2px}
+.conflict .val{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#f5f6f9;border-radius:6px;padding:2px 6px;word-break:break-word}
+.help h3{color:var(--navy)}
+.help li{margin-bottom:6px}
+.back{display:none}
+.spacer{flex:1}
+@media (max-width:980px){
+ .split{grid-template-columns:1fr}
+ .list-pane{position:static;max-height:none}
+ .split.editing .list-pane{display:none}
+ .split:not(.editing) .form-pane{display:none}
+ .back{display:inline-flex}
+ .steps{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+ main{padding:12px}
+ .topbar{flex-wrap:wrap;gap:8px 10px;padding:8px 12px;position:static}
+ .brand .sub{display:none}
+ .fileinfo{order:3;flex-basis:100%}
+ .actions{margin-left:auto}
+ .actions .btn{padding:0 10px}
+ .tabs{top:0;padding:0 8px}
+ .grid{grid-template-columns:1fr;padding:14px}
+ .card-head{padding:12px 14px}
+ .calc-grid{grid-template-columns:1fr 1fr;padding:0 14px 14px}
+ .footer-bar{bottom:0;border-radius:12px 12px 0 0;margin:0 -12px;padding:10px 12px}
+ .footer-bar .btns{width:100%}
+ .footer-bar .btns .btn{flex:1}
+ .metrics{gap:4px 14px}
+ .form-head h2{font-size:19px}
+ .welcome h1{font-size:23px}
+}
+@media print{.topbar,.tabs,.footer-bar,.list-pane{display:none}}
+@media (max-width:700px){.toast{bottom:150px}}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">KS</div><div><div class="title">Kelip Star</div><div class="sub">Product data entry</div></div></div>
+  <div class="fileinfo" id="fileInfo"></div>
+  <div class="actions">
+    <button class="btn" id="btnOpen" type="button">Open workbook</button>
+    <button class="btn primary" id="btnSave" type="button" disabled>Download workbook</button>
+  </div>
+</header>
+<nav class="tabs hidden" id="tabs" aria-label="Sections">
+  <button class="tab active" data-view="products" type="button">Products</button>
+  <button class="tab" data-view="suppliers" type="button">Suppliers</button>
+  <button class="tab" data-view="settings" type="button">Settings</button>
+  <button class="tab" data-view="sync" type="button">Share changes</button>
+  <button class="tab" data-view="help" type="button">Help</button>
+</nav>
+<main>
+  <section id="welcome" class="welcome">
+    <h1>Product data entry</h1>
+    <p class="lead">Fill in the Kelip Star product and pricing workbook with a simple form instead of a wide spreadsheet.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><b>Open the workbook</b>Choose KelipStar-Product-Information-Pricing.xlsx from your computer or phone.</div>
+      <div class="step"><div class="n">2</div><b>Add or edit products</b>Pick a category, fill in the supplier quote and see the suggested price live.</div>
+      <div class="step"><div class="n">3</div><b>Download the workbook</b>Saves an updated copy with your name and the date in the file name.</div>
+    </div>
+    <div class="card"><div class="grid">
+      <div class="field"><label for="welcomeEditor">Your name</label><input class="inp plain" id="welcomeEditor" placeholder="e.g. Ghazali" autocomplete="name"><div class="hint">Used in saved file names and the change history.</div></div>
+    </div></div>
+    <div class="drop" id="dropZone">
+      <p style="margin:0 0 12px">Drag the workbook here, or</p>
+      <button class="btn primary" id="welcomeOpen" type="button">Open workbook</button>
+    </div>
+    <div class="privacy"><div><b>Your data stays on this device.</b> The workbook is read and saved inside this browser tab. This page has no server and is blocked from connecting to the internet, so supplier costs are never uploaded by it. Keep your copies of the workbook somewhere private.</div></div>
+  </section>
+
+  <section id="view-products" class="view hidden">
+    <div class="split" id="productSplit">
+      <aside class="list-pane">
+        <div class="list-tools">
+          <button class="btn primary" id="btnNewProduct" type="button">New product</button>
+          <input class="inp plain" id="fSearch" type="search" placeholder="Search SKU, name, brand, supplier" autocomplete="off">
+          <select class="inp plain" id="fCat" aria-label="Category"></select>
+          <div class="row2"><select class="inp plain" id="fStatus" aria-label="Status"></select><select class="inp plain" id="fSup" aria-label="Supplier"></select></div>
+        </div>
+        <div class="list-count" id="plistCount"></div>
+        <div class="list" id="plist"></div>
+      </aside>
+      <div class="form-pane" id="productForm"></div>
+    </div>
+  </section>
+
+  <section id="view-suppliers" class="view hidden">
+    <div class="split" id="supplierSplit">
+      <aside class="list-pane">
+        <div class="list-tools">
+          <button class="btn primary" id="btnNewSupplier" type="button">New supplier</button>
+          <input class="inp plain" id="sSearch" type="search" placeholder="Search suppliers" autocomplete="off">
+        </div>
+        <div class="list-count" id="slistCount"></div>
+        <div class="list" id="slist"></div>
+      </aside>
+      <div class="form-pane" id="supplierForm"></div>
+    </div>
+  </section>
+
+  <section id="view-settings" class="view hidden"><div id="settingsPane" style="max-width:980px"></div></section>
+  <section id="view-sync" class="view hidden"><div id="syncPane" style="max-width:980px"></div></section>
+
+  <section id="view-help" class="view hidden help" style="max-width:900px">
+    <div class="card"><div class="card-head"><h3>Everyday routine</h3></div><div class="card-body"><ol>
+      <li>Open the latest master workbook with <b>Open workbook</b>.</li>
+      <li>Add products with <b>New product</b>, or tap a product in the list to edit it. Press <b>Save product</b> (or Ctrl/Cmd + S) after each one.</li>
+      <li>For a new size or colour of the same item, open it and press <b>Duplicate as new variant</b>. It keeps everything except the SKU and variant.</li>
+      <li>Press <b>Download workbook</b> at the top. The copy is named with your name and the date and time, for example <span class="sku">..._Ghazali_2026-12-13_1630.xlsx</span>. That copy becomes the new master.</li>
+    </ol></div></div>
+    <div class="card"><div class="card-head"><h3>Working with partners</h3></div><div class="card-body"><ul>
+      <li>Keep <b>one master workbook</b>, owned by one person. Partners should not edit the same file at the same time.</li>
+      <li>A partner opens a copy of the master, makes changes, then goes to <b>Share changes</b> and presses <b>Download my changes file</b>. They send that small file to the master owner.</li>
+      <li>The owner opens the master, presses <b>Import changes files</b>, picks the files, resolves any field you both changed, and downloads the updated master.</li>
+      <li>Limits: the page cannot merge two whole workbooks, only changes files. A changes file covers what was changed since its sender opened their copy.</li>
+    </ul></div></div>
+    <div class="card"><div class="card-head"><h3>Photos and supplier quote files</h3></div><div class="card-body"><ul>
+      <li>Files are named after the SKU, for example <span class="sku">attachments/KS-REL-002/KS-REL-002_photo_1.jpg</span>, and the path is written into the workbook (photos in Image / Photo Link, quotes in Data Source).</li>
+      <li>On a computer with Chrome or Edge, use <b>Connect folder</b> (Share changes tab) and pick the folder that holds the workbook. Files are then saved into it automatically.</li>
+      <li>On other browsers and phones, each file is downloaded with the right name. Move it into the <span class="sku">attachments/&lt;SKU&gt;/</span> folder beside the workbook. On iPhone, choose Save to Files.</li>
+      <li>You can also paste a web link (for example a Google Drive link) into the photo field instead.</li>
+    </ul></div></div>
+    <div class="card"><div class="card-head"><h3>Colours and calculations</h3></div><div class="card-body"><ul>
+      <li>Pale yellow boxes are inputs. The bright yellow box is your decision: the final retail price.</li>
+      <li>Grey boxes are calculated the same way as the workbook formulas. Excel recalculates everything when you open the saved file.</li>
+      <li>Landed cost = unit cost x exchange rate + shipping per unit + duty per unit.</li>
+      <li>Suggested retail = (landed cost + packaging) / (1 - target margin - selling fees), rounded up to the next ringgit ending in .90.</li>
+      <li>Price check: Below cost (loss per unit), Below target (margin under target), Above market (more than the tolerance above the market average), or Price OK.</li>
+    </ul></div></div>
+    <div class="card"><div class="card-head"><h3>Safety</h3></div><div class="card-body"><ul>
+      <li>The page only changes input cells. Formulas, colours, drop-downs, comments, the Guide and Summary sheets are copied through unchanged.</li>
+      <li>If the browser closes before you download, open the same workbook again and the page offers to restore the unsaved changes.</li>
+      <li>Each category sheet has 100 pre-formatted rows; the overview shows how many are free.</li>
+    </ul></div></div>
+  </section>
+</main>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><h3 id="modalTitle"></h3><div class="modal-body" id="modalBody"></div><div class="modal-actions" id="modalActions"></div></div></div>
+<input type="file" id="fileWorkbook" class="hidden" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+<script>
+/*! fflate v0.8.2 - MIT License - Copyright (c) 2023 Arjun Barrett - https://github.com/101arrowz/fflate */
+!function(f){typeof module!='undefined'&&typeof exports=='object'?module.exports=f():typeof define!='undefined'&&define.amd?define(f):(typeof self!='undefined'?self:this).fflate=f()}(function(){var _e={};"use strict";var t=(typeof module!='undefined'&&typeof exports=='object'?function(_f){"use strict";var e,t=";var __w=require('worker_threads');__w.parentPort.on('message',function(m){onmessage({data:m})}),postMessage=function(m,t){__w.parentPort.postMessage(m,t)},close=process.exit;self=global";try{e=require("worker_threads").Worker}catch(e){}exports.default=e?function(r,n,o,a,s){var u=!1,i=new e(r+t,{eval:!0}).on("error",(function(e){return s(e,null)})).on("message",(function(e){return s(null,e)})).on("exit",(function(e){e&&!u&&s(Error("exited with code "+e),null)}));return i.postMessage(o,a),i.terminate=function(){return u=!0,e.prototype.terminate.call(i)},i}:function(e,t,r,n,o){setImmediate((function(){return o(Error("async operations unsupported - update to Node 12+ (or Node 10-11 with the --experimental-worker CLI flag)"),null)}));var a=function(){};return{terminate:a,postMessage:a}};return _f}:function(_f){"use strict";var e={};_f.default=function(r,t,s,a,n){var o=new Worker(e[t]||(e[t]=URL.createObjectURL(new Blob([r+';addEventListener("error",function(e){e=e.error;postMessage({$e$:[e.message,e.code,e.stack]})})'],{type:"text/javascript"}))));return o.onmessage=function(e){var r=e.data,t=r.$e$;if(t){var s=Error(t[0]);s.code=t[1],s.stack=t[2],n(s,null)}else n(null,r)},o.postMessage(s,a),o};return _f})({}),n=Uint8Array,r=Uint16Array,e=Int32Array,i=new n([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),o=new n([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),s=new n([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),a=function(t,n){for(var i=new r(31),o=0;o<31;++o)i[o]=n+=1<<t[o-1];var s=new e(i[30]);for(o=1;o<30;++o)for(var a=i[o];a<i[o+1];++a)s[a]=a-i[o]<<5|o;return{b:i,r:s}},u=a(i,2),h=u.b,f=u.r;h[28]=258,f[258]=28;for(var l=a(o,0),c=l.b,p=l.r,v=new r(32768),d=0;d<32768;++d){var g=(43690&d)>>1|(21845&d)<<1;v[d]=((65280&(g=(61680&(g=(52428&g)>>2|(13107&g)<<2))>>4|(3855&g)<<4))>>8|(255&g)<<8)>>1}var y=function(t,n,e){for(var i=t.length,o=0,s=new r(n);o<i;++o)t[o]&&++s[t[o]-1];var a,u=new r(n);for(o=1;o<n;++o)u[o]=u[o-1]+s[o-1]<<1;if(e){a=new r(1<<n);var h=15-n;for(o=0;o<i;++o)if(t[o])for(var f=o<<4|t[o],l=n-t[o],c=u[t[o]-1]++<<l,p=c|(1<<l)-1;c<=p;++c)a[v[c]>>h]=f}else for(a=new r(i),o=0;o<i;++o)t[o]&&(a[o]=v[u[t[o]-1]++]>>15-t[o]);return a},m=new n(288);for(d=0;d<144;++d)m[d]=8;for(d=144;d<256;++d)m[d]=9;for(d=256;d<280;++d)m[d]=7;for(d=280;d<288;++d)m[d]=8;var b=new n(32);for(d=0;d<32;++d)b[d]=5;var w=y(m,9,0),x=y(m,9,1),z=y(b,5,0),k=y(b,5,1),M=function(t){for(var n=t[0],r=1;r<t.length;++r)t[r]>n&&(n=t[r]);return n},S=function(t,n,r){var e=n/8|0;return(t[e]|t[e+1]<<8)>>(7&n)&r},A=function(t,n){var r=n/8|0;return(t[r]|t[r+1]<<8|t[r+2]<<16)>>(7&n)},T=function(t){return(t+7)/8|0},D=function(t,r,e){return(null==r||r<0)&&(r=0),(null==e||e>t.length)&&(e=t.length),new n(t.subarray(r,e))};_e.FlateErrorCode={UnexpectedEOF:0,InvalidBlockType:1,InvalidLengthLiteral:2,InvalidDistance:3,StreamFinished:4,NoStreamHandler:5,InvalidHeader:6,NoCallback:7,InvalidUTF8:8,ExtraFieldTooLong:9,InvalidDate:10,FilenameTooLong:11,StreamFinishing:12,InvalidZipData:13,UnknownCompressionMethod:14};var C=["unexpected EOF","invalid block type","invalid length/literal","invalid distance","stream finished","no stream handler",,"no callback","invalid UTF-8 data","extra field too long","date not in range 1980-2099","filename too long","stream finishing","invalid zip data"],I=function(t,n,r){var e=Error(n||C[t]);if(e.code=t,Error.captureStackTrace&&Error.captureStackTrace(e,I),!r)throw e;return e},U=function(t,r,e,a){var u=t.length,f=a?a.length:0;if(!u||r.f&&!r.l)return e||new n(0);var l=!e,p=l||2!=r.i,v=r.i;l&&(e=new n(3*u));var d=function(t){var r=e.length;if(t>r){var i=new n(Math.max(2*r,t));i.set(e),e=i}},g=r.f||0,m=r.p||0,b=r.b||0,w=r.l,z=r.d,C=r.m,U=r.n,F=8*u;do{if(!w){g=S(t,m,1);var E=S(t,m+1,3);if(m+=3,!E){var Z=t[(J=T(m)+4)-4]|t[J-3]<<8,q=J+Z;if(q>u){v&&I(0);break}p&&d(b+Z),e.set(t.subarray(J,q),b),r.b=b+=Z,r.p=m=8*q,r.f=g;continue}if(1==E)w=x,z=k,C=9,U=5;else if(2==E){var O=S(t,m,31)+257,G=S(t,m+10,15)+4,L=O+S(t,m+5,31)+1;m+=14;for(var H=new n(L),j=new n(19),N=0;N<G;++N)j[s[N]]=S(t,m+3*N,7);m+=3*G;var P=M(j),B=(1<<P)-1,Y=y(j,P,1);for(N=0;N<L;){var J,K=Y[S(t,m,B)];if(m+=15&K,(J=K>>4)<16)H[N++]=J;else{var Q=0,R=0;for(16==J?(R=3+S(t,m,3),m+=2,Q=H[N-1]):17==J?(R=3+S(t,m,7),m+=3):18==J&&(R=11+S(t,m,127),m+=7);R--;)H[N++]=Q}}var V=H.subarray(0,O),W=H.subarray(O);C=M(V),U=M(W),w=y(V,C,1),z=y(W,U,1)}else I(1);if(m>F){v&&I(0);break}}p&&d(b+131072);for(var X=(1<<C)-1,$=(1<<U)-1,_=m;;_=m){var tt=(Q=w[A(t,m)&X])>>4;if((m+=15&Q)>F){v&&I(0);break}if(Q||I(2),tt<256)e[b++]=tt;else{if(256==tt){_=m,w=null;break}var nt=tt-254;tt>264&&(nt=S(t,m,(1<<(it=i[N=tt-257]))-1)+h[N],m+=it);var rt=z[A(t,m)&$],et=rt>>4;if(rt||I(3),m+=15&rt,W=c[et],et>3){var it=o[et];W+=A(t,m)&(1<<it)-1,m+=it}if(m>F){v&&I(0);break}p&&d(b+131072);var ot=b+nt;if(b<W){var st=f-W,at=Math.min(W,ot);for(st+b<0&&I(3);b<at;++b)e[b]=a[st+b]}for(;b<ot;++b)e[b]=e[b-W]}}r.l=w,r.p=_,r.b=b,r.f=g,w&&(g=1,r.m=C,r.d=z,r.n=U)}while(!g);return b!=e.length&&l?D(e,0,b):e.subarray(0,b)},F=function(t,n,r){var e=n/8|0;t[e]|=r<<=7&n,t[e+1]|=r>>8},E=function(t,n,r){var e=n/8|0;t[e]|=r<<=7&n,t[e+1]|=r>>8,t[e+2]|=r>>16},Z=function(t,e){for(var i=[],o=0;o<t.length;++o)t[o]&&i.push({s:o,f:t[o]});var s=i.length,a=i.slice();if(!s)return{t:N,l:0};if(1==s){var u=new n(i[0].s+1);return u[i[0].s]=1,{t:u,l:1}}i.sort((function(t,n){return t.f-n.f})),i.push({s:-1,f:25001});var h=i[0],f=i[1],l=0,c=1,p=2;for(i[0]={s:-1,f:h.f+f.f,l:h,r:f};c!=s-1;)h=i[i[l].f<i[p].f?l++:p++],f=i[l!=c&&i[l].f<i[p].f?l++:p++],i[c++]={s:-1,f:h.f+f.f,l:h,r:f};var v=a[0].s;for(o=1;o<s;++o)a[o].s>v&&(v=a[o].s);var d=new r(v+1),g=q(i[c-1],d,0);if(g>e){o=0;var y=0,m=g-e,b=1<<m;for(a.sort((function(t,n){return d[n.s]-d[t.s]||t.f-n.f}));o<s;++o){var w=a[o].s;if(!(d[w]>e))break;y+=b-(1<<g-d[w]),d[w]=e}for(y>>=m;y>0;){var x=a[o].s;d[x]<e?y-=1<<e-d[x]++-1:++o}for(;o>=0&&y;--o){var z=a[o].s;d[z]==e&&(--d[z],++y)}g=e}return{t:new n(d),l:g}},q=function(t,n,r){return-1==t.s?Math.max(q(t.l,n,r+1),q(t.r,n,r+1)):n[t.s]=r},O=function(t){for(var n=t.length;n&&!t[--n];);for(var e=new r(++n),i=0,o=t[0],s=1,a=function(t){e[i++]=t},u=1;u<=n;++u)if(t[u]==o&&u!=n)++s;else{if(!o&&s>2){for(;s>138;s-=138)a(32754);s>2&&(a(s>10?s-11<<5|28690:s-3<<5|12305),s=0)}else if(s>3){for(a(o),--s;s>6;s-=6)a(8304);s>2&&(a(s-3<<5|8208),s=0)}for(;s--;)a(o);s=1,o=t[u]}return{c:e.subarray(0,i),n:n}},G=function(t,n){for(var r=0,e=0;e<n.length;++e)r+=t[e]*n[e];return r},L=function(t,n,r){var e=r.length,i=T(n+2);t[i]=255&e,t[i+1]=e>>8,t[i+2]=255^t[i],t[i+3]=255^t[i+1];for(var o=0;o<e;++o)t[i+o+4]=r[o];return 8*(i+4+e)},H=function(t,n,e,a,u,h,f,l,c,p,v){F(n,v++,e),++u[256];for(var d=Z(u,15),g=d.t,x=d.l,k=Z(h,15),M=k.t,S=k.l,A=O(g),T=A.c,D=A.n,C=O(M),I=C.c,U=C.n,q=new r(19),H=0;H<T.length;++H)++q[31&T[H]];for(H=0;H<I.length;++H)++q[31&I[H]];for(var j=Z(q,7),N=j.t,P=j.l,B=19;B>4&&!N[s[B-1]];--B);var Y,J,K,Q,R=p+5<<3,V=G(u,m)+G(h,b)+f,W=G(u,g)+G(h,M)+f+14+3*B+G(q,N)+2*q[16]+3*q[17]+7*q[18];if(c>=0&&R<=V&&R<=W)return L(n,v,t.subarray(c,c+p));if(F(n,v,1+(W<V)),v+=2,W<V){Y=y(g,x,0),J=g,K=y(M,S,0),Q=M;var X=y(N,P,0);for(F(n,v,D-257),F(n,v+5,U-1),F(n,v+10,B-4),v+=14,H=0;H<B;++H)F(n,v+3*H,N[s[H]]);v+=3*B;for(var $=[T,I],_=0;_<2;++_){var tt=$[_];for(H=0;H<tt.length;++H)F(n,v,X[rt=31&tt[H]]),v+=N[rt],rt>15&&(F(n,v,tt[H]>>5&127),v+=tt[H]>>12)}}else Y=w,J=m,K=z,Q=b;for(H=0;H<l;++H){var nt=a[H];if(nt>255){var rt;E(n,v,Y[257+(rt=nt>>18&31)]),v+=J[rt+257],rt>7&&(F(n,v,nt>>23&31),v+=i[rt]);var et=31&nt;E(n,v,K[et]),v+=Q[et],et>3&&(E(n,v,nt>>5&8191),v+=o[et])}else E(n,v,Y[nt]),v+=J[nt]}return E(n,v,Y[256]),v+J[256]},j=new e([65540,131080,131088,131104,262176,1048704,1048832,2114560,2117632]),N=new n(0),P=function(t,s,a,u,h,l){var c=l.z||t.length,v=new n(u+c+5*(1+Math.ceil(c/7e3))+h),d=v.subarray(u,v.length-h),g=l.l,y=7&(l.r||0);if(s){y&&(d[0]=l.r>>3);for(var m=j[s-1],b=m>>13,w=8191&m,x=(1<<a)-1,z=l.p||new r(32768),k=l.h||new r(x+1),M=Math.ceil(a/3),S=2*M,A=function(n){return(t[n]^t[n+1]<<M^t[n+2]<<S)&x},C=new e(25e3),I=new r(288),U=new r(32),F=0,E=0,Z=l.i||0,q=0,O=l.w||0,G=0;Z+2<c;++Z){var N=A(Z),P=32767&Z,B=k[N];if(z[P]=B,k[N]=P,O<=Z){var Y=c-Z;if((F>7e3||q>24576)&&(Y>423||!g)){y=H(t,d,0,C,I,U,E,q,G,Z-G,y),q=F=E=0,G=Z;for(var J=0;J<286;++J)I[J]=0;for(J=0;J<30;++J)U[J]=0}var K=2,Q=0,R=w,V=P-B&32767;if(Y>2&&N==A(Z-V))for(var W=Math.min(b,Y)-1,X=Math.min(32767,Z),$=Math.min(258,Y);V<=X&&--R&&P!=B;){if(t[Z+K]==t[Z+K-V]){for(var _=0;_<$&&t[Z+_]==t[Z+_-V];++_);if(_>K){if(K=_,Q=V,_>W)break;var tt=Math.min(V,_-2),nt=0;for(J=0;J<tt;++J){var rt=Z-V+J&32767,et=rt-z[rt]&32767;et>nt&&(nt=et,B=rt)}}}V+=(P=B)-(B=z[P])&32767}if(Q){C[q++]=268435456|f[K]<<18|p[Q];var it=31&f[K],ot=31&p[Q];E+=i[it]+o[ot],++I[257+it],++U[ot],O=Z+K,++F}else C[q++]=t[Z],++I[t[Z]]}}for(Z=Math.max(Z,O);Z<c;++Z)C[q++]=t[Z],++I[t[Z]];y=H(t,d,g,C,I,U,E,q,G,Z-G,y),g||(l.r=7&y|d[y/8|0]<<3,y-=7,l.h=k,l.p=z,l.i=Z,l.w=O)}else{for(Z=l.w||0;Z<c+g;Z+=65535){var st=Z+65535;st>=c&&(d[y/8|0]=g,st=c),y=L(d,y+1,t.subarray(Z,st))}l.i=c}return D(v,0,u+T(y)+h)},B=function(){for(var t=new Int32Array(256),n=0;n<256;++n){for(var r=n,e=9;--e;)r=(1&r&&-306674912)^r>>>1;t[n]=r}return t}(),Y=function(){var t=-1;return{p:function(n){for(var r=t,e=0;e<n.length;++e)r=B[255&r^n[e]]^r>>>8;t=r},d:function(){return~t}}},J=function(){var t=1,n=0;return{p:function(r){for(var e=t,i=n,o=0|r.length,s=0;s!=o;){for(var a=Math.min(s+2655,o);s<a;++s)i+=e+=r[s];e=(65535&e)+15*(e>>16),i=(65535&i)+15*(i>>16)}t=e,n=i},d:function(){return(255&(t%=65521))<<24|(65280&t)<<8|(255&(n%=65521))<<8|n>>8}}},K=function(t,r,e,i,o){if(!o&&(o={l:1},r.dictionary)){var s=r.dictionary.subarray(-32768),a=new n(s.length+t.length);a.set(s),a.set(t,s.length),t=a,o.w=s.length}return P(t,null==r.level?6:r.level,null==r.mem?o.l?Math.ceil(1.5*Math.max(8,Math.min(13,Math.log(t.length)))):20:12+r.mem,e,i,o)},Q=function(t,n){var r={};for(var e in t)r[e]=t[e];for(var e in n)r[e]=n[e];return r},R=function(t,n,r){for(var e=t(),i=""+t,o=i.slice(i.indexOf("[")+1,i.lastIndexOf("]")).replace(/\s+/g,"").split(","),s=0;s<e.length;++s){var a=e[s],u=o[s];if("function"==typeof a){n+=";"+u+"=";var h=""+a;if(a.prototype)if(-1!=h.indexOf("[native code]")){var f=h.indexOf(" ",8)+1;n+=h.slice(f,h.indexOf("(",f))}else for(var l in n+=h,a.prototype)n+=";"+u+".prototype."+l+"="+a.prototype[l];else n+=h}else r[u]=a}return n},V=[],W=function(t){var n=[];for(var r in t)t[r].buffer&&n.push((t[r]=new t[r].constructor(t[r])).buffer);return n},X=function(n,r,e,i){if(!V[e]){for(var o="",s={},a=n.length-1,u=0;u<a;++u)o=R(n[u],o,s);V[e]={c:R(n[a],o,s),e:s}}var h=Q({},V[e].e);return(0,t.default)(V[e].c+";onmessage=function(e){for(var k in e.data)self[k]=e.data[k];onmessage="+r+"}",e,h,W(h),i)},$=function(){return[n,r,e,i,o,s,h,c,x,k,v,C,y,M,S,A,T,D,I,U,Tt,it,ot]},_=function(){return[n,r,e,i,o,s,f,p,w,m,z,b,v,j,N,y,F,E,Z,q,O,G,L,H,T,D,P,K,kt,it]},tt=function(){return[pt,gt,ct,Y,B]},nt=function(){return[vt,dt]},rt=function(){return[yt,ct,J]},et=function(){return[mt]},it=function(t){return postMessage(t,[t.buffer])},ot=function(t){return t&&{out:t.size&&new n(t.size),dictionary:t.dictionary}},st=function(t,n,r,e,i,o){var s=X(r,e,i,(function(t,n){s.terminate(),o(t,n)}));return s.postMessage([t,n],n.consume?[t.buffer]:[]),function(){s.terminate()}},at=function(t){return t.ondata=function(t,n){return postMessage([t,n],[t.buffer])},function(n){n.data.length?(t.push(n.data[0],n.data[1]),postMessage([n.data[0].length])):t.flush()}},ut=function(t,n,r,e,i,o,s){var a,u=X(t,e,i,(function(t,r){t?(u.terminate(),n.ondata.call(n,t)):Array.isArray(r)?1==r.length?(n.queuedSize-=r[0],n.ondrain&&n.ondrain(r[0])):(r[1]&&u.terminate(),n.ondata.call(n,t,r[0],r[1])):s(r)}));u.postMessage(r),n.queuedSize=0,n.push=function(t,r){n.ondata||I(5),a&&n.ondata(I(4,0,1),null,!!r),n.queuedSize+=t.length,u.postMessage([t,a=r],[t.buffer])},n.terminate=function(){u.terminate()},o&&(n.flush=function(){u.postMessage([])})},ht=function(t,n){return t[n]|t[n+1]<<8},ft=function(t,n){return(t[n]|t[n+1]<<8|t[n+2]<<16|t[n+3]<<24)>>>0},lt=function(t,n){return ft(t,n)+4294967296*ft(t,n+4)},ct=function(t,n,r){for(;r;++n)t[n]=r,r>>>=8},pt=function(t,n){var r=n.filename;if(t[0]=31,t[1]=139,t[2]=8,t[8]=n.level<2?4:9==n.level?2:0,t[9]=3,0!=n.mtime&&ct(t,4,Math.floor(new Date(n.mtime||Date.now())/1e3)),r){t[3]=8;for(var e=0;e<=r.length;++e)t[e+10]=r.charCodeAt(e)}},vt=function(t){31==t[0]&&139==t[1]&&8==t[2]||I(6,"invalid gzip data");var n=t[3],r=10;4&n&&(r+=2+(t[10]|t[11]<<8));for(var e=(n>>3&1)+(n>>4&1);e>0;e-=!t[r++]);return r+(2&n)},dt=function(t){var n=t.length;return(t[n-4]|t[n-3]<<8|t[n-2]<<16|t[n-1]<<24)>>>0},gt=function(t){return 10+(t.filename?t.filename.length+1:0)},yt=function(t,n){var r=n.level,e=0==r?0:r<6?1:9==r?3:2;if(t[0]=120,t[1]=e<<6|(n.dictionary&&32),t[1]|=31-(t[0]<<8|t[1])%31,n.dictionary){var i=J();i.p(n.dictionary),ct(t,2,i.d())}},mt=function(t,n){return(8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31)&&I(6,"invalid zlib data"),(t[1]>>5&1)==+!n&&I(6,"invalid zlib data: "+(32&t[1]?"need":"unexpected")+" dictionary"),2+(t[1]>>3&4)};function bt(t,n){return"function"==typeof t&&(n=t,t={}),this.ondata=n,t}var wt=function(){function t(t,r){if("function"==typeof t&&(r=t,t={}),this.ondata=r,this.o=t||{},this.s={l:0,i:32768,w:32768,z:32768},this.b=new n(98304),this.o.dictionary){var e=this.o.dictionary.subarray(-32768);this.b.set(e,32768-e.length),this.s.i=32768-e.length}}return t.prototype.p=function(t,n){this.ondata(K(t,this.o,0,0,this.s),n)},t.prototype.push=function(t,r){this.ondata||I(5),this.s.l&&I(4);var e=t.length+this.s.z;if(e>this.b.length){if(e>2*this.b.length-32768){var i=new n(-32768&e);i.set(this.b.subarray(0,this.s.z)),this.b=i}var o=this.b.length-this.s.z;this.b.set(t.subarray(0,o),this.s.z),this.s.z=this.b.length,this.p(this.b,!1),this.b.set(this.b.subarray(-32768)),this.b.set(t.subarray(o),32768),this.s.z=t.length-o+32768,this.s.i=32766,this.s.w=32768}else this.b.set(t,this.s.z),this.s.z+=t.length;this.s.l=1&r,(this.s.z>this.s.w+8191||r)&&(this.p(this.b,r||!1),this.s.w=this.s.i,this.s.i-=2)},t.prototype.flush=function(){this.ondata||I(5),this.s.l&&I(4),this.p(this.b,!1),this.s.w=this.s.i,this.s.i-=2},t}();_e.Deflate=wt;var xt=function(){return function(t,n){ut([_,function(){return[at,wt]}],this,bt.call(this,t,n),(function(t){var n=new wt(t.data);onmessage=at(n)}),6,1)}}();function zt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_],(function(t){return it(kt(t.data[0],t.data[1]))}),0,r)}function kt(t,n){return K(t,n||{},0,0)}_e.AsyncDeflate=xt,_e.deflate=zt,_e.deflateSync=kt;var Mt=function(){function t(t,r){"function"==typeof t&&(r=t,t={}),this.ondata=r;var e=t&&t.dictionary&&t.dictionary.subarray(-32768);this.s={i:0,b:e?e.length:0},this.o=new n(32768),this.p=new n(0),e&&this.o.set(e)}return t.prototype.e=function(t){if(this.ondata||I(5),this.d&&I(4),this.p.length){if(t.length){var r=new n(this.p.length+t.length);r.set(this.p),r.set(t,this.p.length),this.p=r}}else this.p=t},t.prototype.c=function(t){this.s.i=+(this.d=t||!1);var n=this.s.b,r=U(this.p,this.s,this.o);this.ondata(D(r,n,this.s.b),this.d),this.o=D(r,this.s.b-32768),this.s.b=this.o.length,this.p=D(this.p,this.s.p/8|0),this.s.p&=7},t.prototype.push=function(t,n){this.e(t),this.c(n)},t}();_e.Inflate=Mt;var St=function(){return function(t,n){ut([$,function(){return[at,Mt]}],this,bt.call(this,t,n),(function(t){var n=new Mt(t.data);onmessage=at(n)}),7,0)}}();function At(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$],(function(t){return it(Tt(t.data[0],ot(t.data[1])))}),1,r)}function Tt(t,n){return U(t,{i:2},n&&n.out,n&&n.dictionary)}_e.AsyncInflate=St,_e.inflate=At,_e.inflateSync=Tt;var Dt=function(){function t(t,n){this.c=Y(),this.l=0,this.v=1,wt.call(this,t,n)}return t.prototype.push=function(t,n){this.c.p(t),this.l+=t.length,wt.prototype.push.call(this,t,n)},t.prototype.p=function(t,n){var r=K(t,this.o,this.v&&gt(this.o),n&&8,this.s);this.v&&(pt(r,this.o),this.v=0),n&&(ct(r,r.length-8,this.c.d()),ct(r,r.length-4,this.l)),this.ondata(r,n)},t.prototype.flush=function(){wt.prototype.flush.call(this)},t}();_e.Gzip=Dt,_e.Compress=Dt;var Ct=function(){return function(t,n){ut([_,tt,function(){return[at,wt,Dt]}],this,bt.call(this,t,n),(function(t){var n=new Dt(t.data);onmessage=at(n)}),8,1)}}();function It(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_,tt,function(){return[Ut]}],(function(t){return it(Ut(t.data[0],t.data[1]))}),2,r)}function Ut(t,n){n||(n={});var r=Y(),e=t.length;r.p(t);var i=K(t,n,gt(n),8),o=i.length;return pt(i,n),ct(i,o-8,r.d()),ct(i,o-4,e),i}_e.AsyncGzip=Ct,_e.AsyncCompress=Ct,_e.gzip=It,_e.compress=It,_e.gzipSync=Ut,_e.compressSync=Ut;var Ft=function(){function t(t,n){this.v=1,this.r=0,Mt.call(this,t,n)}return t.prototype.push=function(t,r){if(Mt.prototype.e.call(this,t),this.r+=t.length,this.v){var e=this.p.subarray(this.v-1),i=e.length>3?vt(e):4;if(i>e.length){if(!r)return}else this.v>1&&this.onmember&&this.onmember(this.r-e.length);this.p=e.subarray(i),this.v=0}Mt.prototype.c.call(this,r),!this.s.f||this.s.l||r||(this.v=T(this.s.p)+9,this.s={i:0},this.o=new n(0),this.push(new n(0),r))},t}();_e.Gunzip=Ft;var Et=function(){return function(t,n){var r=this;ut([$,nt,function(){return[at,Mt,Ft]}],this,bt.call(this,t,n),(function(t){var n=new Ft(t.data);n.onmember=function(t){return postMessage(t)},onmessage=at(n)}),9,0,(function(t){return r.onmember&&r.onmember(t)}))}}();function Zt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$,nt,function(){return[qt]}],(function(t){return it(qt(t.data[0],t.data[1]))}),3,r)}function qt(t,r){var e=vt(t);return e+8>t.length&&I(6,"invalid gzip data"),U(t.subarray(e,-8),{i:2},r&&r.out||new n(dt(t)),r&&r.dictionary)}_e.AsyncGunzip=Et,_e.gunzip=Zt,_e.gunzipSync=qt;var Ot=function(){function t(t,n){this.c=J(),this.v=1,wt.call(this,t,n)}return t.prototype.push=function(t,n){this.c.p(t),wt.prototype.push.call(this,t,n)},t.prototype.p=function(t,n){var r=K(t,this.o,this.v&&(this.o.dictionary?6:2),n&&4,this.s);this.v&&(yt(r,this.o),this.v=0),n&&ct(r,r.length-4,this.c.d()),this.ondata(r,n)},t.prototype.flush=function(){wt.prototype.flush.call(this)},t}();_e.Zlib=Ot;var Gt=function(){return function(t,n){ut([_,rt,function(){return[at,wt,Ot]}],this,bt.call(this,t,n),(function(t){var n=new Ot(t.data);onmessage=at(n)}),10,1)}}();function Lt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_,rt,function(){return[Ht]}],(function(t){return it(Ht(t.data[0],t.data[1]))}),4,r)}function Ht(t,n){n||(n={});var r=J();r.p(t);var e=K(t,n,n.dictionary?6:2,4);return yt(e,n),ct(e,e.length-4,r.d()),e}_e.AsyncZlib=Gt,_e.zlib=Lt,_e.zlibSync=Ht;var jt=function(){function t(t,n){Mt.call(this,t,n),this.v=t&&t.dictionary?2:1}return t.prototype.push=function(t,n){if(Mt.prototype.e.call(this,t),this.v){if(this.p.length<6&&!n)return;this.p=this.p.subarray(mt(this.p,this.v-1)),this.v=0}n&&(this.p.length<4&&I(6,"invalid zlib data"),this.p=this.p.subarray(0,-4)),Mt.prototype.c.call(this,n)},t}();_e.Unzlib=jt;var Nt=function(){return function(t,n){ut([$,et,function(){return[at,Mt,jt]}],this,bt.call(this,t,n),(function(t){var n=new jt(t.data);onmessage=at(n)}),11,0)}}();function Pt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$,et,function(){return[Bt]}],(function(t){return it(Bt(t.data[0],ot(t.data[1])))}),5,r)}function Bt(t,n){return U(t.subarray(mt(t,n&&n.dictionary),-4),{i:2},n&&n.out,n&&n.dictionary)}_e.AsyncUnzlib=Nt,_e.unzlib=Pt,_e.unzlibSync=Bt;var Yt=function(){function t(t,n){this.o=bt.call(this,t,n)||{},this.G=Ft,this.I=Mt,this.Z=jt}return t.prototype.i=function(){var t=this;this.s.ondata=function(n,r){t.ondata(n,r)}},t.prototype.push=function(t,r){if(this.ondata||I(5),this.s)this.s.push(t,r);else{if(this.p&&this.p.length){var e=new n(this.p.length+t.length);e.set(this.p),e.set(t,this.p.length)}else this.p=t;this.p.length>2&&(this.s=31==this.p[0]&&139==this.p[1]&&8==this.p[2]?new this.G(this.o):8!=(15&this.p[0])||this.p[0]>>4>7||(this.p[0]<<8|this.p[1])%31?new this.I(this.o):new this.Z(this.o),this.i(),this.s.push(this.p,r),this.p=null)}},t}();_e.Decompress=Yt;var Jt=function(){function t(t,n){Yt.call(this,t,n),this.queuedSize=0,this.G=Et,this.I=St,this.Z=Nt}return t.prototype.i=function(){var t=this;this.s.ondata=function(n,r,e){t.ondata(n,r,e)},this.s.ondrain=function(n){t.queuedSize-=n,t.ondrain&&t.ondrain(n)}},t.prototype.push=function(t,n){this.queuedSize+=t.length,Yt.prototype.push.call(this,t,n)},t}();function Kt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),31==t[0]&&139==t[1]&&8==t[2]?Zt(t,n,r):8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31?At(t,n,r):Pt(t,n,r)}function Qt(t,n){return 31==t[0]&&139==t[1]&&8==t[2]?qt(t,n):8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31?Tt(t,n):Bt(t,n)}_e.AsyncDecompress=Jt,_e.decompress=Kt,_e.decompressSync=Qt;var Rt=function(t,r,e,i){for(var o in t){var s=t[o],a=r+o,u=i;Array.isArray(s)&&(u=Q(i,s[1]),s=s[0]),s instanceof n?e[a]=[s,u]:(e[a+="/"]=[new n(0),u],Rt(s,a,e,i))}},Vt="undefined"!=typeof TextEncoder&&new TextEncoder,Wt="undefined"!=typeof TextDecoder&&new TextDecoder,Xt=0;try{Wt.decode(N,{stream:!0}),Xt=1}catch(t){}var $t=function(t){for(var n="",r=0;;){var e=t[r++],i=(e>127)+(e>223)+(e>239);if(r+i>t.length)return{s:n,r:D(t,r-1)};i?3==i?(e=((15&e)<<18|(63&t[r++])<<12|(63&t[r++])<<6|63&t[r++])-65536,n+=String.fromCharCode(55296|e>>10,56320|1023&e)):n+=String.fromCharCode(1&i?(31&e)<<6|63&t[r++]:(15&e)<<12|(63&t[r++])<<6|63&t[r++]):n+=String.fromCharCode(e)}},_t=function(){function t(t){this.ondata=t,Xt?this.t=new TextDecoder:this.p=N}return t.prototype.push=function(t,r){if(this.ondata||I(5),r=!!r,this.t)return this.ondata(this.t.decode(t,{stream:!0}),r),void(r&&(this.t.decode().length&&I(8),this.t=null));this.p||I(4);var e=new n(this.p.length+t.length);e.set(this.p),e.set(t,this.p.length);var i=$t(e),o=i.s,s=i.r;r?(s.length&&I(8),this.p=null):this.p=s,this.ondata(o,r)},t}();_e.DecodeUTF8=_t;var tn=function(){function t(t){this.ondata=t}return t.prototype.push=function(t,n){this.ondata||I(5),this.d&&I(4),this.ondata(nn(t),this.d=n||!1)},t}();function nn(t,r){if(r){for(var e=new n(t.length),i=0;i<t.length;++i)e[i]=t.charCodeAt(i);return e}if(Vt)return Vt.encode(t);var o=t.length,s=new n(t.length+(t.length>>1)),a=0,u=function(t){s[a++]=t};for(i=0;i<o;++i){if(a+5>s.length){var h=new n(a+8+(o-i<<1));h.set(s),s=h}var f=t.charCodeAt(i);f<128||r?u(f):f<2048?(u(192|f>>6),u(128|63&f)):f>55295&&f<57344?(u(240|(f=65536+(1047552&f)|1023&t.charCodeAt(++i))>>18),u(128|f>>12&63),u(128|f>>6&63),u(128|63&f)):(u(224|f>>12),u(128|f>>6&63),u(128|63&f))}return D(s,0,a)}function rn(t,n){if(n){for(var r="",e=0;e<t.length;e+=16384)r+=String.fromCharCode.apply(null,t.subarray(e,e+16384));return r}if(Wt)return Wt.decode(t);var i=$t(t),o=i.s;return(r=i.r).length&&I(8),o}_e.EncodeUTF8=tn,_e.strToU8=nn,_e.strFromU8=rn;var en=function(t){return 1==t?3:t<6?2:9==t?1:0},on=function(t,n){return n+30+ht(t,n+26)+ht(t,n+28)},sn=function(t,n,r){var e=ht(t,n+28),i=rn(t.subarray(n+46,n+46+e),!(2048&ht(t,n+8))),o=n+46+e,s=ft(t,n+20),a=r&&4294967295==s?an(t,o):[s,ft(t,n+24),ft(t,n+42)],u=a[0],h=a[1],f=a[2];return[ht(t,n+10),u,h,i,o+ht(t,n+30)+ht(t,n+32),f]},an=function(t,n){for(;1!=ht(t,n);n+=4+ht(t,n+2));return[lt(t,n+12),lt(t,n+4),lt(t,n+20)]},un=function(t){var n=0;if(t)for(var r in t){var e=t[r].length;e>65535&&I(9),n+=e+4}return n},hn=function(t,n,r,e,i,o,s,a){var u=e.length,h=r.extra,f=a&&a.length,l=un(h);ct(t,n,null!=s?33639248:67324752),n+=4,null!=s&&(t[n++]=20,t[n++]=r.os),t[n]=20,n+=2,t[n++]=r.flag<<1|(o<0&&8),t[n++]=i&&8,t[n++]=255&r.compression,t[n++]=r.compression>>8;var c=new Date(null==r.mtime?Date.now():r.mtime),p=c.getFullYear()-1980;if((p<0||p>119)&&I(10),ct(t,n,p<<25|c.getMonth()+1<<21|c.getDate()<<16|c.getHours()<<11|c.getMinutes()<<5|c.getSeconds()>>1),n+=4,-1!=o&&(ct(t,n,r.crc),ct(t,n+4,o<0?-o-2:o),ct(t,n+8,r.size)),ct(t,n+12,u),ct(t,n+14,l),n+=16,null!=s&&(ct(t,n,f),ct(t,n+6,r.attrs),ct(t,n+10,s),n+=14),t.set(e,n),n+=u,l)for(var v in h){var d=h[v],g=d.length;ct(t,n,+v),ct(t,n+2,g),t.set(d,n+4),n+=4+g}return f&&(t.set(a,n),n+=f),n},fn=function(t,n,r,e,i){ct(t,n,101010256),ct(t,n+8,r),ct(t,n+10,r),ct(t,n+12,e),ct(t,n+16,i)},ln=function(){function t(t){this.filename=t,this.c=Y(),this.size=0,this.compression=0}return t.prototype.process=function(t,n){this.ondata(null,t,n)},t.prototype.push=function(t,n){this.ondata||I(5),this.c.p(t),this.size+=t.length,n&&(this.crc=this.c.d()),this.process(t,n||!1)},t}();_e.ZipPassThrough=ln;var cn=function(){function t(t,n){var r=this;n||(n={}),ln.call(this,t),this.d=new wt(n,(function(t,n){r.ondata(null,t,n)})),this.compression=8,this.flag=en(n.level)}return t.prototype.process=function(t,n){try{this.d.push(t,n)}catch(t){this.ondata(t,null,n)}},t.prototype.push=function(t,n){ln.prototype.push.call(this,t,n)},t}();_e.ZipDeflate=cn;var pn=function(){function t(t,n){var r=this;n||(n={}),ln.call(this,t),this.d=new xt(n,(function(t,n,e){r.ondata(t,n,e)})),this.compression=8,this.flag=en(n.level),this.terminate=this.d.terminate}return t.prototype.process=function(t,n){this.d.push(t,n)},t.prototype.push=function(t,n){ln.prototype.push.call(this,t,n)},t}();_e.AsyncZipDeflate=pn;var vn=function(){function t(t){this.ondata=t,this.u=[],this.d=1}return t.prototype.add=function(t){var r=this;if(this.ondata||I(5),2&this.d)this.ondata(I(4+8*(1&this.d),0,1),null,!1);else{var e=nn(t.filename),i=e.length,o=t.comment,s=o&&nn(o),a=i!=t.filename.length||s&&o.length!=s.length,u=i+un(t.extra)+30;i>65535&&this.ondata(I(11,0,1),null,!1);var h=new n(u);hn(h,0,t,e,a,-1);var f=[h],l=function(){for(var t=0,n=f;t<n.length;t++)r.ondata(null,n[t],!1);f=[]},c=this.d;this.d=0;var p=this.u.length,v=Q(t,{f:e,u:a,o:s,t:function(){t.terminate&&t.terminate()},r:function(){if(l(),c){var t=r.u[p+1];t?t.r():r.d=1}c=1}}),d=0;t.ondata=function(e,i,o){if(e)r.ondata(e,i,o),r.terminate();else if(d+=i.length,f.push(i),o){var s=new n(16);ct(s,0,134695760),ct(s,4,t.crc),ct(s,8,d),ct(s,12,t.size),f.push(s),v.c=d,v.b=u+d+16,v.crc=t.crc,v.size=t.size,c&&v.r(),c=1}else c&&l()},this.u.push(v)}},t.prototype.end=function(){var t=this;2&this.d?this.ondata(I(4+8*(1&this.d),0,1),null,!0):(this.d?this.e():this.u.push({r:function(){1&t.d&&(t.u.splice(-1,1),t.e())},t:function(){}}),this.d=3)},t.prototype.e=function(){for(var t=0,r=0,e=0,i=0,o=this.u;i<o.length;i++)e+=46+(h=o[i]).f.length+un(h.extra)+(h.o?h.o.length:0);for(var s=new n(e+22),a=0,u=this.u;a<u.length;a++){var h;hn(s,t,h=u[a],h.f,h.u,-h.c-2,r,h.o),t+=46+h.f.length+un(h.extra)+(h.o?h.o.length:0),r+=h.b}fn(s,t,this.u.length,e,r),this.ondata(null,s,!0),this.d=2},t.prototype.terminate=function(){for(var t=0,n=this.u;t<n.length;t++)n[t].t();this.d=2},t}();function dn(t,r,e){e||(e=r,r={}),"function"!=typeof e&&I(7);var i={};Rt(t,"",i,r);var o=Object.keys(i),s=o.length,a=0,u=0,h=s,f=Array(s),l=[],c=function(){for(var t=0;t<l.length;++t)l[t]()},p=function(t,n){xn((function(){e(t,n)}))};xn((function(){p=e}));var v=function(){var t=new n(u+22),r=a,e=u-a;u=0;for(var i=0;i<h;++i){var o=f[i];try{var s=o.c.length;hn(t,u,o,o.f,o.u,s);var l=30+o.f.length+un(o.extra),c=u+l;t.set(o.c,c),hn(t,a,o,o.f,o.u,s,u,o.m),a+=16+l+(o.m?o.m.length:0),u=c+s}catch(t){return p(t,null)}}fn(t,a,f.length,e,r),p(null,t)};s||v();for(var d=function(t){var n=o[t],r=i[n],e=r[0],h=r[1],d=Y(),g=e.length;d.p(e);var y=nn(n),m=y.length,b=h.comment,w=b&&nn(b),x=w&&w.length,z=un(h.extra),k=0==h.level?0:8,M=function(r,e){if(r)c(),p(r,null);else{var i=e.length;f[t]=Q(h,{size:g,crc:d.d(),c:e,f:y,m:w,u:m!=n.length||w&&b.length!=x,compression:k}),a+=30+m+z+i,u+=76+2*(m+z)+(x||0)+i,--s||v()}};if(m>65535&&M(I(11,0,1),null),k)if(g<16e4)try{M(null,kt(e,h))}catch(t){M(t,null)}else l.push(zt(e,h,M));else M(null,e)},g=0;g<h;++g)d(g);return c}function gn(t,r){r||(r={});var e={},i=[];Rt(t,"",e,r);var o=0,s=0;for(var a in e){var u=e[a],h=u[0],f=u[1],l=0==f.level?0:8,c=(M=nn(a)).length,p=f.comment,v=p&&nn(p),d=v&&v.length,g=un(f.extra);c>65535&&I(11);var y=l?kt(h,f):h,m=y.length,b=Y();b.p(h),i.push(Q(f,{size:h.length,crc:b.d(),c:y,f:M,m:v,u:c!=a.length||v&&p.length!=d,o:o,compression:l})),o+=30+c+g+m,s+=76+2*(c+g)+(d||0)+m}for(var w=new n(s+22),x=o,z=s-o,k=0;k<i.length;++k){var M;hn(w,(M=i[k]).o,M,M.f,M.u,M.c.length);var S=30+M.f.length+un(M.extra);w.set(M.c,M.o+S),hn(w,o,M,M.f,M.u,M.c.length,M.o,M.m),o+=16+S+(M.m?M.m.length:0)}return fn(w,o,i.length,z,x),w}_e.Zip=vn,_e.zip=dn,_e.zipSync=gn;var yn=function(){function t(){}return t.prototype.push=function(t,n){this.ondata(null,t,n)},t.compression=0,t}();_e.UnzipPassThrough=yn;var mn=function(){function t(){var t=this;this.i=new Mt((function(n,r){t.ondata(null,n,r)}))}return t.prototype.push=function(t,n){try{this.i.push(t,n)}catch(t){this.ondata(t,null,n)}},t.compression=8,t}();_e.UnzipInflate=mn;var bn=function(){function t(t,n){var r=this;n<32e4?this.i=new Mt((function(t,n){r.ondata(null,t,n)})):(this.i=new St((function(t,n,e){r.ondata(t,n,e)})),this.terminate=this.i.terminate)}return t.prototype.push=function(t,n){this.i.terminate&&(t=D(t,0)),this.i.push(t,n)},t.compression=8,t}();_e.AsyncUnzipInflate=bn;var wn=function(){function t(t){this.onfile=t,this.k=[],this.o={0:yn},this.p=N}return t.prototype.push=function(t,r){var e=this;if(this.onfile||I(5),this.p||I(4),this.c>0){var i=Math.min(this.c,t.length),o=t.subarray(0,i);if(this.c-=i,this.d?this.d.push(o,!this.c):this.k[0].push(o),(t=t.subarray(i)).length)return this.push(t,r)}else{var s=0,a=0,u=void 0,h=void 0;this.p.length?t.length?((h=new n(this.p.length+t.length)).set(this.p),h.set(t,this.p.length)):h=this.p:h=t;for(var f=h.length,l=this.c,c=l&&this.d,p=function(){var t,n=ft(h,a);if(67324752==n){s=1,u=a,v.d=null,v.c=0;var r=ht(h,a+6),i=ht(h,a+8),o=2048&r,c=8&r,p=ht(h,a+26),d=ht(h,a+28);if(f>a+30+p+d){var g=[];v.k.unshift(g),s=2;var y,m=ft(h,a+18),b=ft(h,a+22),w=rn(h.subarray(a+30,a+=30+p),!o);4294967295==m?(t=c?[-2]:an(h,a),m=t[0],b=t[1]):c&&(m=-1),a+=d,v.c=m;var x={name:w,compression:i,start:function(){if(x.ondata||I(5),m){var t=e.o[i];t||x.ondata(I(14,"unknown compression type "+i,1),null,!1),(y=m<0?new t(w):new t(w,m,b)).ondata=function(t,n,r){x.ondata(t,n,r)};for(var n=0,r=g;n<r.length;n++)y.push(r[n],!1);e.k[0]==g&&e.c?e.d=y:y.push(N,!0)}else x.ondata(null,N,!0)},terminate:function(){y&&y.terminate&&y.terminate()}};m>=0&&(x.size=m,x.originalSize=b),v.onfile(x)}return"break"}if(l){if(134695760==n)return u=a+=12+(-2==l&&8),s=3,v.c=0,"break";if(33639248==n)return u=a-=4,s=3,v.c=0,"break"}},v=this;a<f-4&&"break"!==p();++a);if(this.p=N,l<0){var d=h.subarray(0,s?u-12-(-2==l&&8)-(134695760==ft(h,u-16)&&4):a);c?c.push(d,!!s):this.k[+(2==s)].push(d)}if(2&s)return this.push(h.subarray(a),r);this.p=h.subarray(a)}r&&(this.c&&I(13),this.p=null)},t.prototype.register=function(t){this.o[t.compression]=t},t}();_e.Unzip=wn;var xn="function"==typeof queueMicrotask?queueMicrotask:"function"==typeof setTimeout?setTimeout:function(t){t()};function zn(t,r,e){e||(e=r,r={}),"function"!=typeof e&&I(7);var i=[],o=function(){for(var t=0;t<i.length;++t)i[t]()},s={},a=function(t,n){xn((function(){e(t,n)}))};xn((function(){a=e}));for(var u=t.length-22;101010256!=ft(t,u);--u)if(!u||t.length-u>65558)return a(I(13,0,1),null),o;var h=ht(t,u+8);if(h){var f=h,l=ft(t,u+16),c=4294967295==l||65535==f;if(c){var p=ft(t,u-12);(c=101075792==ft(t,p))&&(f=h=ft(t,p+32),l=ft(t,p+48))}for(var v=r&&r.filter,d=function(r){var e=sn(t,l,c),u=e[0],f=e[1],p=e[2],d=e[3],g=e[4],y=on(t,e[5]);l=g;var m=function(t,n){t?(o(),a(t,null)):(n&&(s[d]=n),--h||a(null,s))};if(!v||v({name:d,size:f,originalSize:p,compression:u}))if(u)if(8==u){var b=t.subarray(y,y+f);if(p<524288||f>.8*p)try{m(null,Tt(b,{out:new n(p)}))}catch(t){m(t,null)}else i.push(At(b,{size:p},m))}else m(I(14,"unknown compression type "+u,1),null);else m(null,D(t,y,y+f));else m(null,null)},g=0;g<f;++g)d()}else a(null,{});return o}function kn(t,r){for(var e={},i=t.length-22;101010256!=ft(t,i);--i)(!i||t.length-i>65558)&&I(13);var o=ht(t,i+8);if(!o)return{};var s=ft(t,i+16),a=4294967295==s||65535==o;if(a){var u=ft(t,i-12);(a=101075792==ft(t,u))&&(o=ft(t,u+32),s=ft(t,u+48))}for(var h=r&&r.filter,f=0;f<o;++f){var l=sn(t,s,a),c=l[0],p=l[1],v=l[2],d=l[3],g=l[4],y=on(t,l[5]);s=g,h&&!h({name:d,size:p,originalSize:v,compression:c})||(c?8==c?e[d]=Tt(t.subarray(y,y+p),{out:new n(v)}):I(14,"unknown compression type "+c):e[d]=D(t,y,y+p))}return e}_e.unzip=zn,_e.unzipSync=kn;return _e});
+</script>
+<script>
+'use strict';
+(function () {
+/* ===================================================================
+   Kelip Star - Product data entry
+   Reads and writes the product workbook entirely inside the browser.
+   Only the input (yellow) cells are changed; every other part of the
+   .xlsx file (formulas, styles, drop-downs, comments, sheets) is copied
+   through unchanged.
+   =================================================================== */
+const NS_XML = 'http://www.w3.org/XML/1998/namespace';
+const NS_REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+const VERSION = '1.0';
+
+/* ----------------------------------------------------------- helpers */
+const $ = (s, r = document) => r.querySelector(s);
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on') && typeof v === 'function') e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const k of kids.flat(Infinity)) {
+    if (k == null || k === false || k === '') continue;
+    e.appendChild(typeof k === 'string' || typeof k === 'number' ? document.createTextNode(String(k)) : k);
+  }
+  return e;
+}
+const blank = v => v == null || v === '';
+const isNum = v => typeof v === 'number' && isFinite(v);
+function eq(a, b) {
+  if (blank(a) && blank(b)) return true;
+  if (blank(a) || blank(b)) return false;
+  if (isNum(a) && isNum(b)) return Math.abs(a - b) < 1e-9;
+  return String(a).trim() === String(b).trim();
+}
+function colNum(L) { let n = 0; for (const ch of L) n = n * 26 + (ch.charCodeAt(0) - 64); return n; }
+function colLetters(n) { let s = ''; while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; }
+function splitRef(ref) { const m = /^([A-Z]+)(\d+)$/.exec(ref); return { col: m[1], row: +m[2], c: colNum(m[1]) }; }
+const kids = (el, name) => Array.from(el.children).filter(c => c.localName === name);
+const kid = (el, name) => { for (const c of el.children) if (c.localName === name) return c; return null; };
+function richText(el) {
+  let s = '';
+  for (const c of el.children) {
+    if (c.localName === 't') s += c.textContent;
+    else if (c.localName === 'r') { const t = kid(c, 't'); if (t) s += t.textContent; }
+  }
+  return s;
+}
+function cleanText(s) { return String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, '').slice(0, 32767); }
+const fmtNum = (v, d = 2) => isNum(v) ? v.toLocaleString('en-MY', { minimumFractionDigits: d, maximumFractionDigits: d }) : '-';
+const fmtRM = v => isNum(v) ? 'RM ' + fmtNum(v) : '-';
+const fmtPct = v => isNum(v) ? (v * 100).toFixed(1) + '%' : '-';
+const pad = (n, w = 2) => String(n).padStart(w, '0');
+function stamp(d = new Date()) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}`; }
+function niceTime(iso) { try { const d = new Date(iso); return d.toLocaleString('en-MY', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return iso; } }
+const safeName = s => String(s || '').trim().replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '') || 'item';
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+function fnv(bytes) { let x = 0x811c9dc5; for (let i = 0; i < bytes.length; i++) { x ^= bytes[i]; x = Math.imul(x, 0x01000193) >>> 0; } return x.toString(16); }
+function serialToISO(n, d1904) { const base = d1904 ? Date.UTC(1904, 0, 1) : Date.UTC(1899, 11, 30); return new Date(base + Math.round(n) * 86400000).toISOString().slice(0, 10); }
+function isoToSerial(s, d1904) { const [y, m, d] = s.split('-').map(Number); const base = d1904 ? Date.UTC(1904, 0, 1) : Date.UTC(1899, 11, 30); return Math.round((Date.UTC(y, m - 1, d) - base) / 86400000); }
+function parseNumber(s) {
+  const t = String(s).replace(/RM/gi, '').replace(/[,\s]/g, '').replace(/%$/, '');
+  if (t === '') return null;
+  if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)) return NaN;
+  return Number(t);
+}
+function download(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = h('a', { href: url, download: name, style: 'display:none' });
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 5000);
+}
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  del(k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } }
+};
+
+/* ------------------------------------------------------- xlsx layer */
+class XlsxBook {
+  constructor(files, name) {
+    this.files = files; this.name = name; this.sheets = new Map();
+    if (!files['xl/workbook.xml']) throw new Error('This file is not an Excel workbook (.xlsx).');
+    const wb = this.xml('xl/workbook.xml');
+    const pr = wb.getElementsByTagNameNS('*', 'workbookPr')[0];
+    const d = pr && pr.getAttribute('date1904');
+    this.date1904 = d === '1' || d === 'true';
+    const rels = this.xml('xl/_rels/workbook.xml.rels');
+    const relMap = {}; let sstPath = null;
+    for (const r of rels.documentElement.children) {
+      const tg = r.getAttribute('Target') || '';
+      const p = tg.startsWith('/') ? tg.slice(1) : 'xl/' + tg.replace(/^\.\//, '');
+      relMap[r.getAttribute('Id')] = p;
+      if (/\/sharedStrings$/.test(r.getAttribute('Type') || '')) sstPath = p;
+    }
+    this.sheetPaths = new Map();
+    for (const s of wb.getElementsByTagNameNS('*', 'sheet')) {
+      const id = s.getAttributeNS(NS_REL, 'id') || s.getAttribute('r:id');
+      this.sheetPaths.set(s.getAttribute('name'), relMap[id]);
+    }
+    this.sst = [];
+    if (sstPath && files[sstPath]) for (const si of this.xml(sstPath).getElementsByTagNameNS('*', 'si')) this.sst.push(richText(si));
+  }
+  static fromBytes(bytes, name) { return new XlsxBook(fflate.unzipSync(bytes), name); }
+  xml(p) {
+    const data = this.files[p];
+    if (!data) throw new Error('The workbook is missing part ' + p + '.');
+    const doc = new DOMParser().parseFromString(fflate.strFromU8(data), 'application/xml');
+    if (doc.getElementsByTagName('parsererror').length) throw new Error('Could not read ' + p + ' in the workbook.');
+    return doc;
+  }
+  sheet(name) {
+    if (this.sheets.has(name)) return this.sheets.get(name);
+    const p = this.sheetPaths.get(name);
+    if (!p || !this.files[p]) return null;
+    const s = new XSheet(this, name, p); this.sheets.set(name, s); return s;
+  }
+  get dirty() { for (const s of this.sheets.values()) if (s.dirty) return true; return false; }
+  toBytes() {
+    const out = {}; const dirtyPaths = new Map();
+    for (const s of this.sheets.values()) if (s.dirty) dirtyPaths.set(s.path, s);
+    for (const [p, data] of Object.entries(this.files)) {
+      if (dirtyPaths.has(p)) out[p] = fflate.strToU8(dirtyPaths.get(p).serialize());
+      else if (p === 'xl/workbook.xml' && dirtyPaths.size) out[p] = fflate.strToU8(ensureFullCalc(fflate.strFromU8(data)));
+      else out[p] = data;
+    }
+    return fflate.zipSync(out, { level: 6 });
+  }
+}
+function ensureFullCalc(x) {
+  if (/<(\w+:)?calcPr\b[^>]*fullCalcOnLoad="(1|true)"/.test(x)) return x;
+  if (/<(\w+:)?calcPr\b[^>]*fullCalcOnLoad=/.test(x)) return x.replace(/(<(\w+:)?calcPr\b[^>]*?)fullCalcOnLoad="[^"]*"/, '$1fullCalcOnLoad="1"');
+  if (/<(\w+:)?calcPr\b/.test(x)) return x.replace(/<((\w+:)?calcPr)\b/, '<$1 fullCalcOnLoad="1"');
+  const m = /<(\w+:)?(oleSize|customWorkbookViews|pivotCaches|smartTagPr|smartTagTypes|webPublishing|fileRecoveryPr|webPublishObjects|extLst)\b/.exec(x);
+  if (m) return x.slice(0, m.index) + '<calcPr fullCalcOnLoad="1"/>' + x.slice(m.index);
+  return x.replace(/<\/(\w+:)?workbook>\s*$/, s => '<calcPr fullCalcOnLoad="1"/>' + s);
+}
+class XSheet {
+  constructor(book, name, path) {
+    this.book = book; this.name = name; this.path = path; this.dirty = false;
+    this.doc = book.xml(path); this.root = this.doc.documentElement;
+    this.ns = this.root.namespaceURI; this.prefix = this.root.prefix;
+    this.sd = kid(this.root, 'sheetData');
+    this.rows = new Map(); this.cells = new Map();
+    let lastRow = 0;
+    for (const r of kids(this.sd, 'row')) {
+      let n = +r.getAttribute('r'); if (!n) { n = lastRow + 1; r.setAttribute('r', n); } lastRow = n;
+      this.rows.set(n, r);
+      let lastCol = 0;
+      for (const c of kids(r, 'c')) {
+        let ref = c.getAttribute('r');
+        if (ref) lastCol = splitRef(ref).c; else { lastCol++; ref = colLetters(lastCol) + n; c.setAttribute('r', ref); }
+        this.cells.set(ref, c);
+      }
+    }
+  }
+  mk(name) { return this.doc.createElementNS(this.ns, this.prefix ? this.prefix + ':' + name : name); }
+  isFormula(ref) { const c = this.cells.get(ref); return !!(c && kid(c, 'f')); }
+  get(ref) {
+    const c = this.cells.get(ref); if (!c) return null;
+    const t = c.getAttribute('t');
+    if (t === 'inlineStr') { const is = kid(c, 'is'); const s = is ? richText(is) : ''; return s === '' ? null : s; }
+    const v = kid(c, 'v'); const vt = v ? v.textContent : '';
+    if (t === 's') { const s = this.book.sst[+vt]; return blank(s) ? null : s; }
+    if (t === 'str' || t === 'e') return vt === '' ? null : vt;
+    if (t === 'b') return vt === '1' ? 'TRUE' : 'FALSE';
+    if (vt === '') return null;
+    const n = Number(vt); return isNaN(n) ? vt : n;
+  }
+  set(ref, value) {
+    let c = this.cells.get(ref);
+    const empty = blank(value);
+    if (!c) { if (empty) return; c = this.addCell(ref); }
+    if (kid(c, 'f')) throw new Error(`Cell ${this.name}!${ref} holds a formula, so it was not changed.`);
+    while (c.firstChild) c.removeChild(c.firstChild);
+    c.removeAttribute('t');
+    if (!empty) {
+      if (isNum(value)) { const v = this.mk('v'); v.textContent = String(value); c.appendChild(v); }
+      else {
+        c.setAttribute('t', 'inlineStr');
+        const is = this.mk('is'), t = this.mk('t');
+        t.setAttributeNS(NS_XML, 'xml:space', 'preserve');
+        t.textContent = cleanText(value);
+        is.appendChild(t); c.appendChild(is);
+      }
+    }
+    this.dirty = true;
+  }
+  addRow(n) {
+    const r = this.mk('row'); r.setAttribute('r', n);
+    let before = null;
+    for (const [k, el] of this.rows) if (k > n && (!before || k < +before.getAttribute('r'))) before = el;
+    this.sd.insertBefore(r, before); this.rows.set(n, r); return r;
+  }
+  addCell(ref) {
+    const { row, c: cn } = splitRef(ref);
+    const r = this.rows.get(row) || this.addRow(row);
+    r.removeAttribute('spans');
+    const cell = this.mk('c'); cell.setAttribute('r', ref);
+    let before = null;
+    for (const x of kids(r, 'c')) if (splitRef(x.getAttribute('r')).c > cn) { before = x; break; }
+    if (!before) before = kid(r, 'extLst');
+    r.insertBefore(cell, before); this.cells.set(ref, cell); return cell;
+  }
+  findInColumn(col, text, fromRow = 1, toRow = 12) {
+    for (let r = fromRow; r <= toRow; r++) { const v = this.get(col + r); if (typeof v === 'string' && v.trim() === text) return r; }
+    return 0;
+  }
+  headerMap(row, maxCol = 160) {
+    const map = {};
+    for (let c = 1; c <= maxCol; c++) { const v = this.get(colLetters(c) + row); if (typeof v === 'string' && v.trim()) map[v.trim()] = colLetters(c); }
+    return map;
+  }
+  serialize() {
+    let s = new XMLSerializer().serializeToString(this.doc);
+    s = s.replace(/^<\?xml[^>]*\?>\s*/, '');
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' + s;
+  }
+}
+
+/* ------------------------------------------------------ field setup */
+const DEFAULT_STATUS = ['Example', 'Collecting', 'Quoted', 'Price approved', 'Published', 'On hold', 'Dropped'];
+const DEFAULT_CUR = ['MYR', 'CNY', 'USD', 'SGD', 'THB', 'JPY'];
+const DEFAULTS = { margin: 0.40, fees: 0.03, pack: 1.50, tol: 0.10 };
+const H = {
+  sku: 'SKU', name: 'Product Name', brand: 'Brand', variant: 'Model / Variant', subtype: 'Sub-type', status: 'Status',
+  image: 'Image / Photo Link', supId: 'Supplier ID', cur: 'Currency', unit: 'Unit Cost (supplier currency)',
+  ship: 'Inbound Shipping per Unit (RM)', duty: 'Duty / Other per Unit (RM)', m1: 'Competitor Price 1 (RM)',
+  m2: 'Competitor Price 2 (RM)', tgt: 'Target Margin (blank = default)', final: 'Final Retail Price (RM)',
+  dataSrc: 'Data Source', notes: 'Notes', qdate: 'Quote Date'
+};
+const ID_FIELDS = [
+  { h: H.sku, type: 'text', req: true, hint: 'Unique code. A new one is suggested for you.' },
+  { h: H.name, type: 'text', req: true, wide: true, hint: 'Use the same name for every variant of one listing.' },
+  { h: H.brand, type: 'list', src: 'brand' },
+  { h: H.variant, type: 'text', ph: 'e.g. Size 3000' },
+  { h: H.subtype, type: 'list', src: 'subtype' },
+  { h: H.status, type: 'select', src: 'status' }
+];
+const DESC_FIELDS = [
+  { h: 'Short Description (EN)', type: 'area' },
+  { h: 'Short Description (BM)', type: 'area', hint: 'Bahasa Melayu text for the website (optional).' },
+  { h: 'Key Features', type: 'area', hint: 'Separate features with semicolons.' },
+  { h: 'In the Box', type: 'text' },
+  { h: 'Warranty', type: 'text', ph: 'e.g. 6 months' }
+];
+const SUP_FIELDS = [
+  { h: H.supId, type: 'select', src: 'supplier', label: 'Supplier' },
+  { h: 'Supplier Item Code', type: 'text' },
+  { h: H.qdate, type: 'date' },
+  { h: H.cur, type: 'select', src: 'currency' },
+  { h: H.unit, type: 'num', label: 'Unit cost (supplier currency)' },
+  { h: 'MOQ (units)', type: 'int', label: 'MOQ (units)' },
+  { h: H.ship, type: 'money', label: 'Inbound shipping per unit' },
+  { h: H.duty, type: 'money', label: 'Duty / other per unit' },
+  { h: 'Lead Time (days)', type: 'int' }
+];
+const MKT_FIELDS = [
+  { h: H.m1, type: 'money', label: 'Competitor price 1' },
+  { h: 'Competitor 1 Source / Link', type: 'text', ph: 'Shop name or link' },
+  { h: H.m2, type: 'money', label: 'Competitor price 2' },
+  { h: 'Competitor 2 Source / Link', type: 'text', ph: 'Shop name or link' }
+];
+const PRICE_FIELDS = [
+  { h: H.tgt, type: 'pct', label: 'Target margin for this item', hint: 'Leave blank to use the default margin from Settings.' },
+  { h: H.final, type: 'money', key: true, label: 'Final retail price (your decision)' }
+];
+const TRACK_FIELDS = [
+  { h: 'Specs Verified with Supplier?', type: 'select', opts: ['Yes', 'No', 'Partly'], label: 'Specs verified with supplier?' },
+  { h: H.dataSrc, type: 'area', hint: 'Where the information came from. Quote files you attach are listed here.' },
+  { h: H.notes, type: 'area' }
+];
+const IMAGE_FIELD = { h: H.image, type: 'area', label: 'Photo links and files', hint: 'Links or attachment paths, separated by semicolons. Photos you add below are listed here automatically.' };
+const L = (h, opts, ph) => ({ h, type: 'list', store: 'auto', opts, ph });
+const A = (h, ph) => ({ h, type: 'text', store: 'auto', ph });
+const CATEGORY_DEFS = [
+  { sheet: 'Reels', code: 'REL', specs: [
+    L('Reel Type', ['Spinning', 'Baitcasting', 'Jigging', 'Overhead', 'Surf / long cast']), A('Size / Series', 'e.g. 3000'),
+    A('Ball Bearings', 'e.g. 13+1BB'), A('Gear Ratio', 'e.g. 7.5:1'), A('Retrieve per Turn (cm)'), A('Max Drag (kg)'), A('Weight (g)'),
+    A('Line Capacity Mono (mm/m)', 'e.g. 0.30/200'), A('Line Capacity PE (#/m)', 'e.g. #2/200'),
+    L('Spool Material', ['Aluminium', 'Graphite', 'Plastic']), L('Body Material', ['Aluminium', 'Graphite', 'Carbon', 'Plastic']),
+    L('Handle (L/R)', ['Left', 'Right', 'Left / Right interchangeable']), L('Drag System', ['Front drag', 'Rear drag', 'Star drag', 'Lever drag']),
+    L('Saltwater Use', ['Yes', 'No'])] },
+  { sheet: 'Rods', code: 'ROD', specs: [
+    L('Rod Type', ['Spinning', 'Casting', 'Jigging', 'Surf', 'Telescopic', 'Fly']), A('Length (ft)'), A('Sections'),
+    A('Line Weight (lb)', 'e.g. 8-17'), A('Lure Weight (g)', 'e.g. 7-28'), L('Power', ['UL', 'L', 'ML', 'M', 'MH', 'H', 'XH']),
+    L('Action', ['Extra fast', 'Fast', 'Moderate', 'Slow']), L('Blank Material', ['Carbon', 'Fibreglass', 'Composite']),
+    A('Guides', 'e.g. Fuji K-guides'), A('Reel Seat'), L('Handle Material', ['EVA', 'Cork', 'Split-grip EVA']),
+    A('Closed Length (cm)'), A('Weight (g)')] },
+  { sheet: 'Lines', code: 'LIN', specs: [
+    L('Line Type', ['PE braid', 'Monofilament', 'Fluorocarbon', 'Leader']), A('PE Size (#)'), A('Strength (lb)'), A('Strength (kg)'),
+    A('Diameter (mm)'), A('Length (m)'), L('Strands / Weave', ['X4', 'X8', 'X9', 'X12']), A('Colour'), A('Coating'),
+    L('Water Type', ['Freshwater', 'Saltwater', 'Both'])] },
+  { sheet: 'Lures & Hooks', code: 'LUR', specs: [
+    L('Lure / Hook Type', ['Minnow', 'Popper', 'Pencil', 'Crankbait', 'Jig', 'Spoon', 'Soft plastic', 'Spinner', 'Frog', 'Hook']),
+    A('Length (mm)'), A('Weight (g)'), A('Swimming Depth (m)'), L('Buoyancy', ['Floating', 'Sinking', 'Suspending']), A('Hook Size'),
+    A('Hook Type / Count', 'e.g. 2 x treble #6'), A('Colour / Pattern'), A('Target Species'), A('Material'), A('Pack Quantity')] },
+  { sheet: 'Accessories', code: 'ACC', specs: [
+    L('Item Type', ['Tackle box', 'Bag', 'Pliers', 'Scale', 'Rod holder', 'Swivels / snaps', 'Sinkers', 'Light', 'Other']),
+    A('Size / Dimensions'), A('Weight (g)'), A('Material'), A('Colour'), A('Capacity / Rating'), A('Compatible With'), A('Pack Quantity')] }
+];
+const SUPPLIER_SECTIONS = [
+  ['Supplier', 'Who they are', [
+    { h: 'Supplier ID', type: 'text', req: true, hint: 'A new ID is suggested for you.' }, { h: 'Supplier Name', type: 'text', req: true, wide: true },
+    { h: 'Type', type: 'select', opts: ['Manufacturer', 'Wholesaler', 'Distributor', 'Agent', 'Marketplace seller'] },
+    { h: 'Country', type: 'list', opts: ['Malaysia', 'China', 'Singapore', 'Thailand', 'Japan', 'Taiwan', 'South Korea', 'United States'] }]],
+  ['Contact', 'How to reach them', [
+    { h: 'Contact Person', type: 'text' }, { h: 'Phone / WhatsApp', type: 'text', input: 'tel' }, { h: 'Email', type: 'text', input: 'email' },
+    { h: 'Website / Store Link', type: 'text' }]],
+  ['Terms', 'Buying terms', [
+    { h: 'Default Currency', type: 'select', src: 'currency' }, { h: 'Payment Terms', type: 'text' }, { h: 'Lead Time (days)', type: 'int' },
+    { h: 'Min. Order Value', type: 'text', store: 'auto' }, { h: 'Shipping Terms', type: 'text' },
+    { h: 'Brands / Categories Supplied', type: 'area' }, { h: 'Notes', type: 'area' }]]
+];
+const SUPPLIER_FIELDS = SUPPLIER_SECTIONS.flatMap(s => s[2]);
+const productFields = def => [...ID_FIELDS, IMAGE_FIELD, ...DESC_FIELDS, ...def.specs, ...SUP_FIELDS, ...MKT_FIELDS, ...PRICE_FIELDS, ...TRACK_FIELDS];
+
+/* ------------------------------------------------------------ state */
+const S = {
+  book: null, fileName: '', fileSig: '', cats: {}, sup: null, settings: null,
+  changes: [], unsaved: 0, editor: store.get('ks.editor', ''), dir: null, blobs: {},
+  view: 'products', form: null, sform: null,
+  filter: { q: '', cat: 'all', status: 'all', sup: 'all' }, sfilter: ''
+};
+
+/* ------------------------------------------------------------ model */
+function loadCollection(kind, sheetName, keyField, fields, fixedRows) {
+  const sh = S.book.sheet(sheetName);
+  if (!sh) return null;
+  const hr = sh.findInColumn('A', keyField, 1, 12) || sh.findInColumn('B', keyField, 1, 12);
+  if (!hr) throw new Error(`Could not find the header row on the "${sheetName}" sheet.`);
+  const cols = sh.headerMap(hr);
+  const present = fields.filter(f => cols[f.h]);
+  const missing = fields.filter(f => !cols[f.h]).map(f => f.h);
+  const first = hr + 1; let last = first - 1;
+  if (fixedRows) last = first + fixedRows - 1;
+  else {
+    const lc = cols['Landed Cost (RM)'];
+    if (lc) for (let r = first; r < first + 5000; r++) { if (sh.isFormula(lc + r)) last = r; else if (r > last + 3) break; }
+    if (last < first) last = first + 99;
+  }
+  const coll = { kind, sheetName, sh, cols, keyField, fields: present, missing, first, last, records: [] };
+  for (let r = first; r <= last; r++) {
+    const vals = {};
+    for (const f of present) vals[f.h] = sh.get(cols[f.h] + r);
+    const rec = { coll, row: r, vals, used: false };
+    rec.used = present.some(f => !blank(vals[f.h]));
+    coll.records.push(rec);
+  }
+  return coll;
+}
+function loadSettings() {
+  const sh = S.book.sheet('Settings');
+  const st = { sh, items: [], fx: [], statuses: [] };
+  if (!sh) { st.statuses = DEFAULT_STATUS.slice(); return st; }
+  const labels = [['margin', /^Default target gross margin/i, 'pct'], ['fees', /^Selling fees/i, 'pct'],
+    ['pack', /^Packaging cost/i, 'money'], ['tol', /^Above-market tolerance/i, 'pct']];
+  for (let r = 1; r <= 60; r++) {
+    const b = sh.get('B' + r); if (typeof b !== 'string') continue;
+    for (const [k, re, type] of labels) if (re.test(b.trim())) st.items.push({ k, label: b.trim(), ref: 'C' + r, type, value: sh.get('C' + r) });
+    if (b.trim() === 'Currency' && !st.fx.length) {
+      for (let rr = r + 1; rr < r + 40; rr++) { const cur = sh.get('B' + rr); if (blank(cur)) break; st.fx.push({ cur: String(cur).trim(), ref: 'C' + rr, value: sh.get('C' + rr) }); }
+    }
+  }
+  const sr = sh.findInColumn('F', 'Status list', 1, 60);
+  if (sr) for (let rr = sr + 1; rr < sr + 40; rr++) { const v = sh.get('F' + rr); if (blank(v)) break; st.statuses.push(String(v)); }
+  if (!st.statuses.length) st.statuses = DEFAULT_STATUS.slice();
+  return st;
+}
+function setting(k) { const it = S.settings && S.settings.items.find(i => i.k === k); return it && isNum(it.value) ? it.value : DEFAULTS[k]; }
+function fxRate(cur) { if (!cur) return null; const f = S.settings.fx.find(x => x.cur === String(cur).trim()); return f && isNum(f.value) ? f.value : null; }
+function currencies() { const l = S.settings && S.settings.fx.length ? S.settings.fx.map(f => f.cur) : DEFAULT_CUR; return l; }
+const catList = () => CATEGORY_DEFS.map(d => S.cats[d.sheet]).filter(Boolean);
+const allProducts = () => catList().flatMap(c => c.records.filter(r => r.used));
+const suppliers = () => S.sup ? S.sup.records.filter(r => r.used) : [];
+function supplierName(id) { const r = suppliers().find(s => eq(s.vals['Supplier ID'], id)); return r ? r.vals['Supplier Name'] : null; }
+function findByKey(coll, key, exclude) {
+  if (blank(key)) return null;
+  const k = String(key).trim().toLowerCase();
+  return coll.records.find(r => r !== exclude && r.used && !blank(r.vals[coll.keyField]) && String(r.vals[coll.keyField]).trim().toLowerCase() === k) || null;
+}
+function findSkuAnywhere(sku, exclude) { for (const c of catList()) { const r = findByKey(c, sku, exclude); if (r) return r; } return null; }
+function nextSku(cat) {
+  const pre = `KS-${cat.def.code}-`; let max = 0;
+  for (const c of catList()) for (const r of c.records) {
+    const s = r.vals[H.sku]; if (typeof s !== 'string' || !s.toUpperCase().startsWith(pre)) continue;
+    const n = parseInt(s.slice(pre.length), 10); if (n > max) max = n;
+  }
+  return pre + pad(max + 1, 3);
+}
+function nextSupplierId() {
+  let max = 0;
+  for (const r of S.sup.records) { const m = /^SUP-(\d+)$/i.exec(String(r.vals['Supplier ID'] || '')); if (m) max = Math.max(max, +m[1]); }
+  return 'SUP-' + pad(max + 1, 3);
+}
+
+/* ------------------------------------------------- pricing (mirrors the sheet formulas) */
+function calc(v) {
+  const n = x => isNum(x) ? x : null;
+  const fx = fxRate(v[H.cur]);
+  const uc = n(v[H.unit]);
+  const costRm = uc != null && fx != null ? uc * fx : null;
+  const landed = costRm != null ? costRm + (n(v[H.ship]) || 0) + (n(v[H.duty]) || 0) : null;
+  const ms = [n(v[H.m1]), n(v[H.m2])].filter(x => x != null);
+  const mktAvg = ms.length ? ms.reduce((a, b) => a + b, 0) / ms.length : null;
+  const tgt = n(v[H.tgt]); const tgtUsed = tgt != null ? tgt : setting('margin');
+  const fees = setting('fees'), pack = setting('pack'), tol = setting('tol');
+  let sugg = null, suggNote = '';
+  if (landed != null) {
+    const den = 1 - tgtUsed - fees;
+    if (den <= 0) suggNote = 'Check margin';
+    else sugg = Math.ceil(+(((landed + pack) / den).toPrecision(15))) - 0.1;
+  }
+  const vsMkt = sugg && mktAvg ? sugg / mktAvg - 1 : null;
+  const final = n(v[H.final]);
+  const profit = final != null && landed != null ? final * (1 - fees) - landed - pack : null;
+  const margin = profit != null && final ? profit / final : null;
+  let check = '';
+  if (margin != null) check = profit < 0 ? 'BELOW COST' : margin < tgtUsed - 1e-12 ? 'BELOW TARGET' : (mktAvg && final > mktAvg * (1 + tol)) ? 'ABOVE MARKET' : 'OK';
+  return { fx, costRm, landed, mktAvg, tgtUsed, sugg, suggNote, vsMkt, final, profit, margin, check, fees, pack, tol };
+}
+const CHECK_CLASS = { 'BELOW COST': 'bad', 'BELOW TARGET': 'warn', 'ABOVE MARKET': 'amber', 'OK': 'ok' };
+const CHECK_TEXT = { 'BELOW COST': 'Below cost', 'BELOW TARGET': 'Below target', 'ABOVE MARKET': 'Above market', 'OK': 'Price OK' };
+const checkBadge = c => c ? h('span', { class: 'badge ' + CHECK_CLASS[c] }, CHECK_TEXT[c]) : null;
+const STATUS_CLASS = { 'Example': 'grey', 'Collecting': 'grey', 'Quoted': 'blue', 'Price approved': 'amber', 'Published': 'green', 'On hold': 'warn', 'Dropped': 'bad' };
+const statusBadge = s => blank(s) ? null : h('span', { class: 'badge ' + (STATUS_CLASS[s] || 'grey') }, String(s));
+
+/* ------------------------------------------------------- form fields */
+let fieldSeq = 0;
+function toDisplay(f, v) {
+  if (blank(v)) return '';
+  if (f.type === 'pct') return isNum(v) ? String(+(v * 100).toFixed(4)) : String(v);
+  if (f.type === 'date') return isNum(v) ? serialToISO(v, S.book.date1904) : String(v);
+  return String(v);
+}
+function parseField(f, raw) {
+  const s = String(raw == null ? '' : raw);
+  const t = s.trim();
+  if (t === '') return { value: null };
+  switch (f.type) {
+    case 'num': case 'money': {
+      const n = parseNumber(t); if (isNaN(n)) return { error: 'Enter a number, for example 12.50' };
+      if (n < 0) return { error: 'Cannot be negative' }; return { value: n };
+    }
+    case 'int': {
+      const n = parseNumber(t); if (isNaN(n) || !Number.isInteger(n)) return { error: 'Enter a whole number' };
+      if (n < 0) return { error: 'Cannot be negative' }; return { value: n };
+    }
+    case 'pct': {
+      const n = parseNumber(t); if (isNaN(n)) return { error: 'Enter a percentage, for example 35' };
+      if (n < 0 || n > 90) return { error: 'Use a value from 0 to 90 (%)' }; return { value: +(n / 100).toFixed(6) };
+    }
+    case 'date': {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(t)) return { error: 'Pick a date' };
+      return { value: isoToSerial(t, S.book.date1904) };
+    }
+    default:
+      if (f.store === 'auto' && /^-?\d+(\.\d+)?$/.test(t) && !/^0\d/.test(t)) return { value: Number(t) };
+      return { value: f.type === 'area' ? s.replace(/\s+$/, '') : t };
+  }
+}
+function optionsFor(f, ctx) {
+  if (f.opts) return f.opts.map(o => ({ value: o, label: o }));
+  switch (f.src) {
+    case 'status': return S.settings.statuses.map(o => ({ value: o, label: o }));
+    case 'currency': return currencies().map(o => ({ value: o, label: o }));
+    case 'supplier': return suppliers().map(r => ({ value: String(r.vals['Supplier ID']), label: `${r.vals['Supplier ID']}  ${r.vals['Supplier Name'] || ''}` }));
+    case 'brand': { const set = new Set(); for (const r of allProducts()) if (!blank(r.vals[H.brand])) set.add(String(r.vals[H.brand])); return [...set].sort().map(o => ({ value: o, label: o })); }
+    case 'subtype': { const set = new Set(); if (ctx && ctx.cat) for (const r of ctx.cat.records) if (r.used && !blank(r.vals[H.subtype])) set.add(String(r.vals[H.subtype])); return [...set].sort().map(o => ({ value: o, label: o })); }
+  }
+  return [];
+}
+function fieldEl(f, form, ctx) {
+  const id = 'f' + (++fieldSeq);
+  const value = form.vals[f.h];
+  const disp = toDisplay(f, value);
+  let input, dl = null;
+  if (f.type === 'area') { input = h('textarea', { class: 'inp', id, rows: 3 }); input.value = disp; }
+  else if (f.type === 'select') {
+    input = h('select', { class: 'inp', id });
+    input.appendChild(h('option', { value: '' }, 'Select...'));
+    let found = false;
+    for (const o of optionsFor(f, ctx)) { const op = h('option', { value: o.value }, o.label); if (String(o.value) === disp) found = true; input.appendChild(op); }
+    if (disp && !found) input.appendChild(h('option', { value: disp }, disp + ' (not in list)'));
+    input.value = disp;
+  } else {
+    const attrs = { class: 'inp', id, type: f.type === 'date' ? 'date' : (f.input || 'text'), autocomplete: 'off', placeholder: f.ph || null };
+    if (['num', 'money', 'pct'].includes(f.type)) attrs.inputmode = 'decimal';
+    if (f.type === 'int') attrs.inputmode = 'numeric';
+    if (f.type === 'list') { attrs.list = id + 'l'; dl = h('datalist', { id: id + 'l' }, optionsFor(f, ctx).map(o => h('option', { value: o.value }))); }
+    input = h('input', attrs); input.value = disp;
+  }
+  if (f.key) input.classList.add('key');
+  if (!eq(form.orig[f.h], value)) input.classList.add('changed');
+  input.dataset.h = f.h;
+  const err = h('div', { class: 'errmsg hidden' });
+  const handler = () => {
+    const r = parseField(f, input.value);
+    if (r.error) { form.errors[f.h] = r.error; input.classList.add('err'); err.textContent = r.error; err.classList.remove('hidden'); }
+    else { delete form.errors[f.h]; input.classList.remove('err'); err.classList.add('hidden'); form.vals[f.h] = r.value; }
+    input.classList.toggle('changed', !eq(form.orig[f.h], form.vals[f.h]));
+    if (form.onChange) form.onChange(f, r);
+  };
+  input.addEventListener('input', handler);
+  input.addEventListener('change', handler);
+  let ctl = input;
+  if (f.type === 'money') ctl = h('div', { class: 'affix pre' }, h('span', null, 'RM'), input);
+  if (f.type === 'pct') ctl = h('div', { class: 'affix post' }, input, h('span', null, '%'));
+  const wide = f.type === 'area' || f.wide;
+  return h('div', { class: 'field' + (wide ? ' full' : '') },
+    h('label', { for: id }, f.label || f.h, f.req ? h('span', { class: 'req' }, ' *') : null),
+    ctl, dl, err, f.hint ? h('div', { class: 'hint' }, f.hint) : null);
+}
+function setFormValue(form, hd, value) {
+  form.vals[hd] = value;
+  const input = document.querySelector(`[data-h="${CSS.escape(hd)}"]`);
+  if (input) { input.value = blank(value) ? '' : String(value); input.classList.toggle('changed', !eq(form.orig[hd], value)); }
+}
+const formDirty = form => !!form && (Object.keys(form.errors).length > 0 || Object.keys(form.vals).some(k => !eq(form.orig[k], form.vals[k])));
+function card(title, sub, body) {
+  return h('section', { class: 'card' }, h('div', { class: 'card-head' }, h('h3', null, title), sub ? h('p', null, sub) : null), body);
+}
+
+/* ------------------------------------------------- change log and commits */
+function logChange(entry) {
+  entry.id = uid(); entry.at = new Date().toISOString(); entry.editor = S.editor || 'Unnamed';
+  S.changes.push(entry); S.unsaved++;
+  persistSession(); updateHeader();
+}
+function commit(coll, rec, newVals, meta = {}) {
+  const isNew = !rec;
+  if (isNew) {
+    rec = coll.records.find(r => !r.used);
+    if (!rec) throw new Error(`The ${coll.sheetName} sheet is full (${coll.records.length} rows). Add more pre-formatted rows in Excel first.`);
+  }
+  const key = isNew ? '' : (rec.vals[coll.keyField] ?? '');
+  const fields = {};
+  for (const f of coll.fields) {
+    if (!(f.h in newVals)) continue;
+    const o = rec.vals[f.h] ?? null, n = newVals[f.h] ?? null;
+    if (!eq(o, n)) fields[f.h] = { old: o, new: n };
+  }
+  if (!Object.keys(fields).length) return { rec, changed: false };
+  for (const [hd, ch] of Object.entries(fields)) { coll.sh.set(coll.cols[hd] + rec.row, ch.new); rec.vals[hd] = ch.new; }
+  rec.used = coll.fields.some(f => !blank(rec.vals[f.h]));
+  logChange({ kind: coll.kind, sheet: coll.sheetName, key: blank(key) ? '' : String(key), isNew, row: rec.row,
+    label: String(rec.vals[coll.keyField] ?? key ?? ''), removed: !rec.used, fields, note: meta.note || '' });
+  return { rec, changed: true };
+}
+function commitSetting(item, value, note) {
+  if (eq(item.value, value)) return false;
+  const old = item.value ?? null;
+  S.settings.sh.set(item.ref, value); item.value = value;
+  logChange({ kind: 'setting', sheet: 'Settings', key: item.ref, isNew: false, label: item.label || item.cur, fields: { [item.label || item.cur]: { old, new: value } }, note: note || '' });
+  return true;
+}
+function persistSession() {
+  if (!S.fileSig) return;
+  const ok = store.set('ks.session', { sig: S.fileSig, file: S.fileName, downloaded: S.unsaved === 0, pending: S.unsaved, changes: S.changes });
+  if (!ok) console.warn('Could not keep a backup of unsaved changes in this browser.');
+}
+
+/* ----------------------------------------- applying change sets (restore and partner import) */
+function applyChangeSet(changes, mode) {
+  const res = { applied: 0, added: [], conflicts: [], skipped: [], renamed: [], same: 0 };
+  const rename = new Map();
+  const note = mode === 'restore' ? 'Restored unsaved change' : 'Imported';
+  for (const ch of changes) {
+    const by = ch.editor || 'Unknown';
+    const tag = mode === 'restore' ? note : `${note} from ${by}`;
+    if (ch.kind === 'setting') {
+      const items = [...S.settings.items, ...S.settings.fx];
+      const it = items.find(i => i.ref === ch.key);
+      const fv = Object.values(ch.fields)[0];
+      if (!it || !fv) { res.skipped.push({ ch, why: 'Setting not found' }); continue; }
+      if (eq(it.value, fv.new)) { res.same++; continue; }
+      if (eq(it.value, fv.old)) { commitSetting(it, fv.new, tag); res.applied++; }
+      else res.conflicts.push({ type: 'setting', item: it, hd: it.label || it.cur, cur: it.value, theirs: fv.new, by, at: ch.at, label: 'Settings' });
+      continue;
+    }
+    const coll = ch.kind === 'supplier' ? S.sup : S.cats[ch.sheet];
+    if (!coll) { res.skipped.push({ ch, why: `Sheet "${ch.sheet}" not found` }); continue; }
+    const rkey = ch.kind + '|' + ch.sheet + '|' + String(ch.key).toLowerCase();
+    let key = rename.has(rkey) ? rename.get(rkey) : ch.key;
+    const vals = {}; for (const [hd, fv] of Object.entries(ch.fields)) if (coll.cols[hd]) vals[hd] = fv.new;
+    if (ch.isNew) {
+      const wanted = vals[coll.keyField];
+      const clash = ch.kind === 'product' ? findSkuAnywhere(wanted) : findByKey(coll, wanted);
+      if (clash) {
+        const same = Object.entries(vals).every(([hd, v]) => eq(clash.vals[hd], v));
+        if (same) { res.same++; continue; }
+        const nk = ch.kind === 'product' ? nextSku(coll) : nextSupplierId();
+        rename.set(ch.kind + '|' + ch.sheet + '|' + String(wanted).toLowerCase(), nk);
+        res.renamed.push({ from: wanted, to: nk, by });
+        vals[coll.keyField] = nk;
+      }
+      try { const { rec } = commit(coll, null, vals, { note: tag }); res.added.push(rec); }
+      catch (e) { res.skipped.push({ ch, why: e.message }); }
+      continue;
+    }
+    const rec = findByKey(coll, key);
+    if (!rec) { res.skipped.push({ ch, why: `${ch.kind === 'product' ? 'Product' : 'Supplier'} ${key} is not in this workbook` }); continue; }
+    const apply = {}; const before = res.conflicts.length;
+    for (const [hd, fv] of Object.entries(ch.fields)) {
+      if (!coll.cols[hd]) continue;
+      const cur = rec.vals[hd] ?? null;
+      if (eq(cur, fv.new)) continue;
+      if (eq(cur, fv.old)) apply[hd] = fv.new;
+      else res.conflicts.push({ type: 'record', coll, rec, hd, cur, theirs: fv.new, by, at: ch.at, label: `${rec.vals[coll.keyField] || ''} ${coll.kind === 'product' ? rec.vals[H.name] || '' : rec.vals['Supplier Name'] || ''}` });
+    }
+    if (Object.keys(apply).length) {
+      const newKey = apply[coll.keyField];
+      commit(coll, rec, apply, { note: tag }); res.applied++;
+      if (!blank(newKey)) rename.set(ch.kind + '|' + ch.sheet + '|' + String(newKey).toLowerCase(), String(newKey));
+    } else if (res.conflicts.length === before) res.same++;
+  }
+  return res;
+}
+
+/* -------------------------------------------------------- UI basics */
+let toastTimer = null;
+function toast(msg, kind) {
+  const t = $('#toast'); t.textContent = msg; t.className = 'toast' + (kind ? ' ' + kind : '');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add('hidden'), kind === 'bad' ? 9000 : 5000);
+}
+function modal(title, body, actions) {
+  return new Promise(resolve => {
+    const m = $('#modal'); const bodyEl = $('#modalBody'); const act = $('#modalActions');
+    $('#modalTitle').textContent = title;
+    bodyEl.innerHTML = ''; act.innerHTML = '';
+    if (typeof body === 'string') bodyEl.appendChild(h('p', null, body)); else if (body) bodyEl.appendChild(body);
+    const close = v => { m.classList.add('hidden'); document.removeEventListener('keydown', onKey); resolve(v); };
+    const onKey = e => { if (e.key === 'Escape') close(null); };
+    document.addEventListener('keydown', onKey);
+    for (const a of actions) act.appendChild(h('button', { class: 'btn' + (a.primary ? ' primary' : '') + (a.danger ? ' danger' : ''), onclick: () => close(a.value) }, a.label));
+    m.classList.remove('hidden');
+    const p = act.querySelector('.primary') || act.lastChild; if (p) p.focus();
+  });
+}
+async function guard(fn) {
+  const f = S.view === 'suppliers' ? S.sform : S.form;
+  if (formDirty(f)) {
+    const v = await modal('Discard unsaved edits?', 'The open form has edits that are not saved into the workbook yet.', [
+      { label: 'Keep editing', value: false }, { label: 'Discard edits', value: true, danger: true }]);
+    if (!v) return;
+  }
+  fn();
+}
+async function askEditorName() {
+  const inp = h('input', { class: 'inp plain', placeholder: 'Your name, e.g. Ghazali', value: S.editor || '' });
+  const body = h('div', null, h('p', null, 'Your name goes into the file name of each saved copy and into the change history, so partners can see who changed what.'), inp);
+  setTimeout(() => inp.focus(), 50);
+  const v = await modal('Who is editing?', body, [{ label: 'Cancel', value: null }, { label: 'Continue', value: 'ok', primary: true }]);
+  if (v !== 'ok') return false;
+  const name = inp.value.trim(); if (!name) { toast('Please enter your name first.', 'warn'); return false; }
+  setEditor(name); return true;
+}
+function setEditor(name) { S.editor = name; store.set('ks.editor', name); const e = $('#editorName'); if (e && e.value !== name) e.value = name; const w = $('#welcomeEditor'); if (w && w.value !== name) w.value = name; }
+
+function updateHeader() {
+  const fi = $('#fileInfo'); fi.innerHTML = '';
+  if (!S.book) { fi.appendChild(h('span', { class: 'fname' }, 'No workbook open')); }
+  else {
+    fi.appendChild(h('span', { class: 'fname', title: S.fileName }, S.fileName));
+    fi.appendChild(S.unsaved ? h('span', { class: 'pill unsaved' }, `${S.unsaved} change${S.unsaved > 1 ? 's' : ''} not downloaded`) : h('span', { class: 'pill saved' }, 'All changes downloaded'));
+  }
+  $('#btnSave').disabled = !S.book;
+  $('#tabs').classList.toggle('hidden', !S.book);
+}
+function setView(v) {
+  S.view = v;
+  for (const b of document.querySelectorAll('.tab')) b.classList.toggle('active', b.dataset.view === v);
+  for (const s of document.querySelectorAll('.view')) s.classList.toggle('hidden', s.id !== 'view-' + v);
+  if (v === 'products') { renderProductList(); renderProductForm(); }
+  if (v === 'suppliers') { renderSupplierList(); renderSupplierForm(); }
+  if (v === 'settings') renderSettings();
+  if (v === 'sync') renderSync();
+  window.scrollTo(0, 0);
+}
+
+/* ---------------------------------------------------- opening files */
+async function openWorkbookFile(file) {
+  if (!file) return;
+  if (S.book && S.unsaved) {
+    const v = await modal('Open another workbook?', `You have ${S.unsaved} change(s) that are not downloaded yet. Opening another file will close this one.`, [
+      { label: 'Cancel', value: false }, { label: 'Download first', value: 'save', primary: true }, { label: 'Open anyway', value: true, danger: true }]);
+    if (!v) return; if (v === 'save') { await saveWorkbook(); return; }
+  }
+  try {
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    loadBook(bytes, file.name);
+  } catch (e) { console.error(e); toast('Could not open this file: ' + e.message, 'bad'); return; }
+  const prev = store.get('ks.session', null);
+  if (prev && prev.sig === S.fileSig && !prev.downloaded && prev.changes && prev.changes.length) {
+    const n = prev.changes.length, p = prev.pending || n;
+    const msg = p < n
+      ? `This browser kept ${n} change(s) made to this file last time (last one ${niceTime(prev.changes[n - 1].at)}). ${n - p} of them are already in a downloaded copy, ${p} are not. If you meant to continue from the downloaded copy, open that file instead. Restore all ${n} onto this file?`
+      : `This browser kept ${n} change(s) to this workbook that were never downloaded (last one ${niceTime(prev.changes[n - 1].at)}). Restore them now?`;
+    const v = await modal('Restore unsaved changes?', msg, [
+      { label: 'No, start fresh', value: false }, { label: 'Restore changes', value: true, primary: true }]);
+    if (v) { const r = applyChangeSet(prev.changes, 'restore'); toast(`Restored ${r.applied + r.added.length} change(s). Download the workbook to keep them.`); }
+  }
+  setView('products');
+}
+function loadBook(bytes, name) {
+  const book = XlsxBook.fromBytes(bytes, name);
+  const cats = {};
+  S.book = book;
+  try {
+    for (const def of CATEGORY_DEFS) { const c = loadCollection('product', def.sheet, H.sku, productFields(def), 0); if (c) { c.def = def; cats[def.sheet] = c; } }
+    if (!Object.keys(cats).length) throw new Error('This workbook has none of the product sheets (Reels, Rods, Lines, Lures & Hooks, Accessories).');
+    S.cats = cats;
+    S.settings = loadSettings();
+    S.sup = loadCollection('supplier', 'Suppliers', 'Supplier ID', SUPPLIER_FIELDS, 60);
+  } catch (e) { S.book = null; S.cats = {}; throw e; }
+  S.fileName = name; S.fileSig = name + '|' + bytes.length + '|' + fnv(bytes);
+  S.changes = []; S.unsaved = 0; S.form = null; S.sform = null; S.blobs = {};
+  $('#welcome').classList.add('hidden');
+  updateHeader();
+}
+function outputName() {
+  const base = S.fileName.replace(/\.xlsx$/i, '').replace(/_[A-Za-z0-9.-]+_\d{4}-\d{2}-\d{2}_\d{4}$/, '');
+  return `${base}_${safeName(S.editor)}_${stamp()}.xlsx`;
+}
+async function saveWorkbook() {
+  if (!S.book) return;
+  const f = S.view === 'suppliers' ? S.sform : S.form;
+  if (formDirty(f)) {
+    const v = await modal('Save the open form first?', 'The form on screen has edits that are not in the workbook yet.', [
+      { label: 'Cancel', value: null }, { label: 'Download without them', value: 'skip' }, { label: 'Save form, then download', value: 'save', primary: true }]);
+    if (!v) return;
+    if (v === 'save') { const ok = S.view === 'suppliers' ? saveSupplier() : saveProduct(); if (!ok) return; }
+  }
+  if (!S.editor && !(await askEditorName())) return;
+  let bytes;
+  try { bytes = S.book.toBytes(); } catch (e) { console.error(e); toast('Could not build the workbook: ' + e.message, 'bad'); return; }
+  const name = outputName();
+  const blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  let where = 'downloaded';
+  if (S.dir) {
+    try { const fh = await S.dir.getFileHandle(name, { create: true }); const w = await fh.createWritable(); await w.write(blob); await w.close(); where = 'saved into your connected folder'; }
+    catch (e) { console.warn(e); download(blob, name); }
+  } else download(blob, name);
+  S.lastSaved = { name, bytes };
+  S.unsaved = 0; persistSession(); updateHeader();
+  toast(`Workbook ${where} as ${name}`);
+}
+
+/* ------------------------------------------------------ products view */
+function renderProductFilters() {
+  const catSel = $('#fCat'), stSel = $('#fStatus'), supSel = $('#fSup');
+  const fill = (sel, opts, cur) => { sel.innerHTML = ''; for (const [v, l] of opts) sel.appendChild(h('option', { value: v }, l)); sel.value = cur; if (sel.value !== cur) sel.value = 'all'; };
+  fill(catSel, [['all', 'All categories'], ...catList().map(c => [c.sheetName, `${c.sheetName} (${c.records.filter(r => r.used).length})`])], S.filter.cat);
+  fill(stSel, [['all', 'All statuses'], ...S.settings.statuses.map(s => [s, s]), ['_flag', 'Price warnings only']], S.filter.status);
+  fill(supSel, [['all', 'All suppliers'], ...suppliers().map(r => [String(r.vals['Supplier ID']), `${r.vals['Supplier ID']} ${r.vals['Supplier Name'] || ''}`]), ['_none', 'No supplier yet']], S.filter.sup);
+  S.filter.cat = catSel.value; S.filter.status = stSel.value; S.filter.sup = supSel.value;
+}
+function productMatches(r) {
+  const v = r.vals, F = S.filter;
+  if (F.cat !== 'all' && r.coll.sheetName !== F.cat) return false;
+  if (F.status === '_flag') { const c = calc(v).check; if (!(c === 'BELOW COST' || c === 'BELOW TARGET' || c === 'ABOVE MARKET')) return false; }
+  else if (F.status !== 'all' && !eq(v[H.status], F.status)) return false;
+  if (F.sup === '_none' && !blank(v[H.supId])) return false;
+  if (F.sup !== 'all' && F.sup !== '_none' && !eq(v[H.supId], F.sup)) return false;
+  const q = F.q.trim().toLowerCase();
+  if (q) { const hay = [v[H.sku], v[H.name], v[H.brand], v[H.variant], v[H.subtype], v[H.supId], v['Supplier Item Code']].filter(x => !blank(x)).join(' ').toLowerCase(); if (!q.split(/\s+/).every(w => hay.includes(w))) return false; }
+  return true;
+}
+function renderProductList() {
+  if (!S.book) return;
+  renderProductFilters();
+  const box = $('#plist'); box.innerHTML = '';
+  const all = allProducts(); const items = all.filter(productMatches);
+  $('#plistCount').textContent = `Showing ${items.length} of ${all.length} products`;
+  if (!items.length) box.appendChild(h('div', { class: 'empty' }, all.length ? 'No products match these filters.' : 'No products yet. Tap "New product" to add the first one.'));
+  for (const r of items) {
+    const v = r.vals, c = calc(v);
+    const active = S.form && !S.form.isNew && S.form.rec === r;
+    box.appendChild(h('button', { class: 'item' + (active ? ' active' : ''), onclick: () => guard(() => openProduct(r)) },
+      h('div', { class: 'l1' }, h('span', { class: 'sku' }, blank(v[H.sku]) ? '(no SKU)' : String(v[H.sku])), h('span', null, r.coll.sheetName)),
+      h('div', { class: 'name' }, blank(v[H.name]) ? '(no name)' : String(v[H.name])),
+      h('div', { class: 'l3' }, statusBadge(v[H.status]), blank(v[H.variant]) ? null : h('span', { class: 'muted' }, String(v[H.variant])),
+        checkBadge(c.check),
+        isNum(v[H.final]) ? h('span', { class: 'price' }, fmtRM(v[H.final])) : isNum(c.sugg) ? h('span', { class: 'price muted' }, 'Sugg. ' + fmtRM(c.sugg)) : null)));
+  }
+}
+function newForm(kind, coll, rec, vals) {
+  return { kind, coll, rec, isNew: !rec, orig: rec ? { ...rec.vals } : {}, vals: vals ? { ...vals } : (rec ? { ...rec.vals } : {}), errors: {} };
+}
+function openProduct(rec) { S.form = newForm('product', rec.coll, rec); afterFormOpen(); }
+function newProduct(sheet, baseVals) {
+  const cat = S.cats[sheet] || (S.filter.cat !== 'all' && S.cats[S.filter.cat]) || catList()[0];
+  const vals = baseVals ? { ...baseVals } : {};
+  vals[H.sku] = nextSku(cat);
+  if (blank(vals[H.status]) || vals[H.status] === 'Example') vals[H.status] = 'Collecting';
+  if (blank(vals[H.cur])) vals[H.cur] = 'MYR';
+  S.form = newForm('product', cat, null, vals); S.form.orig = {};
+  afterFormOpen();
+}
+function afterFormOpen() { $('#productSplit').classList.add('editing'); renderProductList(); renderProductForm(); window.scrollTo(0, 0); }
+function closeProductForm() { S.form = null; $('#productSplit').classList.remove('editing'); renderProductList(); renderProductForm(); }
+function switchCategory(sheet) {
+  const F = S.form; const cat = S.cats[sheet]; if (!cat || cat === F.coll) return;
+  const keep = {}; const allowed = new Set(cat.fields.map(f => f.h));
+  for (const [k, v] of Object.entries(F.vals)) if (allowed.has(k)) keep[k] = v;
+  if (String(keep[H.sku] || '').startsWith('KS-' + F.coll.def.code + '-')) keep[H.sku] = nextSku(cat);
+  F.coll = cat; F.vals = keep; F.errors = {};
+  renderProductForm();
+}
+
+/* ------------------------------------------------------- product form */
+function calcBox(k, label, hl) { return h('div', { class: 'calc' + (hl ? ' hl' : '') }, h('div', { class: 'k' }, label), h('div', { class: 'v', 'data-k': k }, '-')); }
+function renderOverview() {
+  const rows = catList().map(c => {
+    const recs = c.records.filter(r => r.used && r.vals[H.status] !== 'Example');
+    const cnt = s => recs.filter(r => eq(r.vals[H.status], s)).length;
+    const flags = recs.filter(r => ['BELOW COST', 'BELOW TARGET'].includes(calc(r.vals).check)).length;
+    const free = c.records.filter(r => !r.used).length;
+    return h('tr', null, h('td', null, c.sheetName), h('td', { class: 'num' }, recs.length), h('td', { class: 'num' }, cnt('Collecting')), h('td', { class: 'num' }, cnt('Quoted')),
+      h('td', { class: 'num' }, cnt('Price approved')), h('td', { class: 'num' }, cnt('Published')), h('td', { class: 'num' }, flags ? h('span', { class: 'badge warn' }, flags) : '0'), h('td', { class: 'num' }, free));
+  });
+  return h('div', { class: 'overview' },
+    card('Workbook overview', 'Example rows are not counted', h('div', { class: 'tbl-wrap' }, h('table', { class: 'tbl' },
+      h('thead', null, h('tr', null, ['Category', 'Products', 'Collecting', 'Quoted', 'Approved', 'Published', 'Below target', 'Free rows'].map((t, i) => h('th', { class: i ? 'num' : null }, t)))),
+      h('tbody', null, rows)))),
+    card('Pricing settings in use', 'Change them on the Settings tab', h('div', { class: 'kv' },
+      [['Default target margin', fmtPct(setting('margin'))], ['Selling fees', fmtPct(setting('fees'))], ['Packaging per unit', fmtRM(setting('pack'))], ['Above-market tolerance', fmtPct(setting('tol'))]]
+        .map(([k, v]) => h('div', { class: 'calc' }, h('div', { class: 'k' }, k), h('div', { class: 'v' }, v))))),
+    h('div', { class: 'callout info', style: 'margin:0' }, 'Choose a product from the list to edit it, or add a new one. Your edits go into the workbook in this browser. Use "Download workbook" at the top to keep them.'),
+    h('div', null, h('button', { class: 'btn primary', onclick: () => guard(() => newProduct()) }, 'New product')));
+}
+function renderProductForm() {
+  const pane = $('#productForm'); pane.innerHTML = '';
+  const F = S.form;
+  if (!F) { pane.appendChild(renderOverview()); return; }
+  const cat = F.coll; const ctx = { cat };
+  const has = f => !!cat.cols[f.h];
+  F.onChange = (f) => { if (f.h === H.supId) onSupplierPicked(); if (f.h === H.name || f.h === H.sku) updateTitle(); updatePreview(); };
+  const title = F.isNew ? 'New product' : (blank(F.vals[H.name]) ? String(F.vals[H.sku] || 'Product') : String(F.vals[H.name]));
+  pane.appendChild(h('div', { class: 'form-head' },
+    h('div', { class: 'fh-title' },
+      h('button', { class: 'btn small back', onclick: () => guard(closeProductForm), style: 'margin-bottom:8px' }, 'Back to list'),
+      h('div', { class: 'eyebrow' }, `${cat.sheetName}  |  ${F.isNew ? 'Not saved yet' : 'Sheet row ' + F.rec.row}`),
+      h('h2', { id: 'formTitle' }, title)),
+    h('div', { class: 'head-actions' },
+      F.isNew ? null : h('button', { class: 'btn', onclick: () => guard(duplicateProduct) }, 'Duplicate as new variant'),
+      F.isNew ? null : h('button', { class: 'btn danger', onclick: removeProduct }, 'Remove'))));
+  if (cat.missing.length) pane.appendChild(h('div', { class: 'callout warn', style: 'margin:0 0 16px' }, `These columns were not found on the ${cat.sheetName} sheet, so they are hidden: ${cat.missing.join(', ')}.`));
+  if (F.isNew) pane.appendChild(card('Category', 'Only this category\'s specification fields are shown',
+    h('div', { class: 'seg' }, catList().map(c => h('button', { class: c === cat ? 'on' : '', type: 'button', onclick: () => switchCategory(c.sheetName) }, c.sheetName)))));
+  const grid = fields => h('div', { class: 'grid' }, fields.filter(has).map(f => fieldEl(f, F, ctx)));
+  pane.appendChild(card('Product', 'Identification and status', grid(ID_FIELDS)));
+  pane.appendChild(card('Description', 'What customers will read on the website', grid(DESC_FIELDS)));
+  pane.appendChild(card('Specifications', `${cat.sheetName} fields`, grid(cat.def.specs)));
+  pane.appendChild(card('Supplier quote', 'Landed cost updates as you type', [grid(SUP_FIELDS),
+    h('div', { class: 'calc-grid' }, calcBox('supName', 'Supplier name'), calcBox('fx', 'Exchange rate (RM per unit)'), calcBox('costRm', 'Unit cost (RM)'), calcBox('landed', 'Landed cost (RM)', true))]));
+  pane.appendChild(card('Market prices', 'Two competitor prices for comparison', [grid(MKT_FIELDS), h('div', { class: 'calc-grid' }, calcBox('mktAvg', 'Market average (RM)', true))]));
+  pane.appendChild(card('Pricing', 'Suggested price = (landed cost + packaging) / (1 - margin - fees), rounded up to .90', [
+    h('div', { class: 'calc-grid', style: 'padding-top:16px' }, calcBox('tgtUsed', 'Target margin used'), calcBox('sugg', 'Suggested retail (RM)', true), calcBox('vsMkt', 'Suggested vs market'), calcBox('profit', 'Gross profit per unit'), calcBox('margin', 'Final gross margin'), calcBox('check', 'Price check')),
+    h('div', { class: 'inline-actions' }, h('button', { class: 'btn small', type: 'button', id: 'useSugg', onclick: useSuggested }, 'Use suggested price as final price')),
+    grid(PRICE_FIELDS), h('div', { id: 'priceCallout' })]));
+  pane.appendChild(card('Photos and quote files', 'Files are named after the SKU and kept in an attachments folder beside the workbook', [h('div', { id: 'attachBox' }), has(IMAGE_FIELD) ? grid([IMAGE_FIELD]) : null]));
+  pane.appendChild(card('Tracking', 'Verification and notes', grid(TRACK_FIELDS)));
+  pane.appendChild(h('div', { class: 'footer-bar' },
+    h('div', { class: 'metrics' }, ['landed:Landed', 'sugg:Suggested', 'final:Final price', 'margin:Margin'].map(s => { const [k, l] = s.split(':'); return h('div', null, l, h('b', { 'data-m': k }, '-')); }), h('div', { 'data-m': 'check' })),
+    h('div', { class: 'btns' },
+      h('button', { class: 'btn', onclick: () => { if (F.isNew) closeProductForm(); else openProduct(F.rec); } }, F.isNew ? 'Cancel' : 'Undo edits'),
+      h('button', { class: 'btn primary', onclick: saveProduct }, F.isNew ? 'Add product' : 'Save product'))));
+  renderAttachments(); updatePreview();
+}
+function updateTitle() { const F = S.form; const t = $('#formTitle'); if (t && !F.isNew) t.textContent = blank(F.vals[H.name]) ? String(F.vals[H.sku] || 'Product') : String(F.vals[H.name]); }
+function onSupplierPicked() {
+  const F = S.form; const id = F.vals[H.supId];
+  const rec = suppliers().find(s => eq(s.vals['Supplier ID'], id));
+  const untouchedCur = blank(F.vals[H.cur]) || (F.vals[H.cur] === 'MYR' && blank(F.orig[H.cur]));
+  if (rec && !blank(rec.vals['Default Currency']) && untouchedCur && blank(F.vals[H.unit])) setFormValue(F, H.cur, String(rec.vals['Default Currency']));
+  if (rec && blank(F.vals['Lead Time (days)']) && isNum(rec.vals['Lead Time (days)']) && F.coll.cols['Lead Time (days)']) setFormValue(F, 'Lead Time (days)', rec.vals['Lead Time (days)']);
+}
+function updatePreview() {
+  const F = S.form; if (!F) return;
+  const c = calc(F.vals);
+  const set = (k, txt) => { const e = document.querySelector(`[data-k="${k}"]`); if (e) { e.innerHTML = ''; if (typeof txt === 'string') e.textContent = txt; else if (txt) e.appendChild(txt); } };
+  const sn = supplierName(F.vals[H.supId]);
+  set('supName', blank(F.vals[H.supId]) ? '-' : (sn || 'ID not found'));
+  set('fx', blank(F.vals[H.cur]) ? '-' : (c.fx == null ? 'No rate in Settings' : fmtNum(c.fx, 4)));
+  set('costRm', fmtRM(c.costRm)); set('landed', fmtRM(c.landed)); set('mktAvg', fmtRM(c.mktAvg));
+  set('tgtUsed', fmtPct(c.tgtUsed)); set('sugg', c.suggNote || fmtRM(c.sugg));
+  set('vsMkt', isNum(c.vsMkt) ? (c.vsMkt >= 0 ? '+' : '') + fmtPct(c.vsMkt) : '-');
+  set('profit', fmtRM(c.profit)); set('margin', fmtPct(c.margin)); set('check', checkBadge(c.check) || '-');
+  const m = (k, txt) => { const e = document.querySelector(`[data-m="${k}"]`); if (e) { e.innerHTML = ''; if (typeof txt === 'string') e.textContent = txt; else if (txt) e.appendChild(txt); } };
+  m('landed', fmtRM(c.landed)); m('sugg', c.suggNote || fmtRM(c.sugg)); m('final', fmtRM(c.final)); m('margin', fmtPct(c.margin)); m('check', checkBadge(c.check));
+  const us = $('#useSugg'); if (us) us.disabled = !isNum(c.sugg);
+  const box = $('#priceCallout'); if (box) {
+    box.innerHTML = '';
+    const msg = {
+      'BELOW COST': `Warning: at ${fmtRM(c.final)} you lose ${fmtRM(-c.profit)} on every unit after fees and packaging.`,
+      'BELOW TARGET': `Low margin: ${fmtPct(c.margin)} is below the ${fmtPct(c.tgtUsed)} target. To reach the target, price at ${fmtRM(c.sugg)} or above.`,
+      'ABOVE MARKET': `This price is more than ${fmtPct(c.tol)} above the market average of ${fmtRM(c.mktAvg)}. Check that it can still sell.`,
+      'OK': `Margin ${fmtPct(c.margin)} meets the ${fmtPct(c.tgtUsed)} target.`
+    }[c.check];
+    if (msg) box.appendChild(h('div', { class: 'callout ' + CHECK_CLASS[c.check] }, msg));
+    else if (c.landed == null) box.appendChild(h('div', { class: 'callout info' }, 'Enter the currency and unit cost in the supplier quote to see the suggested price.'));
+  }
+}
+function useSuggested() { const F = S.form; const c = calc(F.vals); if (isNum(c.sugg)) { setFormValue(F, H.final, +c.sugg.toFixed(2)); updatePreview(); } }
+function validateForm(F, keyField, nameField, findDup) {
+  const errs = Object.entries(F.errors).map(([k, e]) => `${k}: ${e}`);
+  if (blank(F.vals[keyField])) errs.push(`${keyField} is required.`);
+  if (blank(F.vals[nameField])) errs.push(`${nameField} is required.`);
+  const dup = !blank(F.vals[keyField]) && findDup(F.vals[keyField], F.rec);
+  if (dup) errs.push(`${keyField} ${F.vals[keyField]} is already used (${dup.coll.sheetName}, row ${dup.row}).`);
+  if (errs.length) { modal('Please fix these first', h('ul', null, errs.map(e => h('li', null, e))), [{ label: 'OK', value: true, primary: true }]); return false; }
+  return true;
+}
+function saveProduct() {
+  const F = S.form; if (!F) return false;
+  if (!validateForm(F, H.sku, H.name, findSkuAnywhere)) return false;
+  if (!S.editor) { askEditorName().then(ok => { if (ok) saveProduct(); }); return false; }
+  try {
+    const vals = {}; for (const f of F.coll.fields) vals[f.h] = F.vals[f.h] ?? null;
+    const { rec, changed } = commit(F.coll, F.rec, vals);
+    toast(changed ? `${rec.vals[H.sku]} ${F.isNew ? 'added' : 'saved'}. Use "Download workbook" to keep the file.` : 'No changes to save.');
+    S.form = newForm('product', rec.coll, rec);
+    renderProductList(); renderProductForm();
+    return true;
+  } catch (e) { console.error(e); toast(e.message, 'bad'); return false; }
+}
+function duplicateProduct() {
+  const F = S.form; const base = { ...F.rec.vals };
+  base[H.variant] = null; base[H.status] = 'Collecting';
+  newProduct(F.coll.sheetName, base);
+  toast('Copy created with a new SKU. Fill in the Model / Variant and any differences, then press Add product.');
+  setTimeout(() => { const v = document.querySelector(`[data-h="${CSS.escape(H.variant)}"]`); if (v) v.focus(); }, 100);
+}
+async function removeProduct() {
+  const F = S.form;
+  const ok = await modal('Remove this product?', `${F.rec.vals[H.sku] || ''} ${F.rec.vals[H.name] || ''} will be cleared from the ${F.coll.sheetName} sheet (only the input cells; the formulas stay ready for a new product).`, [
+    { label: 'Cancel', value: false }, { label: 'Remove product', value: true, danger: true }]);
+  if (!ok) return;
+  const vals = {}; for (const f of F.coll.fields) vals[f.h] = null;
+  commit(F.coll, F.rec, vals, { note: 'Removed' });
+  toast('Product removed. Download the workbook to keep this change.');
+  closeProductForm();
+}
+
+/* ------------------------------------------------------- attachments */
+const refList = s => blank(s) ? [] : String(s).split(/[;\n]+/).map(x => x.trim()).filter(Boolean);
+const isUrl = s => /^https?:\/\//i.test(s);
+const isPath = s => /^attachments\//i.test(s);
+const quoteRefs = s => { const out = []; const re = /Quote file:\s*(\S+)/gi; let m; while ((m = re.exec(String(s || '')))) out.push(m[1].replace(/[;,]$/, '')); return out; };
+async function resolveFile(rel) {
+  if (S.blobs[rel]) return S.blobs[rel];
+  if (!S.dir) return null;
+  try {
+    let d = S.dir; const parts = rel.split('/'); const name = parts.pop();
+    for (const p of parts) d = await d.getDirectoryHandle(p);
+    const file = await (await d.getFileHandle(name)).getFile();
+    S.blobs[rel] = URL.createObjectURL(file); return S.blobs[rel];
+  } catch (e) { return null; }
+}
+function renderAttachments() {
+  const box = $('#attachBox'); if (!box) return; box.innerHTML = '';
+  const F = S.form;
+  const photos = refList(F.vals[H.image]).filter(r => isUrl(r) || isPath(r));
+  const quotes = quoteRefs(F.vals[H.dataSrc]);
+  const canFolder = 'showDirectoryPicker' in window;
+  box.appendChild(h('div', { class: 'sub-h' }, `Photos (${photos.length})`));
+  const thumbs = h('div', { class: 'thumbs' });
+  for (const p of photos) {
+    if (isUrl(p)) { thumbs.appendChild(h('a', { class: 'thumb', href: p, target: '_blank', rel: 'noopener noreferrer' }, h('div', { class: 'img' }, 'Web link'), h('div', { class: 'cap', title: p }, p.replace(/^https?:\/\//, '')))); continue; }
+    const img = h('div', { class: 'img' }, S.dir ? 'Loading...' : 'Saved file');
+    const t = h('div', { class: 'thumb', title: p }, img, h('div', { class: 'cap' }, p.split('/').pop()));
+    thumbs.appendChild(t);
+    resolveFile(p).then(url => { if (url) { img.textContent = ''; img.style.backgroundImage = `url("${url}")`; t.style.cursor = 'pointer'; t.onclick = () => window.open(url, '_blank'); } else if (S.dir) img.textContent = 'Not found in folder'; });
+  }
+  const photoInput = h('input', { type: 'file', accept: 'image/*', multiple: true, class: 'hidden', onchange: e => { attachFiles('photo', [...e.target.files]); e.target.value = ''; } });
+  thumbs.appendChild(h('button', { class: 'btn', type: 'button', style: 'height:104px;width:104px;white-space:normal', onclick: () => photoInput.click() }, 'Add photos'));
+  box.appendChild(thumbs); box.appendChild(photoInput);
+  box.appendChild(h('div', { class: 'sub-h' }, `Supplier quote files (${quotes.length})`));
+  const chips = h('div', { class: 'chips' });
+  for (const q of quotes) {
+    const chip = h('a', { class: 'chip', href: '#', title: q }, q.split('/').pop());
+    chip.onclick = async e => { e.preventDefault(); const url = await resolveFile(q); if (url) window.open(url, '_blank'); else toast(S.dir ? 'File not found in the connected folder.' : 'Connect the workbook folder to open saved files from here.', 'warn'); };
+    chips.appendChild(chip);
+  }
+  const quoteInput = h('input', { type: 'file', accept: 'image/*,.pdf,.xlsx,.xls,.csv,.doc,.docx,.txt', multiple: true, class: 'hidden', onchange: e => { attachFiles('quote', [...e.target.files]); e.target.value = ''; } });
+  chips.appendChild(h('button', { class: 'btn small', type: 'button', onclick: () => quoteInput.click() }, 'Add quote file'));
+  box.appendChild(chips); box.appendChild(quoteInput);
+  box.appendChild(h('div', { class: 'callout info' }, S.dir
+    ? 'Folder connected: new files are saved straight into attachments/<SKU>/ inside it.'
+    : ['New files are downloaded with the right name. Move them into attachments/<SKU>/ next to the workbook (on iPhone, choose "Save to Files"). ',
+      canFolder ? h('a', { href: '#', onclick: e => { e.preventDefault(); connectFolder(); } }, 'Connect the workbook folder') : null,
+      canFolder ? ' to save them there automatically.' : '']));
+}
+async function connectFolder() {
+  if (!('showDirectoryPicker' in window)) { toast('This browser cannot connect a folder. Files will be downloaded instead.', 'warn'); return; }
+  try {
+    S.dir = await window.showDirectoryPicker({ id: 'kelipstar', mode: 'readwrite' });
+    toast(`Connected folder "${S.dir.name}". Photos, quote files and saved workbooks will go there.`);
+    if (S.form) renderAttachments(); if (S.view === 'sync') renderSync();
+  } catch (e) { if (e && e.name !== 'AbortError') toast('Could not connect the folder: ' + e.message, 'bad'); }
+}
+async function attachFiles(kind, files) {
+  const F = S.form; if (!F || !files.length) return;
+  const sku = blank(F.vals[H.sku]) ? '' : String(F.vals[H.sku]).trim();
+  if (!sku) { toast('Enter the SKU first, so the file can be named after it.', 'warn'); return; }
+  const safe = safeName(sku);
+  const existing = new Set([...refList(F.vals[H.image]), ...quoteRefs(F.vals[H.dataSrc])].map(x => x.toLowerCase()));
+  let saved = 0, downloaded = 0;
+  for (const file of files) {
+    const ext = ((/\.([A-Za-z0-9]{1,6})$/.exec(file.name) || [])[1] || (file.type.split('/')[1] || 'bin')).toLowerCase().replace('jpeg', 'jpg');
+    let name, n = 1;
+    do {
+      name = kind === 'photo' ? `${safe}_photo_${n}.${ext}` : `${safe}_quote_${stamp().slice(0, 10)}${n > 1 ? '_' + n : ''}.${ext}`;
+      n++;
+    } while (existing.has(`attachments/${safe}/${name}`.toLowerCase()));
+    const rel = `attachments/${safe}/${name}`; existing.add(rel.toLowerCase());
+    let ok = false;
+    if (S.dir) {
+      try { const a = await S.dir.getDirectoryHandle('attachments', { create: true }); const d = await a.getDirectoryHandle(safe, { create: true }); const fh = await d.getFileHandle(name, { create: true }); const w = await fh.createWritable(); await w.write(file); await w.close(); ok = true; saved++; }
+      catch (e) { console.warn(e); }
+    }
+    if (!ok) { download(file, name); downloaded++; }
+    S.blobs[rel] = URL.createObjectURL(file);
+    if (kind === 'photo') { const list = refList(F.vals[H.image]); list.push(rel); setFormValue(F, H.image, list.join('; ')); }
+    else { const cur = blank(F.vals[H.dataSrc]) ? '' : String(F.vals[H.dataSrc]).replace(/\s+$/, ''); setFormValue(F, H.dataSrc, (cur ? cur + '\n' : '') + 'Quote file: ' + rel); }
+  }
+  renderAttachments();
+  toast(saved ? `${saved} file(s) saved into the connected folder. Press Save product to record them.` : `${downloaded} file(s) downloaded. Move them into attachments/${safe}/ beside the workbook, then press Save product.`);
+}
+
+/* ------------------------------------------------------ suppliers view */
+function renderSupplierList() {
+  if (!S.book || !S.sup) return;
+  const box = $('#slist'); box.innerHTML = '';
+  const q = S.sfilter.trim().toLowerCase();
+  const all = suppliers();
+  const items = all.filter(r => !q || ['Supplier ID', 'Supplier Name', 'Country', 'Type', 'Brands / Categories Supplied'].map(k => r.vals[k]).filter(x => !blank(x)).join(' ').toLowerCase().includes(q));
+  $('#slistCount').textContent = `Showing ${items.length} of ${all.length} suppliers (${S.sup.records.length} rows available)`;
+  if (!items.length) box.appendChild(h('div', { class: 'empty' }, 'No suppliers match.'));
+  for (const r of items) {
+    const v = r.vals; const used = allProducts().filter(p => eq(p.vals[H.supId], v['Supplier ID'])).length;
+    const active = S.sform && S.sform.rec === r;
+    box.appendChild(h('button', { class: 'item' + (active ? ' active' : ''), onclick: () => guard(() => openSupplier(r)) },
+      h('div', { class: 'l1' }, h('span', { class: 'sku' }, String(v['Supplier ID'] ?? '')), h('span', null, [v['Type'], v['Country']].filter(x => !blank(x)).join('  |  '))),
+      h('div', { class: 'name' }, blank(v['Supplier Name']) ? '(no name)' : String(v['Supplier Name'])),
+      h('div', { class: 'l3' }, h('span', { class: 'muted' }, `${used} product${used === 1 ? '' : 's'}`), blank(v['Default Currency']) ? null : h('span', { class: 'badge grey' }, String(v['Default Currency'])))));
+  }
+}
+function openSupplier(rec) { S.sform = newForm('supplier', S.sup, rec); $('#supplierSplit').classList.add('editing'); renderSupplierList(); renderSupplierForm(); window.scrollTo(0, 0); }
+function newSupplier() { S.sform = newForm('supplier', S.sup, null, { 'Supplier ID': nextSupplierId() }); S.sform.orig = {}; $('#supplierSplit').classList.add('editing'); renderSupplierList(); renderSupplierForm(); }
+function closeSupplierForm() { S.sform = null; $('#supplierSplit').classList.remove('editing'); renderSupplierList(); renderSupplierForm(); }
+function renderSupplierForm() {
+  const pane = $('#supplierForm'); pane.innerHTML = '';
+  const F = S.sform;
+  if (!F) {
+    pane.appendChild(h('div', { class: 'overview' }, h('div', { class: 'callout info', style: 'margin:0' }, 'Add each manufacturer or wholesaler once. Products then pick the supplier from a drop-down, and the supplier\'s default currency fills in automatically.'),
+      h('div', null, h('button', { class: 'btn primary', onclick: () => guard(newSupplier) }, 'New supplier'))));
+    return;
+  }
+  F.onChange = () => {};
+  pane.appendChild(h('div', { class: 'form-head' }, h('div', { class: 'fh-title' },
+    h('button', { class: 'btn small back', onclick: () => guard(closeSupplierForm), style: 'margin-bottom:8px' }, 'Back to list'),
+    h('div', { class: 'eyebrow' }, `Suppliers  |  ${F.isNew ? 'Not saved yet' : 'Sheet row ' + F.rec.row}`),
+    h('h2', null, F.isNew ? 'New supplier' : String(F.vals['Supplier Name'] || F.vals['Supplier ID']))),
+    F.isNew ? null : h('div', { class: 'head-actions' }, h('button', { class: 'btn danger', onclick: removeSupplier }, 'Remove'))));
+  for (const [t, sub, fields] of SUPPLIER_SECTIONS) pane.appendChild(card(t, sub, h('div', { class: 'grid' }, fields.filter(f => S.sup.cols[f.h]).map(f => fieldEl(f, F, {})))));
+  pane.appendChild(h('div', { class: 'footer-bar' }, h('div', { class: 'metrics' }), h('div', { class: 'btns' },
+    h('button', { class: 'btn', onclick: () => { if (F.isNew) closeSupplierForm(); else openSupplier(F.rec); } }, F.isNew ? 'Cancel' : 'Undo edits'),
+    h('button', { class: 'btn primary', onclick: saveSupplier }, F.isNew ? 'Add supplier' : 'Save supplier'))));
+}
+function saveSupplier() {
+  const F = S.sform; if (!F) return false;
+  if (!validateForm(F, 'Supplier ID', 'Supplier Name', (k, ex) => findByKey(S.sup, k, ex))) return false;
+  if (!S.editor) { askEditorName().then(ok => { if (ok) saveSupplier(); }); return false; }
+  try {
+    const vals = {}; for (const f of S.sup.fields) vals[f.h] = F.vals[f.h] ?? null;
+    const oldId = F.rec ? F.rec.vals['Supplier ID'] : null;
+    const { rec, changed } = commit(S.sup, F.rec, vals);
+    let msg = changed ? `${rec.vals['Supplier ID']} ${F.isNew ? 'added' : 'saved'}.` : 'No changes to save.';
+    if (changed && oldId && !eq(oldId, rec.vals['Supplier ID'])) {
+      const linked = allProducts().filter(p => eq(p.vals[H.supId], oldId));
+      for (const p of linked) commit(p.coll, p, { [H.supId]: rec.vals['Supplier ID'] }, { note: 'Supplier ID renamed' });
+      if (linked.length) msg += ` ${linked.length} product(s) updated to the new ID.`;
+    }
+    toast(msg);
+    S.sform = newForm('supplier', S.sup, rec); renderSupplierList(); renderSupplierForm();
+    return true;
+  } catch (e) { console.error(e); toast(e.message, 'bad'); return false; }
+}
+async function removeSupplier() {
+  const F = S.sform; const id = F.rec.vals['Supplier ID'];
+  const linked = allProducts().filter(p => eq(p.vals[H.supId], id)).length;
+  const ok = await modal('Remove this supplier?', linked ? `${linked} product(s) still use ${id}. They will show "ID not found" until you pick another supplier.` : `${id} will be cleared from the Suppliers sheet.`, [
+    { label: 'Cancel', value: false }, { label: 'Remove supplier', value: true, danger: true }]);
+  if (!ok) return;
+  const vals = {}; for (const f of S.sup.fields) vals[f.h] = null;
+  commit(S.sup, F.rec, vals, { note: 'Removed' }); closeSupplierForm(); toast('Supplier removed.');
+}
+
+/* -------------------------------------------------------- settings view */
+function renderSettings() {
+  const pane = $('#settingsPane'); pane.innerHTML = '';
+  const st = S.settings; const inputs = [];
+  const row = (label, item, type, note) => {
+    const f = { h: label, type, label };
+    const form = { vals: { [label]: item.value }, orig: { [label]: item.value }, errors: {} };
+    const el = fieldEl(f, form, {}); inputs.push({ item, form, f }); if (note) el.appendChild(h('div', { class: 'hint' }, note)); return el;
+  };
+  const notes = { margin: 'Used when a product has no margin of its own.', fees: 'Payment gateway or marketplace fees, as a share of the price.', pack: 'Box, bubble wrap and label per unit.', tol: 'Flags a price as Above market when it is this much over the market average.' };
+  const types = { margin: 'pct', fees: 'pct', pack: 'money', tol: 'pct' };
+  pane.appendChild(card('Pricing settings', 'These drive every suggested price and price check', h('div', { class: 'grid' }, st.items.map(it => row(it.label, it, types[it.k], notes[it.k])))));
+  pane.appendChild(card('Exchange rates', 'RM per 1 unit of each currency. Update them on the day you receive a quote.', h('div', { class: 'grid' }, st.fx.map(fx => row(`${fx.cur} (RM per 1 ${fx.cur})`, fx, 'num')))));
+  pane.appendChild(h('div', { class: 'footer-bar' }, h('div', { class: 'metrics' }, 'Changes apply to all products straight away.'), h('div', { class: 'btns' },
+    h('button', { class: 'btn primary', onclick: () => {
+      const bad = inputs.filter(x => Object.keys(x.form.errors).length); if (bad.length) { toast('Fix the highlighted values first.', 'warn'); return; }
+      if (!S.editor) { askEditorName(); return; }
+      let n = 0; for (const x of inputs) { const v = x.form.vals[x.f.h]; if (commitSetting(x.item, v ?? null)) n++; }
+      toast(n ? `${n} setting(s) saved. Download the workbook to keep them.` : 'No changes to save.'); renderSettings();
+    } }, 'Save settings'))));
+}
+
+/* ----------------------------------------------------------- sync view */
+function changeSummary(ch) {
+  const n = Object.keys(ch.fields).length;
+  const what = ch.kind === 'setting' ? 'Setting' : ch.kind === 'supplier' ? 'Supplier' : ch.sheet;
+  const action = ch.removed ? 'Removed' : ch.isNew ? 'Added' : `${n} field${n > 1 ? 's' : ''} changed`;
+  return { what, action, fields: Object.keys(ch.fields).join(', ') };
+}
+function renderSync() {
+  const pane = $('#syncPane'); pane.innerHTML = '';
+  const nameInp = h('input', { class: 'inp plain', id: 'editorName', placeholder: 'Your name', value: S.editor || '' });
+  nameInp.addEventListener('change', () => setEditor(nameInp.value.trim()));
+  pane.appendChild(card('Your name', 'Shown in file names and in the change history', h('div', { class: 'grid' }, h('div', { class: 'field' }, h('label', { for: 'editorName' }, 'Editor name'), nameInp))));
+  pane.appendChild(card('Send your changes to a partner', 'A small file with only what you changed in this session', h('div', { class: 'card-body' },
+    h('p', null, `You have made ${S.changes.length} change(s) since opening ${S.fileName}. Your partner imports the file into their copy, and anything you both changed is shown side by side so they can choose.`),
+    h('button', { class: 'btn primary', disabled: !S.changes.length, onclick: exportChanges }, 'Download my changes file'))));
+  const imp = h('input', { type: 'file', accept: '.json,application/json', multiple: true, class: 'hidden', onchange: e => { importChangeFiles([...e.target.files]); e.target.value = ''; } });
+  pane.appendChild(card('Bring in a partner\'s changes', 'Import one or more changes files into the open workbook', h('div', { class: 'card-body' },
+    h('p', null, 'Open the latest master workbook first, then import the changes files your partners sent. Fields they changed that you did not touch are applied straight away. If you both changed the same field, you choose which value to keep.'),
+    h('button', { class: 'btn', onclick: () => imp.click() }, 'Import changes files'), imp)));
+  if ('showDirectoryPicker' in window) pane.appendChild(card('Workbook folder', 'Optional, computer browsers only', h('div', { class: 'card-body' },
+    h('p', null, S.dir ? `Connected to "${S.dir.name}". Saved workbooks and attachments go straight into it.` : 'Connect the folder that holds the workbook. Saved workbooks and attachments are then written into it instead of your Downloads folder.'),
+    h('button', { class: 'btn', onclick: connectFolder }, S.dir ? 'Connect a different folder' : 'Connect folder'))));
+  const rows = S.changes.slice().reverse().map(ch => { const s = changeSummary(ch); return h('tr', null, h('td', null, niceTime(ch.at)), h('td', null, ch.editor), h('td', null, s.what), h('td', null, h('span', { class: 'sku' }, ch.label || ch.key || '')), h('td', null, s.action, ch.note ? h('div', { class: 'hint' }, ch.note) : null), h('td', { class: 'hint' }, s.fields)); });
+  pane.appendChild(card('Change history (this session)', `${S.changes.length} change(s)`, S.changes.length ? h('div', { class: 'tbl-wrap' }, h('table', { class: 'tbl' }, h('thead', null, h('tr', null, ['When', 'Who', 'Where', 'Item', 'What', 'Fields'].map(t => h('th', null, t)))), h('tbody', null, rows))) : h('div', { class: 'empty' }, 'No changes yet.')));
+}
+function exportChanges() {
+  if (!S.editor) { askEditorName().then(ok => ok && exportChanges()); return; }
+  const data = { format: 'kelipstar-changes', version: 1, app: VERSION, editor: S.editor, exportedAt: new Date().toISOString(), workbook: S.fileName, changes: S.changes };
+  download(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }), `KelipStar-changes_${safeName(S.editor)}_${stamp()}.json`);
+  toast('Changes file downloaded. Send it to the partner who keeps the master workbook.');
+}
+async function importChangeFiles(files) {
+  if (!S.editor && !(await askEditorName())) return;
+  let all = [];
+  for (const f of files) {
+    try { const d = JSON.parse(await f.text()); if (d.format !== 'kelipstar-changes' || !Array.isArray(d.changes)) throw new Error('not a Kelip Star changes file'); all = all.concat(d.changes.map(c => ({ ...c, editor: c.editor || d.editor }))); }
+    catch (e) { toast(`${f.name}: ${e.message}`, 'bad'); return; }
+  }
+  all.sort((a, b) => String(a.at).localeCompare(String(b.at)));
+  const r = applyChangeSet(all, 'import');
+  await resolveConflicts(r);
+  if (S.view === 'products') { renderProductList(); renderProductForm(); } else setView(S.view);
+}
+async function resolveConflicts(r) {
+  const body = h('div');
+  body.appendChild(h('p', null, `Applied ${r.applied} update(s) and added ${r.added.length} new item(s). ${r.same} item(s) were already up to date.`));
+  if (r.renamed.length) body.appendChild(h('div', { class: 'callout amber', style: 'margin:0 0 10px' }, 'Some new items used a code that already exists here, so they got a new one: ' + r.renamed.map(x => `${x.from} became ${x.to}`).join('; ') + '.'));
+  if (r.skipped.length) body.appendChild(h('div', { class: 'callout warn', style: 'margin:0 0 10px' }, 'Skipped: ' + r.skipped.map(x => x.why).join('; ') + '.'));
+  const picks = [];
+  if (r.conflicts.length) {
+    body.appendChild(h('p', null, h('b', null, `${r.conflicts.length} field(s) were changed both here and by your partner. Choose which value to keep:`)));
+    r.conflicts.forEach((c, i) => {
+      const name = 'cf' + i; const a = h('input', { type: 'radio', name, checked: true }); const b = h('input', { type: 'radio', name });
+      picks.push({ c, b });
+      body.appendChild(h('div', { class: 'conflict' }, h('div', null, h('b', null, c.label.trim()), '  ', h('span', { class: 'muted' }, c.hd)),
+        h('label', { class: 'opt' }, a, h('span', null, 'Keep this copy: ', h('span', { class: 'val' }, blank(c.cur) ? '(empty)' : String(c.cur)))),
+        h('label', { class: 'opt' }, b, h('span', null, `Use ${c.by}'s value (${niceTime(c.at)}): `, h('span', { class: 'val' }, blank(c.theirs) ? '(empty)' : String(c.theirs))))));
+    });
+  }
+  await modal('Partner changes imported', body, [{ label: r.conflicts.length ? 'Apply my choices' : 'Done', value: true, primary: true }]);
+  let n = 0;
+  for (const { c, b } of picks) {
+    if (!b.checked) continue;
+    if (c.type === 'setting') { if (commitSetting(c.item, c.theirs, `Imported from ${c.by} (conflict)`)) n++; }
+    else { const res = commit(c.coll, c.rec, { [c.hd]: c.theirs }, { note: `Imported from ${c.by} (conflict)` }); if (res.changed) n++; }
+  }
+  toast(`Import finished${n ? `, ${n} conflict(s) resolved with your partner's values` : ''}. Download the workbook to keep the result.`);
+}
+
+/* -------------------------------------------------------------- init */
+function init() {
+  const fileInput = $('#fileWorkbook');
+  const pick = () => fileInput.click();
+  fileInput.addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; openWorkbookFile(f); });
+  $('#btnOpen').addEventListener('click', pick);
+  $('#welcomeOpen').addEventListener('click', pick);
+  $('#btnSave').addEventListener('click', saveWorkbook);
+  const we = $('#welcomeEditor'); we.value = S.editor || ''; we.addEventListener('change', () => setEditor(we.value.trim()));
+  for (const b of document.querySelectorAll('.tab')) b.addEventListener('click', () => { const v = b.dataset.view; if (v === S.view) return; guard(() => setView(v)); });
+  $('#fSearch').addEventListener('input', e => { S.filter.q = e.target.value; renderProductList(); });
+  for (const [id, k] of [['#fCat', 'cat'], ['#fStatus', 'status'], ['#fSup', 'sup']]) $(id).addEventListener('change', e => { S.filter[k] = e.target.value; renderProductList(); });
+  $('#btnNewProduct').addEventListener('click', () => guard(() => newProduct(S.filter.cat !== 'all' ? S.filter.cat : undefined)));
+  $('#sSearch').addEventListener('input', e => { S.sfilter = e.target.value; renderSupplierList(); });
+  $('#btnNewSupplier').addEventListener('click', () => guard(newSupplier));
+  const drop = $('#dropZone');
+  ['dragenter', 'dragover'].forEach(ev => document.addEventListener(ev, e => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) { e.preventDefault(); drop.classList.add('over'); } }));
+  ['dragleave', 'drop'].forEach(ev => document.addEventListener(ev, () => drop.classList.remove('over')));
+  document.addEventListener('drop', e => { const f = e.dataTransfer && e.dataTransfer.files[0]; if (f && /\.xlsx$/i.test(f.name)) { e.preventDefault(); openWorkbookFile(f); } else if (f) e.preventDefault(); });
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+      e.preventDefault();
+      if (S.view === 'products' && S.form) saveProduct(); else if (S.view === 'suppliers' && S.sform) saveSupplier(); else saveWorkbook();
+    }
+  });
+  window.addEventListener('beforeunload', e => { if (S.unsaved > 0 || formDirty(S.form) || formDirty(S.sform)) { e.preventDefault(); e.returnValue = ''; } });
+  updateHeader();
+}
+window.KS = { S, loadBook, calc, applyChangeSet, saveProduct, newProduct, openProduct, setFormValue, setEditor, commit, findByKey, setView, saveWorkbook, exportChanges, outputName };
+init();
+})();
+
+</script>
+</body>
+</html>
