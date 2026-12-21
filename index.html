@@ -4,286 +4,336 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kelip Star Sport Fishing</title>
-<meta name="claude:search" content="Kelip Star online tackle store for sport fishing in Malaysia. Browse rods, reels, lines, lures, squid jigs and hooks, filter by category or brand, and build an enquiry list to send by WhatsApp. Jungle river backdrop with frosted glass panels, in English and Bahasa Melayu.">
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Kelip Star online tackle store for sport fishing in Malaysia. Browse rods, reels, lines, lures, squid jigs and hooks by category or brand, and build an enquiry list to send by WhatsApp. Light storefront with a cream and white layout, serif headings, round category tiles and a dark featured banner, in English and Bahasa Melayu.">
+<meta name="description" content="Kelip Star: sport fishing gear in Malaysia. Rods, reels, lines, lures, squid jigs and hooks from known brands. Build an enquiry list and order by WhatsApp.">
 <link rel="icon" type="image/png" href="images/logo/KelipStar_Icon_Normal.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: floating glass bar, river hero with a tall tackle photo, then stacked glass panels over a solid deep navy background.
-   Single dark look, taken from the approved concept. */
+/* Light storefront layout (2026-12 redesign draft): announcement bar, white header, split hero with a floating
+   product card, round category tiles, dark feature banner, product row, WhatsApp circle band, trust row, light footer. */
 :root{
-  color-scheme:dark;
-  --deep:#061824; --forest:#0d293b; --teal:#174665;
-  --sage:#bcd67f; --olive:#7d9c4b; --olive-deep:#4b6a2e;
-  --ink:#f5f9ef; --soft:rgba(245,249,239,.80); --faint:rgba(245,249,239,.62);
-  --glass:linear-gradient(145deg,rgba(176,210,232,.17),rgba(20,60,86,.30));
-  --line:rgba(235,247,255,.26); --hair:rgba(235,247,255,.18);
-  --display:"Barlow Condensed","Roboto Condensed","Arial Narrow",sans-serif;
+  color-scheme:light;
+  --bg:#fbf7f0; --paper:#fff; --sand:#f5ede0; --sand2:#efe2cc; --line:#e9dcc6;
+  --ink:#0f1b2d; --soft:#475467; --faint:#667085;
+  --navy:#0b1f33; --navy2:#13304d;
+  --amber:#f59e0b; --amber-l:#fcd34d; --amber-d:#b45309;
+  --serif:"DM Serif Display",Georgia,"Times New Roman",serif;
   --body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --r:18px;
+  --r:20px; --shadow:0 10px 30px rgba(15,27,45,.08);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--deep)}
-body{margin:0;font:15px/1.6 var(--body);color:var(--ink);background:var(--deep);overflow-x:hidden}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font:15px/1.6 var(--body);color:var(--ink);background:var(--bg);overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0}
-:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
-h1,h2,h3,.disp{font-family:var(--display);text-transform:uppercase;line-height:1.05;margin:0;font-weight:600;letter-spacing:.015em;text-wrap:balance}
+:focus-visible{outline:2px solid var(--amber-d);outline-offset:3px}
+h1,h2,h3{margin:0;font-weight:400;line-height:1.1;text-wrap:balance}
+h1,h2,.serif{font-family:var(--serif)}
 p{margin:0}
 svg.i{width:1.2em;height:1.2em;flex:none}
-.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 18px 40px rgba(0,12,20,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-d)}
+.card-s{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+[id]{scroll-margin-top:96px}
 
-/* header */
-header{position:fixed;z-index:30;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 12px)}
-.bar{display:flex;align-items:center;gap:18px;padding:10px 18px;min-height:66px}
-.logo img{height:36px;width:auto}
-/* twinkling star on the logo */
-.twinkle{position:relative;display:inline-block;line-height:0;vertical-align:middle}
-.twinkle::before,.twinkle::after{content:"";position:absolute;pointer-events:none;transform:translate(-50%,-50%)}
-.twinkle::before{left:13.75%;top:66%;width:30%;aspect-ratio:1;border-radius:50%;mix-blend-mode:screen;
-  background:radial-gradient(circle,rgba(255,246,200,.9) 0 6%,rgba(255,206,84,.45) 18%,rgba(255,190,40,.12) 42%,transparent 66%),
-    repeating-conic-gradient(from 0deg,rgba(255,226,140,.5) 0 3deg,transparent 3deg 45deg);
-  -webkit-mask:radial-gradient(circle,#000 25%,transparent 68%);mask:radial-gradient(circle,#000 25%,transparent 68%);
-  animation:kGlow 3s ease-in-out infinite}
-.twinkle::after{left:21%;top:47%;width:6.5%;aspect-ratio:1;background:#fff6cf;
-  clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);
-  filter:drop-shadow(0 0 2px rgba(255,214,90,.9));animation:kSpark 3s ease-in-out infinite 1.1s}
-@keyframes kGlow{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(.85) rotate(0)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotate(22deg)}}
-@keyframes kSpark{0%,60%,100%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0)}75%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(45deg)}}
-footer .twinkle{margin-bottom:12px}
-footer .twinkle img{margin-bottom:0}
-nav.main{display:flex;gap:4px;margin:0 auto}
-nav.main a{padding:8px 13px;border-radius:99px;font-size:14px;font-weight:500;white-space:nowrap}
-nav.main a:hover{background:rgba(255,255,255,.1)}
-nav.main a[aria-current=page]{background:rgba(188,214,127,.18);color:var(--sage)}
+/* logo: the body stays still, only the star at the tail blinks */
+.klogo{position:relative;display:inline-block;line-height:0}
+.klogo img{height:40px;width:auto}
+.klogo .ks{position:absolute;inset:0;height:100%;transform-origin:13.75% 67.25%;animation:kBlink 2.8s ease-in-out infinite}
+@keyframes kBlink{
+  0%,100%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 0 rgba(245,158,11,0))}
+  38%{opacity:1;transform:scale(1.06);filter:drop-shadow(0 0 6px rgba(252,211,77,.95))}
+  52%{opacity:.25;transform:scale(.9);filter:drop-shadow(0 0 0 rgba(245,158,11,0))}
+  62%{opacity:.25;transform:scale(.9)}
+  76%{opacity:1;transform:scale(1.04);filter:drop-shadow(0 0 5px rgba(252,211,77,.9))}
+}
+
+/* announcement bar + header */
+.topbar{background:var(--sand2);font-size:12px;font-weight:500;color:var(--ink)}
+.topbar .wrap{display:flex;justify-content:space-between;gap:18px;padding-block:7px}
+.topbar span{display:flex;align-items:center;gap:7px;white-space:nowrap}
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;min-height:72px}
+nav.main{display:flex;gap:2px;margin:0 auto}
+nav.main a{padding:8px 12px;border-radius:99px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+nav.main a:hover{color:var(--amber-d)}
+nav.main a[aria-current=page]{color:var(--amber-d)}
 .tools{display:flex;align-items:center;gap:4px}
-.icbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;position:relative;font-size:17px}
-.icbtn:hover{background:rgba(255,255,255,.12)}
-.badge{position:absolute;top:2px;right:0;min-width:18px;height:18px;border-radius:9px;background:var(--sage);color:#14300f;font-size:11px;font-weight:600;display:grid;place-items:center;padding:0 4px}
-.lang{display:flex;border:1px solid var(--hair);border-radius:99px;padding:2px;margin-right:4px}
-.lang button{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px}
-.lang button[aria-pressed=true]{background:var(--sage);color:#14300f}
+.icbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;position:relative;font-size:18px}
+.icbtn:hover{background:var(--sand)}
+.badge{position:absolute;top:1px;right:0;min-width:18px;height:18px;border-radius:9px;background:var(--amber-d);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;padding:0 4px}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:2px;margin-right:6px;background:var(--paper)}
+.lang button{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
 #menuBtn{display:none}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:11px 26px;border-radius:99px;font-family:var(--display);text-transform:uppercase;font-size:17px;font-weight:500;letter-spacing:.04em;border:1px solid var(--line);background:rgba(6,26,40,.45);transition:transform .18s,filter .18s}
-.btn:hover{transform:translateY(-1px);filter:brightness(1.15)}
-.btn.go{background:linear-gradient(180deg,var(--olive),var(--olive-deep));border-color:rgba(228,248,178,.45)}
-.btn.sm{padding:7px 16px;font-size:15px;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 24px;border-radius:12px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);transition:transform .18s,background .18s,color .18s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:var(--navy2)}
+.btn.amber{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.btn.amber:hover{background:var(--amber-l)}
+.btn.line{background:transparent}
+.btn.line:hover{background:var(--ink);color:#fff}
+.btn.sm{padding:9px 14px;font-size:12px;border-radius:10px;gap:8px}
 .btn.wide{width:100%}
+.link{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.link:hover{color:var(--amber-d)}
 
 /* hero */
-.hero{position:relative;isolation:isolate;padding-top:118px;padding-bottom:44px}
-.hero::before{content:"";position:absolute;z-index:-2;inset:0 0 -60px 0;background:url(images/scene/tackle.jpg) center 35%/cover no-repeat;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
-.hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(3,16,24,.76),rgba(3,16,24,.38) 34%,transparent 52%);-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px) 118px;gap:28px;align-items:center}
-.hero h1{font-size:clamp(58px,8.4vw,108px);font-weight:600;line-height:.98;text-shadow:0 6px 28px rgba(0,0,0,.45)}
-.hero h1 span{display:block}
-.hero h1 .accent{color:var(--sage)}
-.rule{display:flex;align-items:center;gap:14px;color:var(--sage);margin:22px 0 16px;max-width:320px}
-.rule::before,.rule::after{content:"";height:1px;flex:1;background:var(--line)}
-.lede{font-size:18px;max-width:34ch;text-wrap:balance;text-shadow:0 2px 10px rgba(0,0,0,.5)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.shot{position:relative;margin:0;border-radius:24px;overflow:hidden;border:1px solid rgba(235,247,255,.4);box-shadow:0 34px 50px rgba(0,7,12,.65),0 0 0 7px rgba(190,218,236,.1);aspect-ratio:2/3}
-.shot img{width:100%;height:100%;object-fit:cover}
-.shot figcaption{position:absolute;inset:auto 0 0;padding:56px 18px 18px;text-align:center;background:linear-gradient(transparent,rgba(4,17,26,.92));font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;line-height:1.2}
-.shot figcaption b{display:block;font-size:26px;font-weight:600}
-.shot figcaption span{font-size:14px;color:var(--sage)}
-.rail{list-style:none;margin:0;padding:8px 8px;text-align:center}
-.rail li{padding:14px 2px;display:grid;justify-items:center;gap:8px;font-family:var(--display);text-transform:uppercase;font-size:15px;line-height:1.15;letter-spacing:.04em}
-.rail li+li{border-top:1px solid var(--hair)}
-.ring{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:radial-gradient(circle at 35% 30%,rgba(125,156,75,.55),rgba(13,41,59,.75));font-size:22px;flex:none}
+.hero{background:linear-gradient(180deg,#fff 0%,var(--bg) 100%);padding:46px 0 34px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+.hero h1{font-size:clamp(46px,6.2vw,78px);line-height:1.02;margin:14px 0 18px}
+.hero h1 em{display:block;font-style:italic;color:var(--amber-d)}
+.lede{font-size:17px;color:var(--soft);max-width:40ch}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:28px}
+.perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:38px;max-width:520px}
+.perk{display:grid;justify-items:center;text-align:center;gap:6px;font-size:12px;line-height:1.3}
+.perk b{font-weight:600}
+.perk span{color:var(--faint)}
+.perk i{width:46px;height:46px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-size:19px;font-style:normal;color:var(--ink);border:1px solid var(--line)}
+.stage{position:relative}
+.stage .photo{margin:0;border-radius:28px;overflow:hidden;aspect-ratio:5/4;box-shadow:0 30px 60px rgba(15,27,45,.18)}
+.stage .photo img{width:100%;height:100%;object-fit:cover;object-position:center 62%}
+.float{position:absolute;right:-14px;top:22px;width:210px;padding:12px;display:grid;gap:6px}
+.float .pic{aspect-ratio:1;border-radius:14px;overflow:hidden;background:#fff;display:block;width:100%}
+.float .pic img{width:100%;height:100%;object-fit:contain}
+.float .brand{margin-top:4px}
+.float .name{font-size:13px;min-height:0;-webkit-line-clamp:2}
+.float .row2{display:flex;gap:6px;margin-top:4px}
+.float .row2 .btn{flex:1}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:4px}
+.dots button{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dots button[aria-pressed=true]{background:var(--ink)}
+.glowtag{position:absolute;left:18px;bottom:18px;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(11,31,51,.82);color:#fff;font-size:12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.glowtag b{font-family:var(--serif);font-weight:400;font-size:20px;color:var(--amber-l)}
 
-/* sections */
-.stack{display:grid;gap:20px;padding-bottom:36px}
-.panel{padding:26px 24px}
-.head{text-align:center;font-size:30px}
-.head+.rule{margin:12px auto 18px;max-width:none}
-.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));row-gap:26px}
-.cat{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 10px;border-left:1px solid var(--hair)}
-.cat:nth-child(5n+1){border-left:0}
-.cat .pic{height:104px;display:grid;place-items:center;margin-bottom:12px;transition:transform .25s}
-.cat .pic img{max-height:104px;max-width:100%;width:auto;filter:drop-shadow(0 10px 10px rgba(0,12,20,.55))}
-.cat:hover .pic{transform:translateY(-5px) scale(1.04)}
-.cat h3{font-size:20px}
-.cat p{font-size:12.5px;color:var(--soft);line-height:1.45;margin-top:4px}
-.cat small{margin-top:auto;padding-top:8px;color:var(--sage);font-size:12px;font-weight:600}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.feature{padding:22px;display:flex;flex-direction:column;gap:16px}
-.feature .top{display:flex;gap:16px;align-items:flex-start}
-.feature h3{font-size:25px;margin-bottom:8px}
-.feature p{font-size:13.5px;color:var(--soft)}
-.feature .btn{margin-top:auto}
-.brands{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px;align-items:center}
-.brands h2{font-size:32px}
-.brands .rule{margin:14px 0}
-.brands p{color:var(--soft);margin-bottom:20px;font-size:14px}
-.circles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:20px 12px;border:1px solid var(--hair);border-radius:14px;background:rgba(3,22,34,.28)}
-.circle{display:grid;justify-items:center;gap:10px;text-align:center}
-.circle .ring{width:74px;height:74px;font:600 34px var(--display);font-variant-numeric:tabular-nums}
-.circle b{font-family:var(--display);text-transform:uppercase;font-size:19px;font-weight:600;line-height:1.1}
-.circle span:last-child{font-size:12px;color:var(--soft);line-height:1.4}
-.circle:hover .ring{border-color:var(--sage)}
-.values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:12px 8px}
-.values div{display:flex;gap:12px;align-items:center;font-family:var(--display);text-transform:uppercase;font-size:17px;line-height:1.15;letter-spacing:.03em}
-.values svg{font-size:30px}
+/* section heads */
+.sec{padding:22px 0}
+.shead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:18px}
+.shead h2{font-size:30px}
 
-/* main product display */
-.show .pills{justify-content:center;margin-bottom:18px}
-.show-grid{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:14px}
-.show-item{display:flex;flex-direction:column;gap:7px;padding:10px;border-radius:16px;border:1px solid var(--hair);background:linear-gradient(150deg,rgba(20,60,86,.9),rgba(6,30,46,.94))}
-.show-item .pic{display:block;width:100%;aspect-ratio:1;background:#fff;border-radius:12px;overflow:hidden}
-.show-item .pic img{width:100%;height:100%;object-fit:contain;transition:transform .3s}
-.show-item .pic:hover img{transform:scale(1.04)}
-.show-item.main{grid-row:span 2;padding:14px}
-.show-item.main .pic{aspect-ratio:auto;flex:1 1 0;min-height:320px;position:relative}
-.show-item.main .pic img{position:absolute;inset:0;padding:12px}
-.show-item.main .name{font-size:18px;min-height:0}
-.show-item .btn{margin-top:auto}
-.show .more{margin-top:18px}
+/* categories */
+.catbox{padding:24px 26px}
+.cats{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
+.cat{display:grid;justify-items:center;text-align:center;gap:8px;padding:4px 2px}
+.cat .pic{width:100%;max-width:104px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff,var(--sand) 70%);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;transition:transform .25s,border-color .25s}
+.cat .pic img{width:72%;height:72%;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(15,27,45,.18))}
+.cat:hover .pic{transform:translateY(-4px);border-color:var(--amber)}
+.cat b{font-size:13.5px;font-weight:600;line-height:1.25}
+.cat small{font-size:11.5px;color:var(--faint);margin-top:-6px}
+
+/* feature banner */
+.promo{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);border-radius:var(--r);overflow:hidden;background:var(--navy);color:#fff;min-height:270px}
+.promo .txt{padding:34px 36px;display:flex;flex-direction:column;justify-content:center;gap:12px;position:relative}
+.promo .eyebrow{color:var(--amber-l);display:flex;align-items:center;gap:8px}
+.promo h2{font-size:clamp(32px,3.6vw,44px)}
+.promo p{color:rgba(255,255,255,.78);max-width:36ch}
+.promo .btn{align-self:flex-start;margin-top:8px}
+.promo .art{position:relative;background:radial-gradient(circle at 60% 50%,#fff8e8,#f3e2c4 70%);display:grid;grid-template-columns:repeat(3,1fr);align-items:center;gap:8px;padding:22px 26px 22px 70px}
+.promo .art img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply}
+.promo .art img:nth-child(2){transform:translateY(-14px) scale(1.12)}
+.seal{position:absolute;left:-58px;top:50%;transform:translateY(-50%);width:116px;height:116px;border-radius:50%;background:var(--amber-d);color:#fff;display:grid;place-content:center;text-align:center;border:5px solid var(--navy);z-index:2;line-height:1}
+.seal b{font-family:var(--serif);font-weight:400;font-size:40px}
+.seal span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+
+/* product cards */
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{padding:7px 14px;border-radius:99px;border:1px solid var(--line);font-size:13px;font-weight:500;background:var(--paper)}
+.pill:hover{border-color:var(--ink)}
+.pill[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill em{font-style:normal;opacity:.6;margin-left:5px;font-variant-numeric:tabular-nums}
+.row5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;gap:6px;padding:10px 10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:16px;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.card .thumb{display:block;width:100%;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#fff}
+.card .thumb img{width:100%;height:100%;object-fit:contain;transition:transform .3s}
+.card .thumb:hover img{transform:scale(1.05)}
+.card .heart{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);border:1px solid var(--line);display:grid;place-items:center;font-size:15px}
+.card .heart:hover{background:var(--amber);border-color:var(--amber)}
+.card .btn{margin-top:auto}
+.brand{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-d)}
+.name{font-size:13.5px;line-height:1.4;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+.price{font-size:12.5px;color:var(--faint)}
+.more{display:flex;justify-content:center;margin-top:24px}
+.empty{padding:40px;text-align:center;grid-column:1/-1}
+
+/* brands */
+.brandrow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.bchip{display:grid;gap:2px;padding:14px 10px;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;transition:border-color .2s}
+.bchip:hover{border-color:var(--amber)}
+.bchip b{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.1}
+.bchip span{font-size:11.5px;color:var(--faint)}
+
+/* WhatsApp circle band */
+.circle{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:22px;padding:22px 28px;border-radius:var(--r);background:linear-gradient(100deg,var(--sand2),#f8eedb 60%,var(--sand));position:relative;overflow:hidden}
+.circle .ico{width:58px;height:58px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:26px}
+.circle h2{font-size:26px;margin-bottom:4px}
+.circle p{font-size:13.5px;color:var(--soft)}
+.join{display:flex;background:#fff;border-radius:14px;padding:6px;border:1px solid var(--line)}
+.join input{flex:1;min-width:0;border:0;background:transparent;padding:8px 12px;font-size:14px;outline:0}
+.join .btn{border-radius:10px}
+
+/* trust row */
+.trust{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust div{display:flex;gap:12px;align-items:flex-start;font-size:12.5px;color:var(--faint);line-height:1.4}
+.trust svg{font-size:30px;color:var(--ink);stroke-width:1.3}
+.trust b{display:block;font-size:13px;color:var(--ink);font-weight:600;margin-bottom:2px}
 
 /* inner pages */
-.page{padding-top:104px;min-height:70vh}
-.title{padding:28px 24px;margin-bottom:20px}
-.title h1{font-size:clamp(40px,6vw,60px)}
+.page{padding:34px 0 40px;min-height:70vh}
+.title{padding:34px 30px;margin-bottom:22px;border-radius:var(--r);background:linear-gradient(100deg,var(--sand2),var(--sand))}
+.title h1{font-size:clamp(36px,5vw,54px)}
 .title p{color:var(--soft);margin-top:8px;max-width:62ch}
-.filters{padding:18px;margin-bottom:20px;display:grid;gap:14px}
-.pills{display:flex;flex-wrap:wrap;gap:8px}
-.pill{padding:7px 14px;border-radius:99px;border:1px solid var(--hair);font-size:13px;font-weight:500;background:rgba(3,22,34,.4)}
-.pill[aria-pressed=true]{background:var(--sage);color:#14300f;border-color:var(--sage)}
-.pill em{font-style:normal;opacity:.65;margin-left:5px;font-variant-numeric:tabular-nums}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.field{background:rgba(2,18,28,.6);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;width:100%}
+.filters{padding:16px;margin-bottom:20px;display:grid;gap:14px}
+.rowf{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.field{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;width:100%}
 .field::placeholder{color:var(--faint)}
-select.field option{background:var(--forest)}
-.row .field{width:auto;flex:1 1 200px}
-.count{font-size:13px;color:var(--soft);margin-left:auto;font-variant-numeric:tabular-nums}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.card{padding:10px;display:flex;flex-direction:column;gap:8px;backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(150deg,rgba(20,60,86,.88),rgba(6,30,46,.92))}
-.card .thumb{border-radius:12px;overflow:hidden;background:#fff;aspect-ratio:1;width:100%}
-.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
-.card .thumb:hover img{transform:scale(1.05)}
-.brand{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--sage)}
-.name{font-size:13.5px;line-height:1.4;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
-.price{font-size:12px;color:var(--faint)}
-.card .btn{margin-top:auto}
-.more{display:flex;justify-content:center;margin-top:24px}
-.empty{padding:40px;text-align:center}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.rowf .field{width:auto;flex:1 1 200px}
+.count{font-size:13px;color:var(--faint);margin-left:auto;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.stack{display:grid;gap:18px}
 .box{padding:26px}
 .box h2{font-size:28px;margin-bottom:12px}
-.box h3{font-size:20px;margin-bottom:6px}
+.box h3{font-size:17px;font-weight:600;margin-bottom:6px}
 .box p{color:var(--soft)}
 .box p+p{margin-top:12px}
-.aboutpic{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5;width:100%}
+.aboutpic{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;width:100%}
 .aboutpic img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
 label{display:block;font-size:12px;font-weight:600;margin-bottom:5px;letter-spacing:.04em}
 .formgrid{display:grid;gap:14px}
-.faq{display:grid;gap:14px}
-.faq .box{padding:20px}
+.faq .box{padding:20px 22px}
 .faq p{font-size:14px}
-.contactlist{list-style:none;margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--hair);display:grid;gap:8px;font-size:13.5px}
-.contactlist li{display:flex;gap:10px;align-items:center;color:var(--soft)}
+.faq .box:target{border-color:var(--amber);box-shadow:0 0 0 3px rgba(245,158,11,.25)}
+.contactlist{list-style:none;margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:10px;font-size:13.5px}
+.contactlist li{display:flex;gap:10px;align-items:flex-start;color:var(--soft)}
+.contactlist a{color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.policy h3{margin-top:18px}
+.policy ul{color:var(--soft);padding-left:20px;margin:6px 0 0}
+.note{font-size:12.5px;color:var(--faint)}
 
-footer{background:rgba(3,17,26,.9);border-top:1px solid var(--hair);margin-top:12px}
-footer .wrap{padding-block:34px calc(26px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px;font-size:13px;color:var(--soft)}
-footer img{height:38px;width:auto;margin-bottom:12px}
-footer h3{font-size:18px;color:var(--ink);margin-bottom:10px}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-footer a:hover{color:var(--sage)}
-.legal{grid-column:1/-1;border-top:1px solid var(--hair);padding-top:16px;font-size:12px;color:var(--faint)}
+footer{background:var(--sand);margin-top:28px;border-top:1px solid var(--line)}
+footer .wrap{padding-block:40px calc(26px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.3fr;gap:28px;font-size:13px;color:var(--soft)}
+footer h3{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-bottom:12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+footer a:hover{color:var(--amber-d)}
+footer .klogo{margin-bottom:12px}
+.social{display:flex;gap:8px;margin-top:14px}
+.social a{width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:16px;color:var(--ink)}
+.social a:hover{border-color:var(--amber)}
+.paybox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}
+.paybox b{color:var(--ink);font-size:13px}
+.legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:var(--faint);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 /* drawer + modal */
-dialog{color:var(--ink);border:1px solid var(--line);background:linear-gradient(160deg,#123349,#061c2a);padding:0;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-dialog::backdrop{background:rgba(2,12,18,.72);backdrop-filter:blur(3px)}
+dialog{color:var(--ink);border:1px solid var(--line);background:var(--paper);padding:0;box-shadow:0 30px 80px rgba(15,27,45,.3)}
+dialog::backdrop{background:rgba(11,31,51,.45);backdrop-filter:blur(3px)}
 #drawer{margin:0 0 0 auto;height:100%;max-height:100%;width:min(430px,100%);border-width:0 0 0 1px}
 #modal,#info{border-radius:var(--r);width:min(820px,calc(100% - 28px));max-height:calc(100% - 28px)}
-#info{width:min(420px,calc(100% - 28px))}
-.dhead{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--hair)}
+#info{width:min(440px,calc(100% - 28px))}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
 .dhead h2{font-size:26px}
 .dbody{padding:18px;display:grid;gap:14px}
 .item{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:12px;align-items:center}
-.item img{width:60px;height:60px;border-radius:10px;object-fit:cover}
+.item img{width:60px;height:60px;border-radius:10px;object-fit:contain;background:#fff;border:1px solid var(--line)}
 .qty{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
 .qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line)}
 .view{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:18px}
-.view img{border-radius:12px;background:#fff;width:100%}
-.view h2{font-family:var(--body);text-transform:none;font-size:19px;line-height:1.4;margin:6px 0 10px}
-.note{font-size:12.5px;color:var(--faint)}
+.view img{border-radius:12px;background:#fff;width:100%;border:1px solid var(--line)}
+.view h2{font-family:var(--body);font-size:19px;font-weight:600;line-height:1.4;margin:6px 0 10px}
+.view .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 textarea.field{resize:vertical}
-#toast{position:fixed;z-index:60;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--sage);color:#14300f;font-weight:600;font-size:13px;padding:10px 18px;border-radius:99px;transition:.25s;width:max-content;max-width:calc(100% - 32px)}
+#toast{position:fixed;z-index:60;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;font-weight:600;font-size:13px;padding:10px 18px;border-radius:99px;transition:.25s;width:max-content;max-width:calc(100% - 32px)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
-@media (max-width:1040px){
-  nav.main{display:none;position:absolute;top:calc(100% + 8px);left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));flex-direction:column;padding:10px;border-radius:var(--r);background:#0b2638;border:1px solid var(--line)}
+@media (max-width:1100px){
+  nav.main{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:10px max(20px,env(safe-area-inset-left,0px));background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
   nav.main.open{display:flex}
   #menuBtn{display:grid}
   .tools{margin-left:auto}
-  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cats{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:18px}
+  .brandrow{grid-template-columns:repeat(4,minmax(0,1fr))}
+  footer .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}
+  footer .wrap>div:first-child{grid-column:1/-1}
 }
-@media (max-width:860px){
+@media (max-width:900px){
+  .topbar .wrap>span:nth-child(n+2){display:none}
+  .topbar .wrap{justify-content:center}
   .hero .wrap{grid-template-columns:minmax(0,1fr)}
-  .hero::after{background:rgba(3,16,24,.5)}
-  .shot{max-width:330px;width:100%;justify-self:center}
-  .rail{display:grid;grid-template-columns:repeat(3,1fr)}
-  .rail li+li{border-top:0;border-left:1px solid var(--hair)}
-  .trio,.brands,.two{grid-template-columns:minmax(0,1fr)}
-  .show-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .show-item.main{grid-row:auto;grid-column:1/-1}
-  .show-item.main .pic{aspect-ratio:1;flex:none;min-height:0}
-  .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cat:nth-child(n){border-left:1px solid var(--hair)}
-  .cat:nth-child(2n+1){border-left:0}
-  .values{grid-template-columns:repeat(2,minmax(0,1fr))}
-  footer .wrap{grid-template-columns:1fr}
+  .stage{max-width:560px;width:100%;justify-self:center}
+  .float{right:10px;width:180px}
+  .promo{grid-template-columns:minmax(0,1fr)}
+  .promo .art{padding:30px 22px 22px;order:-1}
+  .seal{left:auto;right:18px;top:auto;bottom:-58px;transform:none;width:100px;height:100px}
+  .seal b{font-size:32px}
+  .row5{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .row5 .card:nth-child(n+4){display:none}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .circle{grid-template-columns:auto minmax(0,1fr)}
+  .circle .join{grid-column:1/-1}
+  .trust{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:620px){
-  .bar{gap:8px;padding:8px 10px}
-  .logo img{height:28px}
-  #searchBtn,#accountBtn{display:none}
+  .bar{gap:8px;min-height:62px}
+  .klogo img{height:32px}
   .icbtn{width:36px;height:36px}
-  .lang button{padding:3px 7px}
-  .circles{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .card{padding:8px}
-  .card .btn{font-size:14px;padding:6px 8px}
+  .lang button{padding:3px 8px}
+  .perks{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
+  .float{position:relative;right:auto;top:auto;width:auto;margin:-60px 14px 0;grid-template-columns:96px minmax(0,1fr);align-items:center;column-gap:12px}
+  .float .pic{grid-row:span 4}
+  .float .dots{grid-column:1/-1}
+  .catbox{padding:18px 12px}
+  .cats{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;row-gap:14px}
+  .cat b{font-size:12px}
+  .cat small{display:none}
+  .promo .txt{padding:28px 22px}
+  .promo .art{padding:22px 16px}
+  .row5,.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .row5 .card:nth-child(n+3){display:flex}
+  .row5 .card:nth-child(n+5){display:none}
+  .brandrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .circle{padding:20px}
+  .trust{grid-template-columns:minmax(0,1fr)}
   .view{grid-template-columns:1fr}
-  .panel{padding:22px 14px}
-  .show-item{padding:8px}
-  .show-item .btn{font-size:14px;padding:6px 8px}
-  .values div{min-width:0;font-size:15px;gap:8px}
-  .values span{min-width:0;overflow-wrap:anywhere}
+  footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  footer .wrap>div:last-of-type{grid-column:1/-1}
+  .card .heart{top:14px;right:14px}
 }
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-@media (prefers-reduced-motion:reduce){.twinkle::before{animation:none;opacity:.8}.twinkle::after{animation:none;opacity:0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.klogo .ks{animation:none}}
 </style>
 </head>
 <body>
 
+<div class="topbar"><div class="wrap">
+  <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span data-i18n="tb1">Free delivery in Peninsular Malaysia above RM150</span></span>
+  <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span data-i18n="tb2">7-day exchange for damaged items</span></span>
+  <span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span data-i18n="tb3">Easy ordering by WhatsApp</span></span>
+</div></div>
+
 <header>
-  <div class="wrap">
-    <div class="bar glass">
-      <a class="logo" href="#home" aria-label="Kelip Star home"><span class="twinkle"><img src="images/logo/KelipStar_Logo_Negative.png" alt="Kelip Star" width="126" height="36"></span></a>
-      <nav class="main" id="nav" aria-label="Main">
-        <a href="#home" data-page="home" data-i18n="nav_home">Home</a>
-        <a href="#home" data-scroll="categories" data-i18n="nav_cats">Categories</a>
-        <a href="#home" data-scroll="brandsec" data-i18n="nav_brands">Brands</a>
-        <a href="#shop" data-page="shop" data-i18n="nav_shop">Shop</a>
-        <a href="#about" data-page="about" data-i18n="nav_about">About</a>
-        <a href="#contact" data-page="contact" data-i18n="nav_contact">Contact</a>
-      </nav>
-      <div class="tools">
-        <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="bm">BM</button></div>
-        <button type="button" class="icbtn" id="searchBtn" aria-label="Search"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></svg></button>
-        <button type="button" class="icbtn" id="accountBtn" aria-label="Account"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></svg></button>
-        <button type="button" class="icbtn" id="listBtn" aria-label="Enquiry list"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1" /> <circle cx="19" cy="21" r="1" /> <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></svg><span class="badge" id="badge">0</span></button>
-        <button type="button" class="icbtn" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /></svg></button>
-      </div>
+  <div class="wrap bar">
+    <a class="logo" href="#home" aria-label="Kelip Star home"><span class="klogo"><img class="kb" src="images/logo/ks-logo-body.png" alt="Kelip Star" width="140" height="40"><img class="ks" src="images/logo/ks-logo-star.png" alt="" aria-hidden="true" width="140" height="40"></span></a>
+    <nav class="main" id="nav" aria-label="Main">
+      <a href="#home" data-page="home" data-i18n="nav_home">Home</a>
+      <a href="#shop" data-page="shop" data-cat="all" data-i18n="nav_shop">Shop</a>
+      <a href="#home" data-scroll="categories" data-i18n="nav_cats">Categories</a>
+      <a href="#home" data-scroll="featured" data-i18n="nav_new">Featured</a>
+      <a href="#home" data-scroll="brandsec" data-i18n="nav_brands">Brands</a>
+      <a href="#about" data-page="about" data-i18n="nav_about">About us</a>
+      <a href="#contact" data-page="contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="bm">BM</button></div>
+      <button type="button" class="icbtn" id="searchBtn" aria-label="Search"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+      <button type="button" class="icbtn" id="listBtn" aria-label="Enquiry list"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="badge" id="badge">0</span></button>
+      <button type="button" class="icbtn" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
     </div>
   </div>
 </header>
@@ -293,160 +343,211 @@ textarea.field{resize:vertical}
   <div class="hero">
     <div class="wrap">
       <div>
-        <h1><span data-i18n="h1a">Built for</span><span data-i18n="h1b">the big</span><span class="accent" data-i18n="h1c">strike</span></h1>
-        <div class="rule"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z" /> <path d="M18 12v.5" /> <path d="M16 17.93a9.77 9.77 0 0 1 0-11.86" /> <path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33" /> <path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4" /> <path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98" /></svg></div>
-        <p class="lede" data-i18n="lede">Sport fishing gear for river, estuary and open sea.</p>
+        <span class="eyebrow" data-i18n="eyebrow">Sport fishing, Malaysia</span>
+        <h1><span data-i18n="h1a">Built for the</span><em data-i18n="h1b">big strike.</em></h1>
+        <p class="lede" data-i18n="lede">Rods, reels, lines, lures and squid jigs from brands anglers trust, for river, estuary and open sea.</p>
         <div class="cta">
-          <a class="btn go" href="#shop" data-cat="all"><span data-i18n="shop_now">Shop now</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
-          <a class="btn" href="#home" data-scroll="categories" data-i18n="see_cats">Browse categories</a>
+          <a class="btn dark" href="#shop" data-cat="all"><span data-i18n="shop_now">Shop now</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <a class="link" href="#home" data-scroll="categories"><span data-i18n="see_cats">Browse categories</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+        <div class="perks">
+          <div class="perk"><i><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></i><b data-i18n="pk1">Nationwide delivery</b><span data-i18n="pk1s">Peninsular, Sabah, Sarawak</span></div>
+          <div class="perk"><i><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></i><b data-i18n="pk2">Order by WhatsApp</b><span data-i18n="pk2s">Quote with price and stock</span></div>
+          <div class="perk"><i><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></i><b data-i18n="pk3">Easy exchange</b><span data-i18n="pk3s">Within 7 days</span></div>
+          <div class="perk"><i><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></i><b data-i18n="pk4">Known brands</b><span data-i18n="pk4s">17 tackle brands</span></div>
         </div>
       </div>
-      <figure class="shot">
-        <img src="images/photos/hero-tackle.jpg" alt="Two fishing rods with a spinning reel and a baitcasting reel, lures, line and sunglasses on weathered timber" width="736" height="1104">
-        <figcaption><b>Kelip Star</b><span data-i18n="cap">Sport fishing</span></figcaption>
-      </figure>
-      <ul class="rail glass">
-        <li><span class="ring"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /></svg></span><span data-i18n="rail1">120 products</span></li>
-        <li><span class="ring"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z" /> <path d="M18 12v.5" /> <path d="M16 17.93a9.77 9.77 0 0 1 0-11.86" /> <path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33" /> <path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4" /> <path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98" /></svg></span><span data-i18n="rail2">10 categories</span></li>
-        <li><span class="ring"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></svg></span><span data-i18n="rail3">Malaysia delivery</span></li>
-      </ul>
+      <div class="stage">
+        <figure class="photo"><img src="images/photos/hero-tackle.jpg" alt="Two fishing rods with a spinning reel and a baitcasting reel, lures, line and sunglasses on weathered timber" width="736" height="1104"></figure>
+        <div class="glowtag"><b id="heroCount">120</b><span data-i18n="gt">products ready<br>to enquire</span></div>
+        <div class="float card-s" id="heroCard" aria-live="polite"></div>
+      </div>
     </div>
   </div>
 
-  <div class="wrap stack">
-    <section class="panel glass show" id="display">
-      <h2 class="head" data-i18n="disp_title">Gear on display</h2>
-      <div class="rule"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z" /> <path d="M18 12v.5" /> <path d="M16 17.93a9.77 9.77 0 0 1 0-11.86" /> <path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33" /> <path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4" /> <path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98" /></svg></div>
-      <div class="pills" id="dtabs" role="group" aria-label="Product category"></div>
-      <div class="show-grid" id="dgrid"></div>
-      <div class="more"><a class="btn go sm" href="#shop" id="dall" data-cat="reels"></a></div>
-    </section>
-
-    <section class="panel glass" id="categories">
-      <h2 class="head" data-i18n="cats_title">Gear by category</h2>
-      <div class="rule"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z" /> <path d="M18 12v.5" /> <path d="M16 17.93a9.77 9.77 0 0 1 0-11.86" /> <path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33" /> <path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4" /> <path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98" /></svg></div>
-      <div class="cats" id="cats"></div>
-    </section>
-
-    <div class="trio">
-      <article class="feature glass">
-        <div class="top"><span class="ring"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M6 12c0-1.7.7-3.2 1.8-4.2" /> <circle cx="12" cy="12" r="2" /> <path d="M18 12c0 1.7-.7 3.2-1.8 4.2" /></svg></span><div><h3 data-i18n="f1_t">Rods &amp; reels</h3><p data-i18n="f1_d">Spinning, casting, jigging, boat and prawn rods, with spinning, baitcasting and electric reels.</p></div></div>
-        <a class="btn sm" href="#shop" data-cat="g1" data-i18n="f1_b">View 26 items</a>
-      </article>
-      <article class="feature glass">
-        <div class="top"><span class="ring"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z" /> <path d="M18 12v.5" /> <path d="M16 17.93a9.77 9.77 0 0 1 0-11.86" /> <path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33" /> <path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4" /> <path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98" /></svg></span><div><h3 data-i18n="f2_t">Lures &amp; baits</h3><p data-i18n="f2_d">Minnows, poppers, frogs, soft plastics, squid jigs and sabiki rigs.</p></div></div>
-        <a class="btn sm" href="#shop" data-cat="g2" data-i18n="f2_b">View 39 items</a>
-      </article>
-      <article class="feature glass">
-        <div class="top"><span class="ring"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V8" /> <path d="M5 12H2a10 10 0 0 0 20 0h-3" /> <circle cx="12" cy="5" r="3" /></svg></span><div><h3 data-i18n="f3_t">Lines &amp; tackle</h3><p data-i18n="f3_d">Braid and leader lines, hooks, swivels, rings, sinkers, floats and nets.</p></div></div>
-        <a class="btn sm" href="#shop" data-cat="g3" data-i18n="f3_b">View 55 items</a>
-      </article>
-    </div>
-
-    <section class="panel glass brands" id="brandsec">
-      <div>
-        <h2><span data-i18n="b_t1">Known names.</span><br><span data-i18n="b_t2">Ready to cast.</span></h2>
-        <div class="rule"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z" /> <path d="M18 12v.5" /> <path d="M16 17.93a9.77 9.77 0 0 1 0-11.86" /> <path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33" /> <path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4" /> <path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98" /></svg></div>
-        <p data-i18n="b_d">17 tackle brands, from leader lines and jigging hooks to prawn fishing poles.</p>
-        <a class="btn go sm" href="#shop" data-cat="all" data-i18n="b_b">View all gear</a>
+  <div class="wrap">
+    <section class="sec" id="categories">
+      <div class="catbox card-s">
+        <div class="shead"><h2 data-i18n="cats_title">Shop by category</h2><a class="link" href="#shop" data-cat="all"><span data-i18n="view_all">View all</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+        <div class="cats" id="cats"></div>
       </div>
-      <div class="circles" id="circles"></div>
     </section>
 
-    <div class="values">
-      <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /></svg><span data-i18n="v1">Nationwide<br>delivery</span></div>
-      <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg><span data-i18n="v2">Order by<br>WhatsApp</span></div>
-      <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /></svg><span data-i18n="v3">English &amp;<br>Bahasa Melayu</span></div>
-      <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" /> <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" /></svg><span data-i18n="v4">Fish<br>responsibly</span></div>
+    <section class="sec" id="promo">
+      <div class="promo">
+        <div class="txt">
+          <span class="eyebrow"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/></svg><span data-i18n="pr_e">Featured range</span></span>
+          <h2 data-i18n="pr_t">Squid jigs &amp; candat</h2>
+          <p id="prD"></p>
+          <a class="btn amber" href="#shop" data-cat="squid"><span data-i18n="pr_b">Explore squid jigs</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+        <div class="art">
+          <div class="seal"><b id="prN">13</b><span data-i18n="pr_s">jigs</span></div>
+          <img src="images/display/095.webp" alt="" loading="lazy" width="600" height="600">
+          <img src="images/display/097.webp" alt="" loading="lazy" width="600" height="600">
+          <img src="images/display/105.webp" alt="" loading="lazy" width="600" height="600">
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="featured">
+      <div class="shead"><h2 data-i18n="disp_title">Featured gear</h2><a class="link" href="#shop" id="dall" data-cat="reels"></a></div>
+      <div class="pills" id="dtabs" role="group" aria-label="Product category"></div>
+      <div class="row5" id="dgrid"></div>
+    </section>
+
+    <section class="sec" id="brandsec">
+      <div class="shead"><h2 data-i18n="b_t">Brands we carry</h2><a class="link" href="#shop" data-cat="all"><span data-i18n="b_b">View all gear</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+      <div class="brandrow" id="brands"></div>
+    </section>
+
+    <section class="sec" id="circle">
+      <div class="circle">
+        <span class="ico"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
+        <div><h2 data-i18n="c_t">Join the Kelip Star circle</h2><p data-i18n="c_d">Be the first to hear about new arrivals and restocks. We send updates on WhatsApp.</p></div>
+        <form class="join" id="joinForm"><input id="joinName" autocomplete="name" data-i18n-ph="c_ph" placeholder="Your name" aria-label="Your name"><a class="btn dark sm" id="joinBtn" href="#" target="_blank" rel="noopener" data-i18n="c_b">Join on WhatsApp</a></form>
+      </div>
+    </section>
+
+    <div class="trust">
+      <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg><span><b data-i18n="t1">Genuine brands</b><span data-i18n="t1s">Yo-Zuri, Duel, Hayabusa, Santec and more.</span></span></div>
+      <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span><b data-i18n="t2">Personal service</b><span data-i18n="t2s">Ask us anything before you buy.</span></span></div>
+      <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span><b data-i18n="t3">Delivered to you</b><span data-i18n="t3s">Processed in 1 to 2 business days.</span></span></div>
+      <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span><b data-i18n="t4">English &amp; BM</b><span data-i18n="t4s">Browse in the language you prefer.</span></span></div>
+      <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg><span><b data-i18n="t5">Fish responsibly</b><span data-i18n="t5s">Gear for sport fishing, done with care.</span></span></div>
     </div>
   </div>
 </section>
 
 <section id="p-shop" class="view-page page" hidden>
-  <div class="wrap stack">
-    <div>
-      <div class="title glass"><h1 data-i18n="shop_t">Sport fishing gear</h1><p data-i18n="shop_d">Add what you need to your enquiry list and send it to us. We reply with the price and stock.</p></div>
-      <div class="filters glass">
-        <div class="pills" id="pills"></div>
-        <div class="row">
-          <input class="field" id="q" type="search" data-i18n-ph="ph_search" placeholder="Search by name or brand" aria-label="Search gear">
-          <select class="field" id="brandSel" aria-label="Brand"></select>
-          <span class="count" id="count" aria-live="polite"></span>
-        </div>
+  <div class="wrap">
+    <div class="title"><span class="eyebrow" data-i18n="nav_shop">Shop</span><h1 data-i18n="shop_t">Sport fishing gear</h1><p data-i18n="shop_d">Add what you need to your enquiry list and send it to us. We reply with the price and stock.</p></div>
+    <div class="filters card-s">
+      <div class="pills" id="pills"></div>
+      <div class="rowf">
+        <input class="field" id="q" type="search" data-i18n-ph="ph_search" placeholder="Search by name or brand" aria-label="Search gear">
+        <select class="field" id="brandSel" aria-label="Brand"></select>
+        <span class="count" id="count" aria-live="polite"></span>
       </div>
-      <div class="grid" id="grid"></div>
-      <div class="more"><button type="button" class="btn" id="moreBtn" data-i18n="more">Show more</button></div>
     </div>
+    <div class="grid" id="grid"></div>
+    <div class="more"><button type="button" class="btn line" id="moreBtn" data-i18n="more">Show more</button></div>
   </div>
 </section>
 
 <section id="p-about" class="view-page page" hidden>
-  <div class="wrap stack">
-    <div class="title glass"><h1 data-i18n="about_t">About Kelip Star</h1><p data-i18n="about_s">A Malaysian online store for sport fishing gear.</p></div>
+  <div class="wrap">
+    <div class="title"><span class="eyebrow" data-i18n="nav_about">About us</span><h1 data-i18n="about_t">About Kelip Star</h1><p data-i18n="about_s">A Malaysian online store for sport fishing gear.</p></div>
     <div class="two">
       <div class="aboutpic"><img src="images/photos/hero-tackle.jpg" alt="Rods and reels laid out on timber" loading="lazy"></div>
       <div class="stack">
-        <div class="box glass">
+        <div class="box card-s">
           <h2 data-i18n="about_h">A light on the water</h2>
           <p data-i18n="about_p1">Inspired by the glow of the firefly (kelip-kelip) and the guiding light of a star, Kelip Star was founded to bring dependable, carefully selected sport fishing gear to anglers across Malaysia.</p>
           <p class="note" data-i18n="reg_line">Kelip Star Business. Business Registration No: TR0354774-X</p>
         </div>
-        <div class="box glass"><h3 data-i18n="mis_t">Our mission</h3><p data-i18n="mis_d">To deliver authentic, good value fishing gear with easy ordering and responsive customer care.</p></div>
-        <div class="box glass"><h3 data-i18n="vis_t">Our vision</h3><p data-i18n="vis_d">To become a Malaysian sport fishing brand known for integrity and quality.</p></div>
+        <div class="box card-s"><h3 data-i18n="mis_t">Our mission</h3><p data-i18n="mis_d">To deliver authentic, good value fishing gear with easy ordering and responsive customer care.</p></div>
+        <div class="box card-s"><h3 data-i18n="vis_t">Our vision</h3><p data-i18n="vis_d">To become a Malaysian sport fishing brand known for integrity and quality.</p></div>
+        <a class="btn dark" href="#shop" data-cat="all" style="justify-self:start"><span data-i18n="shop_now">Shop now</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       </div>
     </div>
   </div>
 </section>
 
 <section id="p-contact" class="view-page page" hidden>
-  <div class="wrap stack">
-    <div class="title glass"><h1 data-i18n="con_t">Contact &amp; FAQ</h1><p data-i18n="con_s">Ask about a product, an order or delivery.</p></div>
+  <div class="wrap">
+    <div class="title"><span class="eyebrow" data-i18n="nav_contact">Contact</span><h1 data-i18n="con_t">Contact &amp; FAQ</h1><p data-i18n="con_s">Ask about a product, an order or delivery.</p></div>
     <div class="two">
-      <div class="box glass">
+      <div class="box card-s">
         <h2 data-i18n="form_t">Write to us</h2>
         <form class="formgrid" id="contactForm">
-          <div><label for="cName" data-i18n="l_name">Your name</label><input class="field" id="cName" required></div>
-          <div><label for="cPhone" data-i18n="l_phone">Phone / WhatsApp</label><input class="field" id="cPhone" type="tel"></div>
+          <div><label for="cName" data-i18n="l_name">Your name</label><input class="field" id="cName" autocomplete="name" required></div>
+          <div><label for="cPhone" data-i18n="l_phone">Phone / WhatsApp</label><input class="field" id="cPhone" type="tel" autocomplete="tel"></div>
           <div><label for="cMsg" data-i18n="l_msg">Message</label><textarea class="field" id="cMsg" rows="4" required></textarea></div>
-          <button class="btn go wide" type="submit" data-i18n="prepare">Prepare message</button>
+          <button class="btn dark wide" type="submit" data-i18n="prepare">Prepare message</button>
         </form>
         <ul class="contactlist">
-          <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg><span>No. 8, Jalan 5/25, Seksyen 5, Bandar Rinching, 43500 Semenyih, Selangor</span></li>
-          <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg><span data-i18n="tbc_mail">Email: <a href="mailto:kelipstarbusiness@gmail.com">kelipstarbusiness@gmail.com</a></span></li>
-          <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg><a href="https://wa.me/601145349983" target="_blank" rel="noopener">WhatsApp: +60 11-4534 9983</a></li>
+          <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>No. 8, Jalan 5/25, Seksyen 5, Bandar Rinching, 43500 Semenyih, Selangor</span></li>
+          <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span><span data-i18n="l_email">Email</span>: <a href="mailto:kelipstarbusiness@gmail.com">kelipstarbusiness@gmail.com</a></span></li>
+          <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>WhatsApp: <a href="https://wa.me/601145349983" target="_blank" rel="noopener">+60 11-4534 9983</a></span></li>
         </ul>
       </div>
-      <div class="faq">
-        <div class="box glass"><h3 data-i18n="q1">How do I order?</h3><p data-i18n="a1">Add items to your enquiry list, then send the list by WhatsApp. We reply with the price and stock.</p></div>
-        <div class="box glass"><h3 data-i18n="q2">How do I pay?</h3><p data-i18n="a2">Payment details come with your quote. Online payment through iPay88 is being set up.</p></div>
-        <div class="box glass"><h3 data-i18n="q3">Where do you deliver?</h3><p data-i18n="a3">We deliver to Peninsular Malaysia, Sabah and Sarawak. In Peninsular Malaysia, delivery is free for orders above RM150, otherwise RM8 per order. The charge for Sabah and Sarawak is confirmed with your quote.</p><p data-i18n="a3b">Orders are processed in 1 to 2 business days. Delivery then takes 2 to 4 working days in Peninsular Malaysia and 4 to 7 working days in Sabah and Sarawak.</p></div>
-        <div class="box glass"><h3 data-i18n="q4">Can I return an item?</h3><p data-i18n="a4">Items received damaged or defective can be exchanged or refunded within 7 days of delivery. Keep the original packaging.</p></div>
+      <div class="faq stack">
+        <div class="box card-s" id="faq-order"><h3 data-i18n="q1">How do I order?</h3><p data-i18n="a1">Add items to your enquiry list, then send the list by WhatsApp. We reply with the price and stock.</p></div>
+        <div class="box card-s" id="faq-payment"><h3 data-i18n="q2">How do I pay?</h3><p data-i18n="a2">Payment details come with your quote. Online payment through iPay88 is being set up.</p></div>
+        <div class="box card-s" id="faq-delivery"><h3 data-i18n="q3">Where do you deliver?</h3><p data-i18n="a3">We deliver to Peninsular Malaysia, Sabah and Sarawak. In Peninsular Malaysia, delivery is free for orders above RM150, otherwise RM8 per order. The charge for Sabah and Sarawak is confirmed with your quote.</p><p data-i18n="a3b">Orders are processed in 1 to 2 business days. Delivery then takes 2 to 4 working days in Peninsular Malaysia and 4 to 7 working days to Sabah and Sarawak.</p></div>
+        <div class="box card-s" id="faq-returns"><h3 data-i18n="q4">Can I return an item?</h3><p data-i18n="a4">Items received damaged or defective can be exchanged or refunded within 7 days of delivery. Keep the original packaging.</p></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="p-privacy" class="view-page page" hidden>
+  <div class="wrap">
+    <div class="title"><span class="eyebrow" data-i18n="pol_priv">Privacy policy</span><h1 data-i18n="pv_t">Privacy policy</h1><p data-i18n="pv_s">How Kelip Star handles your personal information. Last updated: December 2026.</p></div>
+    <div class="box card-s policy">
+      <h3 data-i18n="pv1_t">What we collect</h3>
+      <p data-i18n="pv1">This website has no customer accounts and no online checkout. We only receive the details you choose to send us by WhatsApp or email, such as your name, phone number, delivery address and the items you ask about.</p>
+      <h3 data-i18n="pv2_t">How we use it</h3>
+      <p data-i18n="pv2">We use your details only to answer your enquiry, prepare your quote, arrange payment and deliver your order. We do not sell or rent your personal information to anyone.</p>
+      <h3 data-i18n="pv3_t">Stored on your device</h3>
+      <p data-i18n="pv3">Your enquiry list and language choice are saved in your own browser so they are still there when you come back. They are not sent to us until you send the message yourself. You can clear them at any time by clearing your browser's site data.</p>
+      <h3 data-i18n="pv4_t">Other services</h3>
+      <p data-i18n="pv4">Messages you send through WhatsApp are handled under WhatsApp's own privacy terms. This page loads its fonts from Google Fonts.</p>
+      <h3 data-i18n="pv5_t">Your rights</h3>
+      <p data-i18n="pv5">Under Malaysia's Personal Data Protection Act 2010 you may ask to see, correct or delete the personal information we hold about you. Contact us at kelipstarbusiness@gmail.com or on WhatsApp at +60 11-4534 9983.</p>
     </div>
   </div>
 </section>
 </main>
 
-<!-- Product photos: DC Fishing (used with their permission). Hero backdrop: Pexels photo 4822237. Water backdrop: original artwork, recoloured. -->
+<!-- Product photos: DC Fishing (used with their permission). Hero photo: Pexels. -->
 <footer>
   <div class="wrap">
-    <div><span class="twinkle"><img src="images/logo/KelipStar_Logo_Negative.png" alt="Kelip Star" width="133" height="38"></span><p data-i18n="foot_d">Sport fishing gear in Malaysia, ordered by WhatsApp.</p></div>
-    <div><h3 data-i18n="foot_links">Explore</h3><ul><li><a href="#shop" data-cat="all" data-i18n="nav_shop">Shop</a></li><li><a href="#about" data-i18n="nav_about">About</a></li><li><a href="#contact" data-i18n="nav_contact">Contact</a></li></ul></div>
-    <div><h3 data-i18n="foot_help">Help</h3><ul><li><a href="#contact" data-i18n="pol_ship">Delivery</a></li><li><a href="#contact" data-i18n="pol_ret">Returns</a></li><li data-i18n="pol_priv">Privacy policy: to be added</li></ul></div>
-    <p class="legal" data-i18n="legal_line">&copy; 2026 Kelip Star Business (Registration No: TR0354774-X)</p>
+    <div>
+      <span class="klogo"><img class="kb" src="images/logo/ks-logo-body.png" alt="Kelip Star" width="140" height="40"><img class="ks" src="images/logo/ks-logo-star.png" alt="" aria-hidden="true" width="140" height="40"></span>
+      <p data-i18n="foot_d">Sport fishing gear in Malaysia, ordered by WhatsApp.</p>
+      <div class="social">
+        <a href="https://wa.me/601145349983" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a>
+        <a href="mailto:kelipstarbusiness@gmail.com" aria-label="Email"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+      </div>
+    </div>
+    <div><h3 data-i18n="nav_shop">Shop</h3><ul id="footCats"></ul></div>
+    <div><h3 data-i18n="foot_help">Customer care</h3><ul>
+      <li><a href="#contact" data-faq="faq-order" data-i18n="q_order">How to order</a></li>
+      <li><a href="#contact" data-faq="faq-delivery" data-i18n="pol_ship">Delivery</a></li>
+      <li><a href="#contact" data-faq="faq-returns" data-i18n="pol_ret">Returns &amp; exchanges</a></li>
+      <li><a href="#contact" data-faq="faq-payment" data-i18n="pol_pay">Payment</a></li>
+      <li><a href="#contact" data-page="contact" data-i18n="nav_contact">Contact</a></li>
+    </ul></div>
+    <div><h3 data-i18n="foot_co">Company</h3><ul>
+      <li><a href="#about" data-i18n="nav_about">About us</a></li>
+      <li><a href="#shop" data-cat="all" data-i18n="all_gear">All gear</a></li>
+      <li><a href="#privacy" data-i18n="pol_priv">Privacy policy</a></li>
+    </ul></div>
+    <div>
+      <h3 data-i18n="foot_pay">Ordering &amp; payment</h3>
+      <div class="paybox">
+        <b data-i18n="pay1">1. Send your enquiry list</b>
+        <b data-i18n="pay2">2. Get a quote with price and stock</b>
+        <b data-i18n="pay3">3. Pay with the details in your quote</b>
+        <span class="note" data-i18n="pay4">Online payment through iPay88 is being set up.</span>
+      </div>
+    </div>
+    <p class="legal"><span data-i18n="legal_line">&copy; 2026 Kelip Star Business (Registration No: TR0354774-X)</span><a href="#privacy" data-i18n="pol_priv">Privacy policy</a></p>
   </div>
 </footer>
 
 <dialog id="drawer" aria-labelledby="dTitle">
-  <div class="dhead"><h2 id="dTitle" data-i18n="list_t">Enquiry list</h2><button type="button" class="icbtn" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button></div>
+  <div class="dhead"><h2 id="dTitle" data-i18n="list_t">Enquiry list</h2><button type="button" class="icbtn" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
   <div class="dbody" id="dbody"></div>
 </dialog>
-<dialog id="modal"><div class="dhead"><span class="brand" id="mCat"></span><button type="button" class="icbtn" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button></div><div class="view" id="mBody"></div></dialog>
-<dialog id="info"><div class="dhead"><h2 id="iTitle"></h2><button type="button" class="icbtn" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button></div><div class="dbody" id="iBody"></div></dialog>
+<dialog id="modal"><div class="dhead"><span class="brand" id="mCat"></span><button type="button" class="icbtn" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="view" id="mBody"></div></dialog>
+<dialog id="info"><div class="dhead"><h2 id="iTitle"></h2><button type="button" class="icbtn" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="dbody" id="iBody"></div></dialog>
 <div id="toast" role="status"></div>
 
 <script>
-/* ---------- Settings: add the business WhatsApp number here, digits only, e.g. "60123456789" ---------- */
+/* ---------- Settings: the business WhatsApp number, digits only ---------- */
 const WHATSAPP_NUMBER = "601145349983";
 
 /* [id, category, brand, name, photo file]. To remove or add a product, edit this list. */
@@ -583,48 +684,65 @@ const CATS = {
   terminal: {en:["Terminal","Swivels, sinkers, floats"],    bm:["Aksesori","Kili, ladung, pelampung"]},
   nets:     {en:["Nets & extras","Nets, holders, bait extras"], bm:["Jaring & lain-lain","Jaring, pemegang, umpan"]}
 };
-/* Main display: five clean photos per category (images/display). The first one is shown large. */
+/* Featured gear: five clean photos per category (images/display). */
 const DISPLAY = { rods:[67,28,114,19,6], reels:[25,65,27,15,115], lines:[43,89,5,88,29], lures:[35,33,34,44,47],
   softbaits:[53,54,81,118,74], squid:[97,95,96,94,105], hooks:[117,49,51,73,52], sabiki:[85,83,55,82,84],
   terminal:[107,111,72,8,62], nets:[104,56,3,16,116] };
+/* Hero card: products that rotate in the floating card. */
+const HERO = [25, 97, 35, 43];
 const GROUPS = { g1:["rods","reels"], g2:["lures","softbaits","squid","sabiki"], g3:["lines","hooks","terminal","nets"] };
 
 const EN = {viewAll:"View all", askWa:"Ask on WhatsApp", add:"Add to list", added:"Added to your list", price:"Price on request", all:"All", allBrands:"All brands", items:"items", item:"item",
   none:"No gear matches. Try another word or clear the filters.", empty:"Your list is empty.", browse:"Browse gear", yourName:"Your name (optional)",
   prepare:"Prepare message", copy:"Copy message", copied:"Message copied", selectCopy:"Message selected. Copy it now.", openWa:"Open WhatsApp",
-  noNumber:"The WhatsApp number is not set yet. Copy the message for now.", msgT:"Your message", back:"Back", remove:"Remove",
-  acc:"Account", accD:"Customer accounts are coming soon.", hello:"Hello Kelip Star, please send me the price and stock for:", helloC:"Hello Kelip Star,", name:"Name", phone:"Phone",
-  ph_search:"Search by name or brand"};
-const BM_UI = {viewAll:"Lihat semua", askWa:"Tanya di WhatsApp", disp_title:"Peralatan pameran", add:"Tambah ke senarai", added:"Ditambah ke senarai anda", price:"Tanya harga", all:"Semua", allBrands:"Semua jenama", items:"item", item:"item",
+  noNumber:"The WhatsApp number is not set yet. Copy the message for now.", msgT:"Your message", remove:"Remove",
+  hello:"Hello Kelip Star, please send me the price and stock for:", helloC:"Hello Kelip Star,", name:"Name", phone:"Phone",
+  interested:"I am interested in: ", join:"Hello Kelip Star, please add me to your new arrival and restock updates.",
+  prD:"Egi and candat rigs from {b}, for squid fishing by boat, jetty and shore.", ph_search:"Search by name or brand", c_ph:"Your name"};
+const BM_UI = {viewAll:"Lihat semua", askWa:"Tanya di WhatsApp", add:"Tambah ke senarai", added:"Ditambah ke senarai anda", price:"Tanya harga", all:"Semua", allBrands:"Semua jenama", items:"item", item:"item",
   none:"Tiada barang sepadan. Cuba perkataan lain atau kosongkan tapisan.", empty:"Senarai anda kosong.", browse:"Lihat peralatan", yourName:"Nama anda (pilihan)",
   prepare:"Sediakan mesej", copy:"Salin mesej", copied:"Mesej disalin", selectCopy:"Mesej dipilih. Salin sekarang.", openWa:"Buka WhatsApp",
-  noNumber:"Nombor WhatsApp belum ditetapkan. Salin mesej buat masa ini.", msgT:"Mesej anda", back:"Kembali", remove:"Buang",
-  acc:"Akaun", accD:"Akaun pelanggan akan datang.", hello:"Hai Kelip Star, sila beri harga dan stok untuk:", helloC:"Hai Kelip Star,", name:"Nama", phone:"Telefon",
-  ph_search:"Cari nama atau jenama",
-  nav_home:"Utama", nav_cats:"Kategori", nav_brands:"Jenama", nav_shop:"Kedai", nav_about:"Tentang", nav_contact:"Hubungi",
-  h1a:"Sedia untuk", h1b:"sentapan", h1c:"padu", lede:"Peralatan memancing sukan untuk sungai, kuala dan laut lepas.",
-  shop_now:"Beli sekarang", see_cats:"Lihat kategori", cap:"Pancing sukan", rail1:"120 produk", rail2:"10 kategori", rail3:"Hantar se-Malaysia",
-  cats_title:"Peralatan mengikut kategori",
-  f1_t:"Joran & kekili", f1_d:"Joran spinning, casting, jigging, bot dan udang, serta kekili spinning, baitcasting dan elektrik.", f1_b:"Lihat 26 item",
-  f2_t:"Gewang & umpan", f2_d:"Minnow, popper, katak, umpan lembut, candat sotong dan apollo.", f2_b:"Lihat 39 item",
-  f3_t:"Tali & aksesori", f3_d:"Tali PE dan leader, mata kail, kili-kili, ring, ladung, pelampung dan jaring.", f3_b:"Lihat 55 item",
-  b_t1:"Jenama dikenali.", b_t2:"Sedia dilontar.", b_d:"17 jenama peralatan, dari tali leader dan mata jigging hingga galah udang.", b_b:"Lihat semua",
-  v1:"Penghantaran<br>seluruh negara", v2:"Tempah melalui<br>WhatsApp", v3:"English &<br>Bahasa Melayu", v4:"Memancing<br>bertanggungjawab",
+  noNumber:"Nombor WhatsApp belum ditetapkan. Salin mesej buat masa ini.", msgT:"Mesej anda", remove:"Buang",
+  hello:"Hai Kelip Star, sila beri harga dan stok untuk:", helloC:"Hai Kelip Star,", name:"Nama", phone:"Telefon",
+  interested:"Saya berminat dengan: ", join:"Hai Kelip Star, sila masukkan saya ke senarai makluman barang baharu dan stok semula.",
+  prD:"Egi dan perambut candat dari {b}, untuk memancing sotong dari bot, jeti dan pantai.", ph_search:"Cari nama atau jenama", c_ph:"Nama anda",
+  tb1:"Penghantaran percuma di Semenanjung untuk pesanan melebihi RM150", tb2:"Tukar barang rosak dalam 7 hari", tb3:"Tempah dengan mudah melalui WhatsApp",
+  nav_home:"Utama", nav_shop:"Kedai", nav_cats:"Kategori", nav_new:"Pilihan", nav_brands:"Jenama", nav_about:"Tentang kami", nav_contact:"Hubungi",
+  eyebrow:"Pancing sukan, Malaysia", h1a:"Sedia untuk", h1b:"sentapan padu.", lede:"Joran, kekili, tali, gewang dan candat dari jenama dipercayai kaki pancing, untuk sungai, kuala dan laut lepas.",
+  shop_now:"Beli sekarang", see_cats:"Lihat kategori",
+  pk1:"Hantar se-Malaysia", pk1s:"Semenanjung, Sabah, Sarawak", pk2:"Tempah di WhatsApp", pk2s:"Sebut harga dan stok", pk3:"Mudah ditukar", pk3s:"Dalam 7 hari", pk4:"Jenama dikenali", pk4s:"17 jenama peralatan",
+  gt:"produk sedia<br>untuk ditanya",
+  cats_title:"Beli ikut kategori", view_all:"Lihat semua",
+  pr_e:"Koleksi pilihan", pr_t:"Candat &amp; jig sotong", pr_b:"Lihat candat", pr_s:"candat",
+  disp_title:"Peralatan pilihan", b_t:"Jenama kami", b_b:"Lihat semua peralatan",
+  c_t:"Sertai bulatan Kelip Star", c_d:"Jadi yang pertama tahu tentang barang baharu dan stok semula. Kami hantar makluman melalui WhatsApp.", c_b:"Sertai di WhatsApp",
+  t1:"Jenama tulen", t1s:"Yo-Zuri, Duel, Hayabusa, Santec dan lain-lain.", t2:"Layanan peribadi", t2s:"Tanya apa sahaja sebelum membeli.", t3:"Dihantar kepada anda", t3s:"Diproses dalam 1 hingga 2 hari bekerja.",
+  t4:"English &amp; BM", t4s:"Layari dalam bahasa pilihan anda.", t5:"Memancing bertanggungjawab", t5s:"Peralatan pancing sukan, digunakan dengan cermat.",
   shop_t:"Peralatan pancing sukan", shop_d:"Tambah barang ke senarai pertanyaan dan hantar kepada kami. Kami akan balas dengan harga dan stok.", more:"Tunjuk lagi",
   about_t:"Tentang Kelip Star", about_s:"Kedai atas talian Malaysia untuk peralatan memancing sukan.", about_h:"Cahaya di atas air",
   about_p1:"Diilhamkan oleh sinar kelip-kelip dan cahaya bintang, Kelip Star ditubuhkan untuk membawa peralatan memancing yang boleh dipercayai dan dipilih rapi kepada kaki pancing di seluruh Malaysia.",
   mis_t:"Misi kami", mis_d:"Menyediakan peralatan memancing yang tulen dan berbaloi dengan tempahan mudah serta khidmat pelanggan yang pantas.",
   vis_t:"Visi kami", vis_d:"Menjadi jenama pancing sukan Malaysia yang dikenali kerana integriti dan kualiti.",
-  con_t:"Hubungi & Soalan Lazim", con_s:"Tanya tentang produk, tempahan atau penghantaran.", form_t:"Hantar mesej",
-  l_name:"Nama anda", l_phone:"Telefon / WhatsApp", l_msg:"Mesej", reg_line:"Kelip Star Business. No. Pendaftaran Perniagaan: TR0354774-X", legal_line:"&copy; 2026 Kelip Star Business (No. Pendaftaran: TR0354774-X)", tbc_mail:"E-mel: <a href=\"mailto:kelipstarbusiness@gmail.com\">kelipstarbusiness@gmail.com</a>",
+  con_t:"Hubungi &amp; Soalan Lazim", con_s:"Tanya tentang produk, tempahan atau penghantaran.", form_t:"Hantar mesej",
+  l_name:"Nama anda", l_phone:"Telefon / WhatsApp", l_msg:"Mesej", l_email:"E-mel",
+  reg_line:"Kelip Star Business. No. Pendaftaran Perniagaan: TR0354774-X", legal_line:"&copy; 2026 Kelip Star Business (No. Pendaftaran: TR0354774-X)",
   q1:"Bagaimana cara menempah?", a1:"Tambah barang ke senarai pertanyaan, kemudian hantar senarai melalui WhatsApp. Kami balas dengan harga dan stok.",
   q2:"Bagaimana cara membayar?", a2:"Butiran bayaran diberi bersama sebut harga. Bayaran atas talian melalui iPay88 sedang disediakan.",
   q3:"Ke mana anda menghantar?", a3:"Kami menghantar ke Semenanjung Malaysia, Sabah dan Sarawak. Di Semenanjung, penghantaran percuma untuk pesanan melebihi RM150, jika tidak RM8 setiap pesanan. Caj ke Sabah dan Sarawak disahkan bersama sebut harga.",
   a3b:"Pesanan diproses dalam 1 hingga 2 hari bekerja. Penghantaran kemudiannya mengambil masa 2 hingga 4 hari bekerja di Semenanjung dan 4 hingga 7 hari bekerja ke Sabah dan Sarawak.",
   q4:"Boleh pulangkan barang?", a4:"Barang yang diterima rosak atau cacat boleh ditukar atau dibayar balik dalam 7 hari selepas diterima. Simpan pembungkusan asal.",
-  foot_d:"Peralatan memancing sukan di Malaysia, tempah melalui WhatsApp.", foot_links:"Terokai", foot_help:"Bantuan", pol_ship:"Penghantaran", pol_ret:"Pemulangan", pol_priv:"Dasar privasi: akan ditambah",
+  pv_t:"Dasar privasi", pv_s:"Cara Kelip Star mengendalikan maklumat peribadi anda. Dikemas kini: Disember 2026.",
+  pv1_t:"Apa yang kami kumpul", pv1:"Laman ini tiada akaun pelanggan dan tiada pembayaran atas talian. Kami hanya menerima butiran yang anda pilih untuk hantar melalui WhatsApp atau e-mel, seperti nama, nombor telefon, alamat penghantaran dan barang yang anda tanya.",
+  pv2_t:"Cara kami menggunakannya", pv2:"Kami menggunakan butiran anda hanya untuk menjawab pertanyaan, menyediakan sebut harga, menguruskan bayaran dan menghantar pesanan anda. Kami tidak menjual atau menyewakan maklumat peribadi anda kepada sesiapa.",
+  pv3_t:"Disimpan dalam peranti anda", pv3:"Senarai pertanyaan dan pilihan bahasa anda disimpan dalam pelayar anda sendiri supaya masih ada apabila anda kembali. Ia tidak dihantar kepada kami sehingga anda sendiri menghantar mesej. Anda boleh memadamnya bila-bila masa dengan mengosongkan data laman dalam pelayar.",
+  pv4_t:"Perkhidmatan lain", pv4:"Mesej yang anda hantar melalui WhatsApp dikendalikan di bawah terma privasi WhatsApp sendiri. Laman ini memuatkan fon dari Google Fonts.",
+  pv5_t:"Hak anda", pv5:"Di bawah Akta Perlindungan Data Peribadi 2010, anda boleh meminta untuk melihat, membetulkan atau memadam maklumat peribadi anda yang kami simpan. Hubungi kami di kelipstarbusiness@gmail.com atau WhatsApp +60 11-4534 9983.",
+  foot_d:"Peralatan memancing sukan di Malaysia, tempah melalui WhatsApp.", foot_help:"Khidmat pelanggan", foot_co:"Syarikat", foot_pay:"Tempahan &amp; bayaran",
+  q_order:"Cara menempah", pol_ship:"Penghantaran", pol_ret:"Pemulangan &amp; pertukaran", pol_pay:"Bayaran", pol_priv:"Dasar privasi", all_gear:"Semua peralatan",
+  pay1:"1. Hantar senarai pertanyaan", pay2:"2. Terima sebut harga dan stok", pay3:"3. Bayar mengikut butiran sebut harga", pay4:"Bayaran atas talian melalui iPay88 sedang disediakan.",
   list_t:"Senarai pertanyaan"};
-const X_ICON = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg>';
+const X_ICON = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+const HEART = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -636,35 +754,57 @@ try { list = JSON.parse(store.get("ks_list") || "{}") } catch(e) { list = {} }
 const t = k => (lang === "bm" ? BM_UI[k] : EN[k]) ?? EN[k] ?? k;
 const byId = new Map(PRODUCTS.map(p => [p[0], p]));
 const img = p => "images/products/" + p[4];
+const dimg = id => "images/display/" + String(id).padStart(3,"0") + ".webp";
 const catName = k => CATS[k][lang][0];
+const waLink = text => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+const countIn = k => PRODUCTS.filter(p => p[1] === k).length;
 
 /* ---------- home ---------- */
 function renderHome(){
-  $("#cats").innerHTML = Object.keys(CATS).map(k => {
-    const n = PRODUCTS.filter(p => p[1] === k).length;
-    return `<a class="cat" href="#shop" data-cat="${k}"><span class="pic"><img src="images/cats/${k}.png" alt=""></span><h3>${catName(k)}</h3><p>${CATS[k][lang][1]}</p><small>${n} ${t("items")}</small></a>`;
-  }).join("");
-  renderDisplay();
+  $("#cats").innerHTML = Object.keys(CATS).map(k => `<a class="cat" href="#shop" data-cat="${k}"><span class="pic"><img src="images/cats/${k}.png" alt="" loading="lazy"></span><b>${catName(k)}</b><small>${countIn(k)} ${t("items")}</small></a>`).join("");
+  $("#footCats").innerHTML = ["rods","reels","lines","lures","squid","hooks"].map(k => `<li><a href="#shop" data-cat="${k}">${esc(catName(k))}</a></li>`).join("");
   const counts = {};
   PRODUCTS.forEach(p => counts[p[2]] = (counts[p[2]] || 0) + 1);
-  const blurb = {Santec:["Rods, reels and tackle","Joran, kekili, aksesori"], "Yo-Zuri":["Lures, squid jigs, lines","Gewang, candat, tali"], Duel:["Lures, jigs and lines","Gewang, candat, tali"], Hayabusa:["Sabiki rigs and soft baits","Apollo dan umpan lembut"]};
-  $("#circles").innerHTML = Object.keys(blurb).map(b => `<a class="circle" href="#shop" data-brand="${b}"><span class="ring">${counts[b]}</span><b>${b}</b><span>${blurb[b][lang === "bm" ? 1 : 0]}</span></a>`).join("");
+  const top = Object.keys(counts).sort((a,b) => counts[b] - counts[a]).slice(0, 8);
+  $("#brands").innerHTML = top.map(b => `<a class="bchip" href="#shop" data-brand="${esc(b)}"><b>${esc(b)}</b><span>${counts[b]} ${t("items")}</span></a>`).join("");
+  const sq = PRODUCTS.filter(p => p[1] === "squid");
+  $("#prN").textContent = sq.length;
+  const sb = [...new Set(sq.map(p => p[2]))];
+  $("#prD").textContent = t("prD").replace("{b}", sb.slice(0,-1).join(", ") + (lang === "bm" ? " dan " : " and ") + sb.slice(-1));
+  $("#heroCount").textContent = PRODUCTS.length;
+  renderDisplay(); renderHero();
 }
 
-/* ---------- main display ---------- */
+/* ---------- hero card ---------- */
+let heroI = 0, heroTimer;
+function renderHero(){
+  const p = byId.get(HERO[heroI]);
+  $("#heroCard").innerHTML = `<button type="button" class="pic" data-view="${p[0]}" aria-label="${esc(p[3])}"><img src="${dimg(p[0])}" alt="" width="600" height="600"></button>
+    <span class="brand">${esc(p[2])}</span><span class="name">${esc(p[3])}</span><span class="price">${t("price")}</span>
+    <div class="row2"><button type="button" class="btn dark sm" data-add="${p[0]}">${t("add")}</button><a class="btn line sm" href="${waLink(t("interested") + p[2] + " " + p[3])}" target="_blank" rel="noopener" aria-label="${t("askWa")}"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a></div>
+    <div class="dots">${HERO.map((id,i) => `<button type="button" data-hero="${i}" aria-label="${i+1}" aria-pressed="${i === heroI}"></button>`).join("")}</div>`;
+}
+function heroAuto(){
+  clearInterval(heroTimer);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  heroTimer = setInterval(() => { if (!document.hidden && !$("#heroCard").matches(":hover,:focus-within")) { heroI = (heroI + 1) % HERO.length; renderHero(); } }, 5000);
+}
+
+/* ---------- featured gear ---------- */
 let dcat = "reels";
 function renderDisplay(){
   $("#dtabs").innerHTML = Object.keys(DISPLAY).map(k => `<button type="button" class="pill" data-dcat="${k}" aria-pressed="${dcat === k}">${esc(catName(k))}</button>`).join("");
-  $("#dgrid").innerHTML = DISPLAY[dcat].map((id,i) => { const p = byId.get(id); return `
-    <article class="show-item${i ? "" : " main"}">
-      <button type="button" class="pic" data-view="${id}" aria-label="${esc(p[3])}"><img src="images/display/${String(id).padStart(3,"0")}.webp" alt="" loading="lazy" width="600" height="600"></button>
-      <span class="brand">${esc(p[2])}</span><h3 class="name" style="font-family:var(--body);text-transform:none;letter-spacing:0">${esc(p[3])}</h3>
+  $("#dgrid").innerHTML = DISPLAY[dcat].map(id => { const p = byId.get(id); return `
+    <article class="card">
+      <button type="button" class="thumb" data-view="${id}" aria-label="${esc(p[3])}"><img src="${dimg(id)}" alt="" loading="lazy" width="600" height="600"></button>
+      <button type="button" class="heart" data-add="${id}" aria-label="${t("add")}">${HEART}</button>
+      <span class="brand">${esc(p[2])}</span><h3 class="name">${esc(p[3])}</h3>
       <span class="price">${t("price")}</span>
-      <a class="btn sm${i ? "" : " go"}" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent((lang === "bm" ? "Saya berminat dengan: " : "I am interested in: ") + p[3])}" target="_blank" rel="noopener">${t("askWa")}</a>
+      <a class="btn line sm" href="${waLink(t("interested") + p[2] + " " + p[3])}" target="_blank" rel="noopener">${t("askWa")}</a>
     </article>`; }).join("");
   const all = $("#dall");
   all.dataset.cat = dcat;
-  all.textContent = `${t("viewAll")}: ${catName(dcat)} (${PRODUCTS.filter(p => p[1] === dcat).length})`;
+  all.innerHTML = `<span>${t("viewAll")}: ${esc(catName(dcat))} (${countIn(dcat)})</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
 }
 
 /* ---------- shop ---------- */
@@ -677,7 +817,7 @@ function matches(){
 }
 function renderShop(){
   $("#pills").innerHTML = ["all", ...Object.keys(CATS)].map(k => {
-    const n = k === "all" ? PRODUCTS.length : PRODUCTS.filter(p => p[1] === k).length;
+    const n = k === "all" ? PRODUCTS.length : countIn(k);
     return `<button type="button" class="pill" data-pill="${k}" aria-pressed="${filter.cat === k}">${k === "all" ? t("all") : catName(k)}<em>${n}</em></button>`;
   }).join("");
   const brands = [...new Set(PRODUCTS.map(p => p[2]))].sort();
@@ -688,12 +828,12 @@ function renderGrid(){
   const found = matches();
   $("#count").textContent = `${found.length} ${t(found.length === 1 ? "item" : "items")}`;
   $("#grid").innerHTML = found.slice(0, shown).map(p => `
-    <article class="card glass">
+    <article class="card">
       <button type="button" class="thumb" data-view="${p[0]}" aria-label="${esc(p[3])}"><img src="${img(p)}" alt="" loading="lazy" width="640" height="640"></button>
-      <span class="brand">${esc(p[2])}</span><h3 class="name" style="font-family:var(--body);text-transform:none;letter-spacing:0">${esc(p[3])}</h3>
+      <span class="brand">${esc(p[2])}</span><h3 class="name">${esc(p[3])}</h3>
       <span class="price">${t("price")}</span>
-      <button type="button" class="btn sm" data-add="${p[0]}">${t("add")}</button>
-    </article>`).join("") || `<p class="empty glass" style="grid-column:1/-1">${t("none")}</p>`;
+      <button type="button" class="btn dark sm" data-add="${p[0]}">${t("add")}</button>
+    </article>`).join("") || `<p class="empty card-s">${t("none")}</p>`;
   $("#moreBtn").hidden = found.length <= shown;
 }
 
@@ -702,21 +842,22 @@ function save(){ store.set("ks_list", JSON.stringify(list)); $("#badge").textCon
 function renderList(){
   const ids = Object.keys(list).filter(id => byId.has(+id));
   $("#dbody").innerHTML = !ids.length
-    ? `<p>${t("empty")}</p><a class="btn go" href="#shop" data-cat="all" data-close>${t("browse")}</a>`
+    ? `<p>${t("empty")}</p><a class="btn dark" href="#shop" data-cat="all" data-close>${t("browse")}</a>`
     : ids.map(id => { const p = byId.get(+id); return `
         <div class="item"><img src="${img(p)}" alt=""><div><span class="brand">${esc(p[2])}</span><div class="name">${esc(p[3])}</div></div>
         <div class="qty"><button type="button" data-qty="${id}" data-d="-1" aria-label="${t("remove")}">&minus;</button>${list[id]}<button type="button" data-qty="${id}" data-d="1" aria-label="+">+</button></div></div>`; }).join("")
-      + `<div><label for="eName">${t("yourName")}</label><input class="field" id="eName"></div><button type="button" class="btn go wide" id="sendBtn">${t("prepare")}</button>`;
+      + `<div><label for="eName">${t("yourName")}</label><input class="field" id="eName" autocomplete="name"></div><button type="button" class="btn dark wide" id="sendBtn">${t("prepare")}</button>`;
 }
 function showMessage(text){
-  const wa = WHATSAPP_NUMBER ? `<a class="btn go wide" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}">${t("openWa")}</a>` : `<p class="note">${t("noNumber")}</p>`;
-  openInfo(t("msgT"), `<textarea class="field" id="msgBox" rows="9" readonly>${esc(text)}</textarea><button type="button" class="btn wide" id="copyBtn">${t("copy")}</button>${wa}`);
+  const wa = WHATSAPP_NUMBER ? `<a class="btn dark wide" target="_blank" rel="noopener" href="${waLink(text)}">${t("openWa")}</a>` : `<p class="note">${t("noNumber")}</p>`;
+  openInfo(t("msgT"), `<textarea class="field" id="msgBox" rows="9" readonly>${esc(text)}</textarea><button type="button" class="btn line wide" id="copyBtn">${t("copy")}</button>${wa}`);
 }
 function openInfo(title, html){ $("#iTitle").textContent = title; $("#iBody").innerHTML = html; $("#info").showModal(); }
 function openView(id){
   const p = byId.get(id);
   $("#mCat").textContent = catName(p[1]);
-  $("#mBody").innerHTML = `<img src="${img(p)}" alt="${esc(p[3])}"><div><span class="brand">${esc(p[2])}</span><h2>${esc(p[3])}</h2><p class="price">${t("price")}</p><p style="margin-top:18px"><button type="button" class="btn go" data-add="${p[0]}">${t("add")}</button></p></div>`;
+  $("#mBody").innerHTML = `<img src="${img(p)}" alt="${esc(p[3])}"><div><span class="brand">${esc(p[2])}</span><h2>${esc(p[3])}</h2><p class="price">${t("price")}</p>
+    <div class="acts"><button type="button" class="btn dark" data-add="${p[0]}">${t("add")}</button><a class="btn line" target="_blank" rel="noopener" href="${waLink(t("interested") + p[2] + " " + p[3])}">${t("askWa")}</a></div></div>`;
   $("#modal").showModal();
 }
 let toastTimer;
@@ -733,24 +874,26 @@ function applyLang(){
     if (!original.has(el)) original.set(el, el.innerHTML);
     el.innerHTML = (lang === "bm" && BM_UI[el.dataset.i18n]) || original.get(el);
   });
-  /* keep the headline counts in step with the product list */
-  const inCats = g => PRODUCTS.filter(p => GROUPS[g].includes(p[1])).length;
-  const nums = {rail1:PRODUCTS.length, rail2:Object.keys(CATS).length, f1_b:inCats("g1"), f2_b:inCats("g2"), f3_b:inCats("g3"), b_d:new Set(PRODUCTS.map(p => p[2])).size};
+  const nums = {pk4s:new Set(PRODUCTS.map(p => p[2])).size};
   Object.entries(nums).forEach(([k,n]) => $$(`[data-i18n="${k}"]`).forEach(el => el.innerHTML = el.innerHTML.replace(/\d+/, n)));
   $$("[data-i18n-ph]").forEach(el => el.placeholder = t(el.dataset.i18nPh));
   $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-  renderHome(); renderShop();
+  renderHome(); renderShop(); joinLink();
 }
+const PAGES = ["shop","about","contact","privacy"];
 function route(){
-  const page = ["shop","about","contact"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  const h = location.hash.slice(1);
+  const page = PAGES.includes(h) ? h : "home";
   $$(".view-page").forEach(s => s.hidden = s.id !== "p-" + page);
   $$("nav.main a[data-page]").forEach(a => a.dataset.page === page ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
   window.scrollTo({top:0, behavior:"instant"});
 }
+/* pushState keeps the browser Back button working between pages */
 function go(page){
-  if (location.hash.slice(1) !== page) { try { history.replaceState(null, "", "#" + page) } catch(e) { location.hash = page } }
+  if (location.hash.slice(1) !== page) { try { history.pushState(null, "", "#" + page) } catch(e) { location.hash = page; return } }
   route();
 }
+function scrollToId(id){ const el = document.getElementById(id); if (el) requestAnimationFrame(() => el.scrollIntoView({block:"start", behavior:"smooth"})); }
 
 document.addEventListener("click", e => {
   const el = e.target.closest("a,button"); if (!el) return;
@@ -758,10 +901,13 @@ document.addEventListener("click", e => {
   if (el.id !== "menuBtn") { $("#nav").classList.remove("open"); $("#menuBtn").setAttribute("aria-expanded","false"); }
   if (el.hasAttribute("data-close")) el.closest("dialog").close();
   if (d.lang) { lang = d.lang; store.set("ks_lang", lang); applyLang(); }
-  else if (d.scroll) { e.preventDefault(); go("home"); document.getElementById(d.scroll).scrollIntoView({block:"start"}); window.scrollBy(0, -96); }
+  else if (d.scroll) { e.preventDefault(); go("home"); scrollToId(d.scroll); }
+  else if (d.faq) { e.preventDefault(); go("contact"); scrollToId(d.faq); }
   else if (d.cat || d.brand) { e.preventDefault(); filter = {cat:d.cat || "all", brand:d.brand || "all", q:""}; shown = 24; $("#q").value = ""; renderShop(); go("shop"); }
+  else if (el.id === "joinBtn") joinLink();
   else if (el.tagName === "A" && el.getAttribute("href")?.startsWith("#")) { e.preventDefault(); go(el.getAttribute("href").slice(1)); }
   else if (d.dcat) { dcat = d.dcat; renderDisplay(); $(`[data-dcat="${dcat}"]`).focus(); }
+  else if (d.hero) { heroI = +d.hero; renderHero(); heroAuto(); }
   else if (d.pill) { filter.cat = d.pill; shown = 24; renderShop(); }
   else if (d.view) openView(+d.view);
   else if (d.add) { list[d.add] = (list[d.add] || 0) + 1; save(); toast(t("added")); }
@@ -769,7 +915,6 @@ document.addEventListener("click", e => {
   else if (el.id === "moreBtn") { shown += 24; renderGrid(); }
   else if (el.id === "listBtn") { renderList(); $("#drawer").showModal(); }
   else if (el.id === "searchBtn") { go("shop"); $("#q").focus(); }
-  else if (el.id === "accountBtn") openInfo(t("acc"), `<p>${t("accD")}</p>`);
   else if (el.id === "menuBtn") { const open = $("#nav").classList.toggle("open"); el.setAttribute("aria-expanded", open); }
   else if (el.id === "sendBtn") {
     const lines = Object.keys(list).map((id,i) => { const p = byId.get(+id); return `${i+1}. ${p[2]} ${p[3]} x${list[id]}`; });
@@ -789,8 +934,12 @@ $("#contactForm").addEventListener("submit", e => {
   const phone = $("#cPhone").value.trim();
   showMessage(`${t("helloC")}\n\n${$("#cMsg").value.trim()}\n\n${t("name")}: ${$("#cName").value.trim()}${phone ? `\n${t("phone")}: ${phone}` : ""}`);
 });
+/* the join button is a plain WhatsApp link, kept up to date with the name typed */
+function joinLink(){ const n = $("#joinName").value.trim(); $("#joinBtn").href = waLink(t("join") + (n ? `\n\n${t("name")}: ${n}` : "")); }
+$("#joinName").addEventListener("input", joinLink);
+$("#joinForm").addEventListener("submit", e => { e.preventDefault(); joinLink(); $("#joinBtn").click(); });
 window.addEventListener("hashchange", route);
-applyLang(); save(); route();
+applyLang(); save(); route(); heroAuto();
 </script>
 </body>
 </html>
