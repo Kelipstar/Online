@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kelip Star Sport Fishing</title>
-<meta name="claude:search" content="Kelip Star online tackle store for sport fishing in Malaysia. Browse rods, reels, lines, lures, squid jigs and hooks by category or brand, and build an enquiry list to send by WhatsApp. Light storefront with a cream and white layout, serif headings, round category tiles and a dark featured banner, in English and Bahasa Melayu.">
-<meta name="description" content="Kelip Star: sport fishing gear in Malaysia. Rods, reels, lines, lures, squid jigs and hooks from known brands. Build an enquiry list and order by WhatsApp.">
+<meta name="claude:search" content="Kelip Star online tackle store for sport fishing in Malaysia. Browse rods, reels, lines, lures and hooks by category or brand with prices, and order by WhatsApp. Light storefront with a cream and white layout, serif headings, round category tiles and a dark featured banner, in English and Bahasa Melayu.">
+<meta name="description" content="Kelip Star: sport fishing gear in Malaysia. Rods, reels, lines, lures and hooks from known brands, with prices. Order by WhatsApp.">
 <link rel="icon" type="image/png" href="images/logo/KelipStar_Icon_Normal.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -123,7 +123,7 @@ nav.main a[aria-current=page]{color:var(--amber-d)}
 .cats{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
 .cat{display:grid;justify-items:center;text-align:center;gap:8px;padding:4px 2px}
 .cat .pic{width:100%;max-width:104px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff,var(--sand) 70%);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;transition:transform .25s,border-color .25s}
-.cat .pic img{width:72%;height:72%;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(15,27,45,.18))}
+.cat .pic img{width:74%;height:74%;object-fit:contain;mix-blend-mode:multiply}
 .cat:hover .pic{transform:translateY(-4px);border-color:var(--amber)}
 .cat b{font-size:13.5px;font-weight:600;line-height:1.25}
 .cat small{font-size:11.5px;color:var(--faint);margin-top:-6px}
@@ -160,7 +160,18 @@ nav.main a[aria-current=page]{color:var(--amber-d)}
 .card .btn{margin-top:auto}
 .brand{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-d)}
 .name{font-size:13.5px;line-height:1.4;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
-.price{font-size:12.5px;color:var(--faint)}
+.price{font-size:16px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.price small{font-size:12px;font-weight:500;color:var(--faint);margin-right:3px}
+.soldtag{position:absolute;top:16px;left:16px;background:var(--ink);color:#fff;font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px}
+.card.out .thumb img{opacity:.55}
+.nopic{width:100%;height:100%;aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:10px;background:var(--sand);color:var(--faint);font-size:12.5px;border-radius:12px}
+.view .nopic{align-self:start}
+.view .price{font-size:24px;margin-bottom:12px}
+.sum{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:14px;font-size:14px}
+.sum div{display:flex;justify-content:space-between;gap:12px}
+.sum .tot{font-weight:700;font-size:16px}
+.item .opt{font-size:12px;color:var(--soft)}
+.item .lp{font-size:13px;font-weight:600}
 .more{display:flex;justify-content:center;margin-top:24px}
 .empty{padding:40px;text-align:center;grid-column:1/-1}
 
@@ -240,6 +251,7 @@ dialog::backdrop{background:rgba(11,31,51,.45);backdrop-filter:blur(3px)}
 .dhead{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
 .dhead h2{font-size:26px}
 .dbody{padding:18px;display:grid;gap:14px}
+.item .nopic{width:60px;height:60px;font-size:0;padding:0}
 .item{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:12px;align-items:center}
 .item img{width:60px;height:60px;border-radius:10px;object-fit:contain;background:#fff;border:1px solid var(--line)}
 .qty{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
@@ -291,7 +303,8 @@ textarea.field{resize:vertical}
   .float .dots{grid-column:1/-1}
   .catbox{padding:18px 12px}
   .cats{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;row-gap:14px}
-  .cat b{font-size:12px}
+  .cat{min-width:0}
+  .cat b{font-size:11px;letter-spacing:-.01em}
   .cat small{display:none}
   .promo .txt{padding:28px 22px}
   .promo .art{padding:22px 16px}
@@ -332,7 +345,7 @@ textarea.field{resize:vertical}
     <div class="tools">
       <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="bm">BM</button></div>
       <button type="button" class="icbtn" id="searchBtn" aria-label="Search"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
-      <button type="button" class="icbtn" id="listBtn" aria-label="Enquiry list"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="badge" id="badge">0</span></button>
+      <button type="button" class="icbtn" id="listBtn" aria-label="Your order"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="badge" id="badge">0</span></button>
       <button type="button" class="icbtn" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
     </div>
   </div>
@@ -345,21 +358,21 @@ textarea.field{resize:vertical}
       <div>
         <span class="eyebrow" data-i18n="eyebrow">Sport fishing, Malaysia</span>
         <h1><span data-i18n="h1a">Built for the</span><em data-i18n="h1b">big strike.</em></h1>
-        <p class="lede" data-i18n="lede">Rods, reels, lines, lures and squid jigs from brands anglers trust, for river, estuary and open sea.</p>
+        <p class="lede" data-i18n="lede">Rods, reels, lines, lures and hooks from brands anglers trust, for river, estuary and open sea.</p>
         <div class="cta">
           <a class="btn dark" href="#shop" data-cat="all"><span data-i18n="shop_now">Shop now</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           <a class="link" href="#home" data-scroll="categories"><span data-i18n="see_cats">Browse categories</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         </div>
         <div class="perks">
           <div class="perk"><i><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></i><b data-i18n="pk1">Nationwide delivery</b><span data-i18n="pk1s">Peninsular, Sabah, Sarawak</span></div>
-          <div class="perk"><i><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></i><b data-i18n="pk2">Order by WhatsApp</b><span data-i18n="pk2s">Quote with price and stock</span></div>
+          <div class="perk"><i><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></i><b data-i18n="pk2">Order by WhatsApp</b><span data-i18n="pk2s">We confirm stock and total</span></div>
           <div class="perk"><i><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></i><b data-i18n="pk3">Easy exchange</b><span data-i18n="pk3s">Within 7 days</span></div>
-          <div class="perk"><i><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></i><b data-i18n="pk4">Known brands</b><span data-i18n="pk4s">17 tackle brands</span></div>
+          <div class="perk"><i><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg></i><b data-i18n="pk4">Known brands</b><span data-i18n="pk4s">13 tackle brands</span></div>
         </div>
       </div>
       <div class="stage">
         <figure class="photo"><img src="images/photos/hero-tackle.jpg" alt="Two fishing rods with a spinning reel and a baitcasting reel, lures, line and sunglasses on weathered timber" width="736" height="1104"></figure>
-        <div class="glowtag"><b id="heroCount">120</b><span data-i18n="gt">products ready<br>to enquire</span></div>
+        <div class="glowtag"><b id="heroCount">0</b><span data-i18n="gt">products ready<br>to order</span></div>
         <div class="float card-s" id="heroCard" aria-live="polite"></div>
       </div>
     </div>
@@ -377,21 +390,21 @@ textarea.field{resize:vertical}
       <div class="promo">
         <div class="txt">
           <span class="eyebrow"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/></svg><span data-i18n="pr_e">Featured range</span></span>
-          <h2 data-i18n="pr_t">Squid jigs &amp; candat</h2>
+          <h2 data-i18n="pr_t">Decoy hooks &amp; jig heads</h2>
           <p id="prD"></p>
-          <a class="btn amber" href="#shop" data-cat="squid"><span data-i18n="pr_b">Explore squid jigs</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <a class="btn amber" href="#shop" data-brand="Decoy"><span data-i18n="pr_b">Explore Decoy</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         </div>
         <div class="art">
-          <div class="seal"><b id="prN">13</b><span data-i18n="pr_s">jigs</span></div>
-          <img src="images/display/095.webp" alt="" loading="lazy" width="600" height="600">
-          <img src="images/display/097.webp" alt="" loading="lazy" width="600" height="600">
-          <img src="images/display/105.webp" alt="" loading="lazy" width="600" height="600">
+          <div class="seal"><b id="prN">0</b><span data-i18n="pr_s">items</span></div>
+          <img src="images/products/decoy-big-bite-finesse-worm-20-hook.jpg" alt="" loading="lazy" width="600" height="600">
+          <img src="images/products/decoy-hyper-mini-worm27-hook.jpg" alt="" loading="lazy" width="600" height="600">
+          <img src="images/products/decoy-trailer-jack-mini-tj-01-hook.jpg" alt="" loading="lazy" width="600" height="600">
         </div>
       </div>
     </section>
 
     <section class="sec" id="featured">
-      <div class="shead"><h2 data-i18n="disp_title">Featured gear</h2><a class="link" href="#shop" id="dall" data-cat="reels"></a></div>
+      <div class="shead"><h2 data-i18n="disp_title">Featured gear</h2><a class="link" href="#shop" id="dall" data-cat="spin"></a></div>
       <div class="pills" id="dtabs" role="group" aria-label="Product category"></div>
       <div class="row5" id="dgrid"></div>
     </section>
@@ -410,7 +423,7 @@ textarea.field{resize:vertical}
     </section>
 
     <div class="trust">
-      <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg><span><b data-i18n="t1">Genuine brands</b><span data-i18n="t1s">Yo-Zuri, Duel, Hayabusa, Santec and more.</span></span></div>
+      <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg><span><b data-i18n="t1">Genuine brands</b><span data-i18n="t1s">Abu Garcia, Penn, Berkley, Decoy and more.</span></span></div>
       <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span><b data-i18n="t2">Personal service</b><span data-i18n="t2s">Ask us anything before you buy.</span></span></div>
       <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span><b data-i18n="t3">Delivered to you</b><span data-i18n="t3s">Processed in 1 to 2 business days.</span></span></div>
       <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span><b data-i18n="t4">English &amp; BM</b><span data-i18n="t4s">Browse in the language you prefer.</span></span></div>
@@ -421,12 +434,13 @@ textarea.field{resize:vertical}
 
 <section id="p-shop" class="view-page page" hidden>
   <div class="wrap">
-    <div class="title"><span class="eyebrow" data-i18n="nav_shop">Shop</span><h1 data-i18n="shop_t">Sport fishing gear</h1><p data-i18n="shop_d">Add what you need to your enquiry list and send it to us. We reply with the price and stock.</p></div>
+    <div class="title"><span class="eyebrow" data-i18n="nav_shop">Shop</span><h1 data-i18n="shop_t">Sport fishing gear</h1><p data-i18n="shop_d">Add what you need to your order and send it to us on WhatsApp. We confirm stock, total and payment there.</p></div>
     <div class="filters card-s">
       <div class="pills" id="pills"></div>
       <div class="rowf">
         <input class="field" id="q" type="search" data-i18n-ph="ph_search" placeholder="Search by name or brand" aria-label="Search gear">
         <select class="field" id="brandSel" aria-label="Brand"></select>
+        <select class="field" id="sortSel" aria-label="Sort"></select>
         <span class="count" id="count" aria-live="polite"></span>
       </div>
     </div>
@@ -473,9 +487,9 @@ textarea.field{resize:vertical}
         </ul>
       </div>
       <div class="faq stack">
-        <div class="box card-s" id="faq-order"><h3 data-i18n="q1">How do I order?</h3><p data-i18n="a1">Add items to your enquiry list, then send the list by WhatsApp. We reply with the price and stock.</p></div>
-        <div class="box card-s" id="faq-payment"><h3 data-i18n="q2">How do I pay?</h3><p data-i18n="a2">Payment details come with your quote. Online payment through iPay88 is being set up.</p></div>
-        <div class="box card-s" id="faq-delivery"><h3 data-i18n="q3">Where do you deliver?</h3><p data-i18n="a3">We deliver to Peninsular Malaysia, Sabah and Sarawak. In Peninsular Malaysia, delivery is free for orders above RM150, otherwise RM8 per order. The charge for Sabah and Sarawak is confirmed with your quote.</p><p data-i18n="a3b">Orders are processed in 1 to 2 business days. Delivery then takes 2 to 4 working days in Peninsular Malaysia and 4 to 7 working days to Sabah and Sarawak.</p></div>
+        <div class="box card-s" id="faq-order"><h3 data-i18n="q1">How do I order?</h3><p data-i18n="a1">Add items to your order, choose the size or model, then send the order by WhatsApp. We reply to confirm stock and the total.</p></div>
+        <div class="box card-s" id="faq-payment"><h3 data-i18n="q2">How do I pay?</h3><p data-i18n="a2">We send payment details on WhatsApp after confirming your order. Online payment is not available yet.</p></div>
+        <div class="box card-s" id="faq-delivery"><h3 data-i18n="q3">Where do you deliver?</h3><p data-i18n="a3">We deliver to Peninsular Malaysia, Sabah and Sarawak. In Peninsular Malaysia, delivery is free for orders above RM150, otherwise RM8 per order. The charge for Sabah and Sarawak is confirmed on WhatsApp.</p><p data-i18n="a3b">Orders are processed in 1 to 2 business days. Delivery then takes 2 to 4 working days in Peninsular Malaysia and 4 to 7 working days to Sabah and Sarawak.</p></div>
         <div class="box card-s" id="faq-returns"><h3 data-i18n="q4">Can I return an item?</h3><p data-i18n="a4">Items received damaged or defective can be exchanged or refunded within 7 days of delivery. Keep the original packaging.</p></div>
       </div>
     </div>
@@ -489,9 +503,9 @@ textarea.field{resize:vertical}
       <h3 data-i18n="pv1_t">What we collect</h3>
       <p data-i18n="pv1">This website has no customer accounts and no online checkout. We only receive the details you choose to send us by WhatsApp or email, such as your name, phone number, delivery address and the items you ask about.</p>
       <h3 data-i18n="pv2_t">How we use it</h3>
-      <p data-i18n="pv2">We use your details only to answer your enquiry, prepare your quote, arrange payment and deliver your order. We do not sell or rent your personal information to anyone.</p>
+      <p data-i18n="pv2">We use your details only to answer your enquiry, confirm your order, arrange payment and deliver your order. We do not sell or rent your personal information to anyone.</p>
       <h3 data-i18n="pv3_t">Stored on your device</h3>
-      <p data-i18n="pv3">Your enquiry list and language choice are saved in your own browser so they are still there when you come back. They are not sent to us until you send the message yourself. You can clear them at any time by clearing your browser's site data.</p>
+      <p data-i18n="pv3">Your order list and language choice are saved in your own browser so they are still there when you come back. They are not sent to us until you send the message yourself. You can clear them at any time by clearing your browser's site data.</p>
       <h3 data-i18n="pv4_t">Other services</h3>
       <p data-i18n="pv4">Messages you send through WhatsApp are handled under WhatsApp's own privacy terms. This page loads its fonts from Google Fonts.</p>
       <h3 data-i18n="pv5_t">Your rights</h3>
@@ -501,7 +515,7 @@ textarea.field{resize:vertical}
 </section>
 </main>
 
-<!-- Product photos: DC Fishing (used with their permission). Hero photo: Pexels. -->
+<!-- Hero photo: Pexels. -->
 <footer>
   <div class="wrap">
     <div>
@@ -528,10 +542,10 @@ textarea.field{resize:vertical}
     <div>
       <h3 data-i18n="foot_pay">Ordering &amp; payment</h3>
       <div class="paybox">
-        <b data-i18n="pay1">1. Send your enquiry list</b>
-        <b data-i18n="pay2">2. Get a quote with price and stock</b>
-        <b data-i18n="pay3">3. Pay with the details in your quote</b>
-        <span class="note" data-i18n="pay4">Online payment through iPay88 is being set up.</span>
+        <b data-i18n="pay1">1. Send your order on WhatsApp</b>
+        <b data-i18n="pay2">2. We confirm stock and total</b>
+        <b data-i18n="pay3">3. Pay with the details we send you</b>
+        <span class="note" data-i18n="pay4">Online payment is not available yet.</span>
       </div>
     </div>
     <p class="legal"><span data-i18n="legal_line">&copy; 2026 Kelip Star Business (Registration No: TR0354774-X)</span><a href="#privacy" data-i18n="pol_priv">Privacy policy</a></p>
@@ -539,186 +553,135 @@ textarea.field{resize:vertical}
 </footer>
 
 <dialog id="drawer" aria-labelledby="dTitle">
-  <div class="dhead"><h2 id="dTitle" data-i18n="list_t">Enquiry list</h2><button type="button" class="icbtn" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+  <div class="dhead"><h2 id="dTitle" data-i18n="list_t">Your order</h2><button type="button" class="icbtn" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
   <div class="dbody" id="dbody"></div>
 </dialog>
 <dialog id="modal"><div class="dhead"><span class="brand" id="mCat"></span><button type="button" class="icbtn" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="view" id="mBody"></div></dialog>
 <dialog id="info"><div class="dhead"><h2 id="iTitle"></h2><button type="button" class="icbtn" data-close aria-label="Close"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div><div class="dbody" id="iBody"></div></dialog>
 <div id="toast" role="status"></div>
 
+<script src="products.js"></script>
 <script>
 /* ---------- Settings: the business WhatsApp number, digits only ---------- */
 const WHATSAPP_NUMBER = "601145349983";
 
-/* [id, category, brand, name, photo file]. To remove or add a product, edit this list. */
-const PRODUCTS = [[1,"squid","Duel","EZ-Slim Cloth 70mm/80mm A1867/A1626 Squid Hook Candat Sotong Squid Bait","001-duel-ez-slim-cloth-70mm-80mm-a1867-a1626-squid.jpg"],
-[2,"rods","Santec","Maxxim Pole Prawn Fishing","002-santec-maxxim-pole-prawn-fishing.jpg"],
-[3,"nets","Santec","Big Net With Spring / Double Big Net With Spring Matabom Fishing Net","003-santec-big-net-with-spring-double-big-net-with.jpg"],
-[4,"hooks","The Anglar","Galah Hooks w/Counterbalance Sinker - 1.6g/1.7g/1.8g/1.9g (Stand Type 4227/Lean Type 4226) Prawn Fishing","004-the-anglar-galah-hooks-w-counterbalance-sinker-1.jpg"],
-[5,"lines","Yo-Zuri","H.D.Carbon Fluorocarbon 100% Leader CL / DP Leader Line 30yds (28m) /100yds (92m)","005-yozuri-h-d-carbon-fluorocarbon-100-leader-cl-dp.jpg"],
-[6,"rods","Santec","Udang Sifu 2 Section Prawn Solid Spinning Rod","006-santec-udang-sifu-2-section-prawn-solid-spinning.jpg"],
-[7,"lines","Santec","Ghost X Shock Leader FC 50m Shock Leader","007-santec-ghost-x-shock-leader-fc-50m-shock-leader.jpg"],
-[8,"terminal","Suzi-O","Soft /Hard Green/Red Oval Round Luminous Bead 6508/6510/6512/6518/6509/6513 Fishing Accessories","008-suzi-o-soft-hard-green-red-oval-round-luminous.jpg"],
-[9,"lines","XBRAID YGK","Castman Absorber Nylon 30m Shock Leader Line Made in Japan","009-xbraid-ygk-castman-absorber-nylon-30m-shock-leader.jpg"],
-[10,"lines","XBRAID YGK","FC Absorber 30m Fluorocarbon Shock Leader Slim & Strong Made in Japan","010-xbraid-ygk-fc-absorber-30m-fluorocarbon-shock.jpg"],
-[11,"lines","XBRAID YGK","Super Jigman X8 300m Premium PE Braided Line Made in Japan","011-xbraid-ygk-super-jigman-x8-300m-premium-pe-braided.jpg"],
-[12,"lines","XBRAID YGK","Upgrade X8 Pentagram 300m Premium PE Braided Line Made in Japan","012-xbraid-ygk-upgrade-x8-pentagram-300m-premium-pe.jpg"],
-[13,"reels","Devil Craft","Beastwars - 12+1SUSBB - Super Drive Gear - Spinning Reel","013-devil-craft-beastwars-12-1susbb-super-drive-gear.jpg"],
-[14,"reels","Devil Craft","Hammertron MG Limited Editon - 13+1SUSBB Magnesium Alloy Body Spinning Reel","014-devil-craft-hammertron-mg-limited-editon-13-1susbb.jpg"],
-[15,"reels","Devil Craft","Monster Surf Hunter - 8+1SUSBB - Surf Reel - Reel Pantai","015-devil-craft-monster-surf-hunter-8-1susbb-surf-reel.jpg"],
-[16,"nets","Devil Craft","Assist Hook Holder X 3pcs - Fishing Accessories","016-devil-craft-assist-hook-holder-x-3pcs-fishing.jpg"],
-[17,"reels","Devil Craft","Texla 2.0 - 9+1SUSBB - Graphite Body Baitcasting Reel","017-devil-craft-texla-2-0-9-1susbb-graphite-body.jpg"],
-[18,"reels","Devil Craft","Battle Force BF5000R - 12+1SUSBB Electric Reel","018-devil-craft-battle-force-bf5000r-12-1susbb.jpg"],
-[19,"rods","Backbonz","Purple-X 2 Section Spinning Rod","019-backbonz-purple-x-2-section-spinning-rod.jpg"],
-[20,"rods","Backbonz","Elite E-Glass Graphite 2 Section Spinning Rod","020-backbonz-elite-e-glass-graphite-2-section-spinning.jpg"],
-[21,"rods","The Anglar","Stug Ebi Pole Rod Blue/Green Prawn Fishing Pole","021-the-anglar-stug-ebi-pole-rod-blue-green-prawn.jpg"],
-[22,"rods","Backbonz","Max Impact 2 Section Spinning Rod","022-backbonz-max-impact-2-section-spinning-rod.jpg"],
-[23,"rods","Lian Stick","Dark Crystal Carbon Rod 2 Section Spinning Rod","023-lian-stick-dark-crystal-carbon-rod-2-section.jpg"],
-[24,"rods","Backbonz","Stealth-X 2 Section Spinning Rod","024-backbonz-stealth-x-2-section-spinning-rod.jpg"],
-[25,"reels","Bossna","Berserk Big Weapon Game Tournament 7500SW/7500HSW Full Metal Twin Powerful Drag Spinning Reel","025-bossna-berserk-big-weapon-game-tournament-7500sw.jpg"],
-[26,"reels","Bossna","Basilica Aluminium Body 8+1SUSBB Spinning Reel","026-bossna-basilica-aluminium-body-8-1susbb-spinning.jpg"],
-[27,"reels","Bossna","Grax - 8+1SUSBB Graphite Body Spinning Reel New Release 2026","027-bossna-grax-8-1susbb-graphite-body-spinning-reel.jpg"],
-[28,"rods","Bossna","Nano Blade Slow Pitch - Spinning/Casting - 1.5 Section Jigging Rod - Spiral Guide Jigging Rod Slow Jigging Rod","028-bossna-nano-blade-slow-pitch-spinning-casting-1-5.jpg"],
-[29,"lines","Bossna","HFC Leader Fluorocarbon 100% - Invisible Leader Line Shock Leader","029-bossna-hfc-leader-fluorocarbon-100-invisible.jpg"],
-[30,"lines","Bossna","Iguana Super X8 PE Diamond Braid 600m - Braided Line","030-bossna-iguana-super-x8-pe-diamond-braid-600m.jpg"],
-[31,"lures","Santec","Spinner Bait-3828 Freshwater Spinner","031-santec-spinner-bait-3828-freshwater-spinner.jpg"],
-[32,"lures","Yo-Zuri","3DR-X Flat Heavy Minnow 40mm/60mm/80mm 4g/7.5g/13g - R1541/R1542/R1543 Sinking Casting Lures","032-yozuri-3dr-x-flat-heavy-minnow-40mm-60mm-80mm-4g-7.jpg"],
-[33,"lures","Duel","Hardcore Heavy Minnow - 70mm/90mm/110mm - F1188/F1189/F1190 Sinking Casting Lure","033-duel-hardcore-heavy-minnow-70mm-90mm-110mm-f1188.jpg"],
-[34,"lures","Yo-Zuri","3DR-X Popper 6g 65mm R1435 Floating Lures","034-yozuri-3dr-x-popper-6g-65mm-r1435-floating-lures.jpg"],
-[35,"lures","Duel","Hardcore 60mm/65mm F968/F1022/F1023 Shallow/Mid/Deep Crank Floating Fishing Lures","035-duel-hardcore-60mm-65mm-f968-f1022-f1023-shallow.jpg"],
-[36,"lures","Yo-Zuri","Pin's Minnow 50mm/70mm/90mm F1014/F1015/F1016 Floating Fishing Lures Light Game Finesse Game","036-yozuri-pin-s-minnow-50mm-70mm-90mm-f1014-f1015.jpg"],
-[37,"lines","Duel","Monstergame 9 PE Line 8+1 Core Monster Premium PE Braid 300m Fishing Line Made in Japan","037-duel-monstergame-9-pe-line-8-1-core-monster.jpg"],
-[38,"lures","Duel","Hardcore Minnow 50mm - F922 Fishing Lures","038-duel-hardcore-minnow-50mm-f922-fishing-lures.jpg"],
-[39,"lines","Duel","H.D Carbon EX 30m 100% Fluorocarbon Line 100% Shock Leader Made in Japan","039-duel-h-d-carbon-ex-30m-100-fluorocarbon-line-100.jpg"],
-[40,"lures","Duel","Hardcore LG Shad 50mm 4.5g F1204 Sinking Fishing Lures","040-duel-hardcore-lg-shad-50mm-4-5g-f1204-sinking.jpg"],
-[41,"lures","Duel","Hardcore Bullet Dive 140mm/170mm 50g/72g - F1222/F1223 Floating Fishing Lures","041-duel-hardcore-bullet-dive-140mm-170mm-50g-72g.jpg"],
-[42,"squid","Duel","EZ-Slim Cloth 95mm A1627 Squid Hook Candat Sotong Squid Bait","042-duel-ez-slim-cloth-95mm-a1627-squid-hook-candat.jpg"],
-[43,"lines","Yo-Zuri","Hybrid Patented Fluorocarbon / Nylon Hybrid Clear & Camo Green 600yds","043-yozuri-hybrid-patented-fluorocarbon-nylon-hybrid.jpg"],
-[44,"lures","Yo-Zuri","3DR-X Shad Suspending 60mm R1438 Casting Lure","044-yozuri-3dr-x-shad-suspending-60mm-r1438-casting.jpg"],
-[45,"lures","Yo-Zuri","Crystal 3D Minnow Sinking 110mm/130mm 16g/26g - F1149/F1150 Casting Lure","045-yozuri-crystal-3d-minnow-sinking-110mm-130mm-16g.jpg"],
-[46,"lures","Yo-Zuri","3DB Pencil Popper 27.5g 135mm R1373 Floating Top Water Casting Lure","046-yozuri-3db-pencil-popper-27-5g-135mm-r1373.jpg"],
-[47,"lures","Yo-Zuri","3DR-X Crank DD Deep Diver 50mm 10g R1442 Floating Casting Lure","047-yozuri-3dr-x-crank-dd-deep-diver-50mm-10g-r1442.jpg"],
-[48,"lures","Yo-Zuri","3D Inshore Pencil Popper 30g 135mm R1433 Floating Top Water Casting Lure","048-yozuri-3d-inshore-pencil-popper-30g-135mm-r1433.jpg"],
-[49,"hooks","The Anglar","Ball Lock Underspin 5g/7g/10.5g/14g Jig Head","049-the-anglar-ball-lock-underspin-5g-7g-10-5g-14g-jig.jpg"],
-[50,"hooks","The Anglar","Junkie Headlock Underspin 5g/7g/10.5g/14g Jig Head","050-the-anglar-junkie-headlock-underspin-5g-7g-10-5g.jpg"],
-[51,"hooks","The Anglar","3X Octopus 4146SS Stainless Steel Hook","051-the-anglar-3x-octopus-4146ss-stainless-steel-hook.jpg"],
-[52,"hooks","The Anglar","O'shaughnessy 4140SS Stainless Steel Hook","052-the-anglar-o-shaughnessy-4140ss-stainless-steel.jpg"],
-[53,"softbaits","Hayabusa","FS305 Soft Lure With Grub Tail 1.9inches x 8pcs Soft Plastic Finesses Game","053-hayabusa-fs305-soft-lure-with-grub-tail-1-9inches.jpg"],
-[54,"softbaits","Hayabusa","FS306 Soft Bait Lure 1.5inches X 8pcs Ajing Lure Light Game Finesses Games","054-hayabusa-fs306-soft-bait-lure-1-5inches-x-8pcs.jpg"],
-[55,"sabiki","Hayabusa","SR422/SR423 Squid (Candat) Fishing Rig Set 1 Way 2 Way","055-hayabusa-sr422-sr423-squid-candat-fishing-rig-set.jpg"],
-[56,"nets","Hayabusa","P230 Premium Mackerel Real Fish Skin Made in Japan","056-hayabusa-p230-premium-mackerel-real-fish-skin-made.jpg"],
-[57,"squid","Hayabusa","Squid Junky Namasute 2 SR406 120mm 112g Candat Sotong Squid Fishing","057-hayabusa-squid-junky-namasute-2-sr406-120mm-112g.jpg"],
-[58,"squid","Hayabusa","Squid Junky Otonarun SR405 60mm/75mm Candat Sotong Squid Fishing","058-hayabusa-squid-junky-otonarun-sr405-60mm-75mm.jpg"],
-[59,"hooks","Hinotsu","Assist Line AL-1/AL-2/AL-3 PE Kevlar Slow/Light/Vertical Jigging Single Assist/Double Assist Line","059-hinotsu-assist-line-al-1-al-2-al-3-pe-kevlar-slow.jpg"],
-[60,"squid","Hinotsu","Real Ika Squid Sinker With Cloth 95g/115g/150g/173g Squid Fishing","060-hinotsu-real-ika-squid-sinker-with-cloth-95g-115g.jpg"],
-[61,"terminal","Hinotsu","Split Ring 12pcs/Bag 6341 Fishing Accessories","061-hinotsu-split-ring-12pcs-bag-6341-fishing.jpg"],
-[62,"terminal","Hinotsu","SJ Solid Ring 10pcs/Bag 6344 Solid Ring Accessories","062-hinotsu-sj-solid-ring-10pcs-bag-6344-solid-ring.jpg"],
-[63,"hooks","Hinotsu","WH-1 Worm Hook Ringed NSB 4788 Fishing Hook","063-hinotsu-wh-1-worm-hook-ringed-nsb-4788-fishing.jpg"],
-[64,"terminal","Hinotsu","Solid Ring 10pcs/Bag 6340 Solid Ring Fishing Accessories","064-hinotsu-solid-ring-10pcs-bag-6340-solid-ring.jpg"],
-[65,"reels","Santec","Cambria FX 7+1BB Graphite Body Spinning Reel","065-santec-cambria-fx-7-1bb-graphite-body-spinning.jpg"],
-[66,"terminal","Santec","Crane Swivel Matt Black 7920 Fishing Swivel Accessories","066-santec-crane-swivel-matt-black-7920-fishing-swivel.jpg"],
-[67,"rods","Santec","Jungle Stick / Jungle Stick XT (Tough Action) - Spinning Rod","067-santec-jungle-stick-jungle-stick-xt-tough-action.jpg"],
-[68,"terminal","Santec","Rolling Swivel With \"B\" Snap NSB 7915 Fishing Accessories","068-santec-rolling-swivel-with-b-snap-nsb-7915-fishing.jpg"],
-[69,"rods","Santec","Cherabin 2 Section Prawn Spinning Rod Prawn Fishing","069-santec-cherabin-2-section-prawn-spinning-rod-prawn.jpg"],
-[70,"terminal","Santec","Bom Spring 4.0cm Matabom Tube Fishing Accessories","070-santec-bom-spring-4-0cm-matabom-tube-fishing.jpg"],
-[71,"terminal","Santec","Plastic Float 6601 Fishing Accessories","071-santec-plastic-float-6601-fishing-accessories.jpg"],
-[72,"terminal","Santec","Bom Spring 3908 Matabom Lure Umpan Bottom Fishing Accessories","072-santec-bom-spring-3908-matabom-lure-umpan-bottom.jpg"],
-[73,"hooks","The Anglar","Plain Shank Hook Bronze 484 Fishing Hook","073-the-anglar-plain-shank-hook-bronze-484-fishing.jpg"],
-[74,"softbaits","Santec","Hogy Minnow Luminous Soft Bait 2.5\" X 8pcs / 3\" X 6pcs Soft Lure Soft Plastic Fishing Lure","074-santec-hogy-minnow-luminous-soft-bait-2-5-x-8pcs-3.jpg"],
-[75,"softbaits","Santec","Hogy Minnow Luminous Slimz 2.5\" X 8pcs /3\" X 6pcs - Soft Bait Soft Plastic Snakehead Bujuk","075-santec-hogy-minnow-luminous-slimz-2-5-x-8pcs-3-x.jpg"],
-[76,"rods","Wolfveri","Beastalker - Lure Casting Series 2 Section Spinning/Casting Rod","076-wolfveri-beastalker-lure-casting-series-2-section.jpg"],
-[77,"rods","Devil Craft","Cetus Attack Ultra Light Game - 2 Section Ultra Light Rod Spinning/Casting Rod","077-devil-craft-cetus-attack-ultra-light-game-2.jpg"],
-[78,"lures","Luresfactory","Common Frog Hard Resin 4.3cm 6.5g Jump Frog Topwater","078-luresfactory-common-frog-hard-resin-4-3cm-6-5g.jpg"],
-[79,"lures","Luresfactory","TR Jumper Frog JPF 4.5cm 11g Hardbody Lure Topwater","079-luresfactory-tr-jumper-frog-jpf-4-5cm-11g-hardbody.jpg"],
-[80,"lures","Luresfactory","MF New Mash Frog 5cm 15.8g Hardbody Lure Topwater","080-luresfactory-mf-new-mash-frog-5cm-15-8g-hardbody.jpg"],
-[81,"softbaits","Luresfactory","Hobbit Rubber Frog 3.8cm 6.5g Soft Frog","081-luresfactory-hobbit-rubber-frog-3-8cm-6-5g-soft.jpg"],
-[82,"sabiki","Seaguar","Sabiki Hook 4288 UV Effect Bead Manik Thread Caru Sardin Tamban Apollo SW","082-seaguar-sabiki-hook-4288-uv-effect-bead-manik.jpg"],
-[83,"sabiki","Hayabusa","HS361 / HA362 Kamasu Casting Sabiki 4 Pcs/Pack","083-hayabusa-hs361-ha362-kamasu-casting-sabiki-4-pcs.jpg"],
-[84,"sabiki","Santec","Sabiki Guerilla-4424-UV-Glow-Luminous-Fishskin-Kertas-Bulu-Manik-Bead-Caru-Sardin-Tamban-Apollo-SW","084-santec-sabiki-guerilla-4424-uv-glow-luminous.jpg"],
-[85,"sabiki","Hayabusa","SS116 Holo Flasher w/AU. Mackerel Skin Sabiki 5 Pcs/Pack","085-hayabusa-ss116-holo-flasher-w-au-mackerel-skin.jpg"],
-[86,"lines","Bossna","DFC Leader Fluorocarbon 80% - Invisible Leader Line","086-bossna-dfc-leader-fluorocarbon-80-invisible-leader.jpg"],
-[87,"lines","Hinotsu","SL1 Premium Shock Leader 50m Leader Line","087-hinotsu-sl1-premium-shock-leader-50m-leader-line.jpg"],
-[88,"lines","Yo-Zuri","Superfluoro 30yds - Leader Line Made in Japan","088-yozuri-superfluoro-30yds-leader-line-made-in-japan.jpg"],
-[89,"lines","Yo-Zuri","Topknot 100% Super Fluorocarbon Leader 30yds","089-yozuri-topknot-100-super-fluorocarbon-leader-30yds.jpg"],
-[90,"hooks","Gamakatsu","Single Hooks 62 Vertical Heavy Jigging Hook Made in Japan","090-gamakatsu-single-hooks-62-vertical-heavy-jigging.jpg"],
-[91,"hooks","Gamakatsu","Single Hook 53 Lure Fishing Hook Made in Japan","091-gamakatsu-single-hook-53-lure-fishing-hook-made-in.jpg"],
-[92,"hooks","Gamakatsu","Kamakiri Jigging Hook Pack Made in Japan","092-gamakatsu-kamakiri-jigging-hook-pack-made-in-japan.jpg"],
-[93,"hooks","Gamakatsu","Taman Special Hook Made in Japan","093-gamakatsu-taman-special-hook-made-in-japan.jpg"],
-[94,"squid","Duel","EZ-Q Squid Hook 3.5\" A1635/A1636/A1637 Squid Jig Slow Jerk Candat Sotong","094-duel-ez-q-squid-hook-3-5-a1635-a1636-a1637-squid.jpg"],
-[95,"squid","Yo-Zuri","Mini Aurora 48mm A1696 Floating Candat Sotong Squid Jig Octopus Fishing","095-yozuri-mini-aurora-48mm-a1696-floating-candat.jpg"],
-[96,"squid","Yo-Zuri","Egi Aurie-Q Cloth A1246 6g Candat Sotong Squid Jig","096-yozuri-egi-aurie-q-cloth-a1246-6g-candat-sotong.jpg"],
-[97,"squid","Yo-Zuri","Egi Aurie-Q \"RS\" A1610/A1584/A1585 Squid Jig Candat Sotong Octopus Jig","097-yozuri-egi-aurie-q-rs-a1610-a1584-a1585-squid-jig.jpg"],
-[98,"hooks","Hayabusa","Assist Hook 133 Tin - Single/Double Hook - EX400/EX401/EX402/EX403 - Made in Japan","098-hayabusa-assist-hook-133-tin-single-double-hook.jpg"],
-[99,"hooks","Hayabusa","PE w/Carbon Core FS458 Assist Line Made in Japan","099-hayabusa-pe-w-carbon-core-fs458-assist-line-made.jpg"],
-[100,"hooks","Duel","W Free Hook Lure Accessory Series Assist Hook","100-duel-w-free-hook-lure-accessory-series-assist-hook.jpg"],
-[101,"hooks","Hinotsu","Titan Kevlar 7X7 Wire Assist Jigging Line","101-hinotsu-titan-kevlar-7x7-wire-assist-jigging-line.jpg"],
-[102,"squid","Santec","Twist Squid Jig Cloth 80g/120g Candat Sotong Squid Bait","102-santec-twist-squid-jig-cloth-80g-120g-candat.jpg"],
-[103,"rods","Santec","Drastic 1 Section Boat Spinning Rod","103-santec-drastic-1-section-boat-spinning-rod.jpg"],
-[104,"nets","Santec","Nylon Bag Jaring Net","104-santec-nylon-bag-jaring-net.jpg"],
-[105,"squid","Yo-Zuri","Ultra DX 75mm/95mm/110mm - A1873/A1516/A1518/A1519 Squid Jig Candat Sotong Squid Hook Squid Bait","105-yozuri-ultra-dx-75mm-95mm-110mm-a1873-a1516-a1518.jpg"],
-[106,"rods","Santec","Nessy Graphite 2 Section Spinning Fishing Rod","106-santec-nessy-graphite-2-section-spinning-fishing.jpg"],
-[107,"terminal","Santec","CHW Wire Lead Weight Sinker - Batu Ladung - Batu Timah - Fishing Lead","107-santec-chw-wire-lead-weight-sinker-batu-ladung.jpg"],
-[108,"lines","Bossna","Marin-EX Fluorocarbon Line 70% Low Visibilty","108-bossna-marin-ex-fluorocarbon-line-70-low-visibilty.jpg"],
-[109,"hooks","The Anglar","Wide Gap Hook Pack w/Ringed Eye NSB 4203 Fishing Hook","109-the-anglar-wide-gap-hook-pack-w-ringed-eye-nsb.jpg"],
-[110,"terminal","Santec","Mata Bom (V2) Spring /5HOOK 2SET Per Pack Kolam Pancing Sungai Pancing","110-santec-mata-bom-v2-spring-5hook-2set-per-pack.jpg"],
-[111,"terminal","Santec","RS Round Shape Weight Sinker - Batu Ladung - Batu Timah - Ladung Hidup","111-santec-rs-round-shape-weight-sinker-batu-ladung.jpg"],
-[112,"terminal","Suzi-O","Steel Wire Fishing Power Wire Hard/Soft - Fishing Accessories","112-suzi-o-steel-wire-fishing-power-wire-hard-soft.jpg"],
-[113,"lines","Santec","X5 PE Braided Line 100m Braided Line","113-santec-x5-pe-braided-line-100m-braided-line.jpg"],
-[114,"rods","Santec","Atlantis Electric Rod w/Roller 1 Section Electric Boat Rod","114-santec-atlantis-electric-rod-w-roller-1-section.jpg"],
-[115,"reels","Wolfveri","Jackal 800 - 5+1BB - Spinning Reel Tarpon Bulan Haruan - Ultra Light Reel","115-wolfveri-jackal-800-5-1bb-spinning-reel-tarpon.jpg"],
-[116,"nets","Chang One","Fish Powder / Big Bites Fish Powder Umpan Dedak Patin Mekong","116-chang-one-fish-powder-big-bites-fish-powder-umpan.jpg"],
-[117,"hooks","The Anglar","DX Aji Hook Pack Ringed Black 4502 HI-Carbon Hook Fishing Hook","117-the-anglar-dx-aji-hook-pack-ringed-black-4502-hi.jpg"],
-[118,"softbaits","Santec","Kraken Squid 6cm/8cm/10cm/12cm/15cm Soft Bait Octopus Baits","118-santec-kraken-squid-6cm-8cm-10cm-12cm-15cm-soft.jpg"],
-[119,"lines","Duel","Pink Fluorocarbon Fish Cannot See Fluorocarbon 100% Line - Stealth Pink","119-duel-pink-fluorocarbon-fish-cannot-see.jpg"],
-[120,"terminal","Santec","Spyrofoam Float 6607/6608 - Float Fishing Accessories","120-santec-spyrofoam-float-6607-6608-float-fishing.jpg"]];
-
 const CATS = {
-  rods:     {en:["Rods","Spinning, boat and prawn"],        bm:["Joran","Spinning, bot dan udang"]},
-  reels:    {en:["Reels","Spinning, casting, electric"],    bm:["Kekili","Spinning, casting, elektrik"]},
-  lines:    {en:["Lines","Braid, leader, fluorocarbon"],    bm:["Tali","PE, leader, fluorocarbon"]},
-  lures:    {en:["Lures","Minnows, poppers, frogs"],        bm:["Gewang","Minnow, popper, katak"]},
-  softbaits:{en:["Soft baits","Grubs, shads, octopus"],     bm:["Umpan lembut","Grub, shad, sotong"]},
-  squid:    {en:["Squid jigs","Egi and candat rigs"],       bm:["Candat","Egi dan perambut sotong"]},
-  hooks:    {en:["Hooks","Single, assist and jig heads"],   bm:["Mata kail","Single, assist, jig head"]},
-  sabiki:   {en:["Sabiki","Multi-hook bait rigs"],          bm:["Apollo","Perambut sabiki"]},
-  terminal: {en:["Terminal","Swivels, sinkers, floats"],    bm:["Aksesori","Kili, ladung, pelampung"]},
-  nets:     {en:["Nets & extras","Nets, holders, bait extras"], bm:["Jaring & lain-lain","Jaring, pemegang, umpan"]}
+  rods:    {en:["Rods"],            bm:["Joran"]},
+  spin:    {en:["Spinning reels"],  bm:["Kekili spinning"]},
+  cast:    {en:["Baitcast reels"],  bm:["Kekili baitcast"]},
+  boat:    {en:["Boat reels"],      bm:["Kekili bot"]},
+  lines:   {en:["Lines"],           bm:["Tali"]},
+  lures:   {en:["Lures"],           bm:["Gewang"]},
+  hooks:   {en:["Hooks & jig heads"], bm:["Mata kail & jig head"]},
+  terminal:{en:["Snaps & swivels"], bm:["Kili & snap"]},
+  acc:     {en:["Accessories"],     bm:["Aksesori"]},
+  apparel: {en:["Apparel"],         bm:["Pakaian"]}
 };
-/* Featured gear: five clean photos per category (images/display). */
-const DISPLAY = { rods:[67,28,114,19,6], reels:[25,65,27,15,115], lines:[43,89,5,88,29], lures:[35,33,34,44,47],
-  softbaits:[53,54,81,118,74], squid:[97,95,96,94,105], hooks:[117,49,51,73,52], sabiki:[85,83,55,82,84],
-  terminal:[107,111,72,8,62], nets:[104,56,3,16,116] };
+/* Featured gear: five products per category (product ids from products.js). */
+const DISPLAY = {
+ "rods": [
+  "abu-garcia-veritas-nano-2pc-casting-rod-series",
+  "penn-spinfisher-spinning-popping-rod-series",
+  "fenwick-iron-hawk-bc-split-handle-rod-series",
+  "ugly-stik-tiger-usts-spinning-rod-series",
+  "penn-captiva-xt-spinning-full-handle-rod-series"
+ ],
+ "spin": [
+  "penn-slammer-sla-iv-dx-spinning-reels-series",
+  "abu-garcia-max-elite-spinning-reel-series",
+  "penn-spinfisher-vii-spinning-reel-series-ssvii",
+  "abu-garcia-blackmax-spinning-reels",
+  "abu-garcia-max-sx-spinning-reel-series"
+ ],
+ "cast": [
+  "abu-garcia-zata-ratio-7-1-1-bc-reel-series",
+  "abu-garcia-revo5-x-bc-reel-series",
+  "abu-garcia-promax-sx-pmax-sx-left-hand-bc-reel-series",
+  "abu-garcia-beast-300-series-bc-reel-series-made-in-korea",
+  "abu-garcia-revo5-sx-left-hand-ratio-6-7-1-7-3-1-bc-reel-seri"
+ ],
+ "boat": [
+  "abu-garcia-ambassadeur-classic-5601-c4-left-hand-bc-reel",
+  "penn-warfare-ii-level-wind-conventional-multiplier-warfare-2",
+  "penn-fathom-ii-star-drag-conventional-reel",
+  "penn-squall-ii-2-level-wind-conventional-multiplier-round-pr",
+  "penn-fathom-ii-level-wind-conventional-multiplier-round-prof"
+ ],
+ "lines": [
+  "berkley-x5-braid-150m-5-sulam",
+  "spiderwire-ultracast-8x-150m-braided-fishing-line",
+  "berkley-fireline-thermally-fused-tough-2lb-3lb-150meter-fish",
+  "berkley-trilene-sensation-330yds-301m-mono-fishing-line-blaz",
+  "berkley-x9-braid-fishing-line-300meter"
+ ],
+ "lures": [
+  "pro-hunter-iron-lip-magnum-minnow-tenggiri-killer-150mm-sink",
+  "berkley-choppo-top-water-propeller-tail-spin-lure-90mm-105mm",
+  "berkley-cane-walker-125mm-24g-top-water-fishing-lure-snakehe",
+  "berkley-powerbait-ripple-shad-soft-lure",
+  "pro-hunter-egiking-mullet-uv-glow-in-the-dark-candat-sotong"
+ ],
+ "hooks": [
+  "decoy-big-bite-finesse-worm-20-hook",
+  "decoy-hyper-mini-worm27-hook",
+  "decoy-flash-kr-23-fishing-hook",
+  "decoy-trailer-jack-mini-tj-01-hook",
+  "asari-zeus-mata-kail-circle-hook-bn-super-strong"
+ ],
+ "terminal": [
+  "decoy-split-ring-heavy-class-r-5",
+  "decoy-egg-snap-sn-3",
+  "ten-mouth-hyper-ring-stainless-steel-split-ring-fishing-keki",
+  "decoy-v-snap-sn-2",
+  "decoy-split-ring-ex-r-11"
+ ],
+ "acc": [
+  "berkley-4-5-fishing-split-ring-pliers-plier-fishing-accessor",
+  "abu-garcia-grip-lock-fishing-pliers-black",
+  "penn-precision-reel-grease",
+  "asari-757-combo-fishing-tackle-box-with-2pcs-rod-holder-cup-2",
+  "berkley-11-fishin-gear-multi-pliers"
+ ],
+ "apparel": [
+  "accurate-tuna-tail-t-shirt-navy",
+  "accurate-retro-tuna-t-shirt-in-army-heather",
+  "decoy-flat-mesh-cap-da-17",
+  "decoy-dry-t-shirt-da-100",
+  "decoy-luxury-hook-cap-da-19"
+ ]
+};
 /* Hero card: products that rotate in the floating card. */
-const HERO = [25, 97, 35, 43];
-const GROUPS = { g1:["rods","reels"], g2:["lures","softbaits","squid","sabiki"], g3:["lines","hooks","terminal","nets"] };
+const HERO = ["penn-slammer-sla-iv-dx-spinning-reels-series", "abu-garcia-ambassadeur-classic-5601-c4-left-hand-bc-reel", "berkley-x5-braid-150m-5-sulam", "pro-hunter-iron-lip-magnum-minnow-tenggiri-killer-150mm-sink"];
+/* Delivery terms used for the estimate in the order list */
+const FREE_OVER = 150, DELIVERY_RM = 8;
 
-const EN = {viewAll:"View all", askWa:"Ask on WhatsApp", add:"Add to list", added:"Added to your list", price:"Price on request", all:"All", allBrands:"All brands", items:"items", item:"item",
-  none:"No gear matches. Try another word or clear the filters.", empty:"Your list is empty.", browse:"Browse gear", yourName:"Your name (optional)",
+const EN = {viewAll:"View all", askWa:"Ask on WhatsApp", add:"Add to order", added:"Added to your order", choose:"Choose option", option:"Option", from:"From", sold:"Sold out", restock:"Ask about restock", restockMsg:"Please tell me when this is back in stock: ", noPhoto:"Photo coming soon", sort:"Sort", s0:"Featured", s1:"Price: low to high", s2:"Price: high to low", sub:"Subtotal", deliv:"Delivery", total:"Estimated total", free:"Free", confirm:"Confirmed on WhatsApp", area:"Deliver to", west:"Peninsular Malaysia", east:"Sabah or Sarawak", note:"No payment is taken on this website. We confirm stock, total and payment details on WhatsApp.", order:"Order on WhatsApp", all:"All", allBrands:"All brands", items:"items", item:"item",
+  none:"No gear matches. Try another word or clear the filters.", empty:"Your order is empty.", browse:"Browse gear", yourName:"Your name (optional)",
   prepare:"Prepare message", copy:"Copy message", copied:"Message copied", selectCopy:"Message selected. Copy it now.", openWa:"Open WhatsApp",
   noNumber:"The WhatsApp number is not set yet. Copy the message for now.", msgT:"Your message", remove:"Remove",
-  hello:"Hello Kelip Star, please send me the price and stock for:", helloC:"Hello Kelip Star,", name:"Name", phone:"Phone",
+  hello:"Hello Kelip Star, I would like to order:", helloC:"Hello Kelip Star,", name:"Name", phone:"Phone",
   interested:"I am interested in: ", join:"Hello Kelip Star, please add me to your new arrival and restock updates.",
-  prD:"Egi and candat rigs from {b}, for squid fishing by boat, jetty and shore.", ph_search:"Search by name or brand", c_ph:"Your name"};
-const BM_UI = {viewAll:"Lihat semua", askWa:"Tanya di WhatsApp", add:"Tambah ke senarai", added:"Ditambah ke senarai anda", price:"Tanya harga", all:"Semua", allBrands:"Semua jenama", items:"item", item:"item",
-  none:"Tiada barang sepadan. Cuba perkataan lain atau kosongkan tapisan.", empty:"Senarai anda kosong.", browse:"Lihat peralatan", yourName:"Nama anda (pilihan)",
+  prD:"Worm, jigging, assist and treble hooks, jig heads, snaps and split rings for light game to big game.", ph_search:"Search by name or brand", c_ph:"Your name"};
+const BM_UI = {viewAll:"Lihat semua", askWa:"Tanya di WhatsApp", add:"Tambah ke pesanan", added:"Ditambah ke pesanan anda", choose:"Pilih jenis", option:"Pilihan", from:"Dari", sold:"Habis stok", restock:"Tanya stok semula", restockMsg:"Sila beritahu saya apabila barang ini ada stok semula: ", noPhoto:"Gambar akan datang", sort:"Susun", s0:"Pilihan", s1:"Harga: rendah ke tinggi", s2:"Harga: tinggi ke rendah", sub:"Jumlah kecil", deliv:"Penghantaran", total:"Anggaran jumlah", free:"Percuma", confirm:"Disahkan di WhatsApp", area:"Hantar ke", west:"Semenanjung Malaysia", east:"Sabah atau Sarawak", note:"Tiada bayaran dibuat di laman ini. Kami sahkan stok, jumlah dan cara bayaran di WhatsApp.", order:"Pesan di WhatsApp", all:"Semua", allBrands:"Semua jenama", items:"item", item:"item",
+  none:"Tiada barang sepadan. Cuba perkataan lain atau kosongkan tapisan.", empty:"Pesanan anda kosong.", browse:"Lihat peralatan", yourName:"Nama anda (pilihan)",
   prepare:"Sediakan mesej", copy:"Salin mesej", copied:"Mesej disalin", selectCopy:"Mesej dipilih. Salin sekarang.", openWa:"Buka WhatsApp",
   noNumber:"Nombor WhatsApp belum ditetapkan. Salin mesej buat masa ini.", msgT:"Mesej anda", remove:"Buang",
-  hello:"Hai Kelip Star, sila beri harga dan stok untuk:", helloC:"Hai Kelip Star,", name:"Nama", phone:"Telefon",
+  hello:"Hai Kelip Star, saya ingin memesan:", helloC:"Hai Kelip Star,", name:"Nama", phone:"Telefon",
   interested:"Saya berminat dengan: ", join:"Hai Kelip Star, sila masukkan saya ke senarai makluman barang baharu dan stok semula.",
-  prD:"Egi dan perambut candat dari {b}, untuk memancing sotong dari bot, jeti dan pantai.", ph_search:"Cari nama atau jenama", c_ph:"Nama anda",
+  prD:"Mata kail worm, jigging, assist dan treble, jig head, snap dan split ring untuk light game hingga big game.", ph_search:"Cari nama atau jenama", c_ph:"Nama anda",
   tb1:"Penghantaran percuma di Semenanjung untuk pesanan melebihi RM150", tb2:"Tukar barang rosak dalam 7 hari", tb3:"Tempah dengan mudah melalui WhatsApp",
   nav_home:"Utama", nav_shop:"Kedai", nav_cats:"Kategori", nav_new:"Pilihan", nav_brands:"Jenama", nav_about:"Tentang kami", nav_contact:"Hubungi",
-  eyebrow:"Pancing sukan, Malaysia", h1a:"Sedia untuk", h1b:"sentapan padu.", lede:"Joran, kekili, tali, gewang dan candat dari jenama dipercayai kaki pancing, untuk sungai, kuala dan laut lepas.",
+  eyebrow:"Pancing sukan, Malaysia", h1a:"Sedia untuk", h1b:"sentapan padu.", lede:"Joran, kekili, tali, gewang dan mata kail dari jenama dipercayai kaki pancing, untuk sungai, kuala dan laut lepas.",
   shop_now:"Beli sekarang", see_cats:"Lihat kategori",
-  pk1:"Hantar se-Malaysia", pk1s:"Semenanjung, Sabah, Sarawak", pk2:"Tempah di WhatsApp", pk2s:"Sebut harga dan stok", pk3:"Mudah ditukar", pk3s:"Dalam 7 hari", pk4:"Jenama dikenali", pk4s:"17 jenama peralatan",
-  gt:"produk sedia<br>untuk ditanya",
+  pk1:"Hantar se-Malaysia", pk1s:"Semenanjung, Sabah, Sarawak", pk2:"Tempah di WhatsApp", pk2s:"Kami sahkan stok dan jumlah", pk3:"Mudah ditukar", pk3s:"Dalam 7 hari", pk4:"Jenama dikenali", pk4s:"13 jenama peralatan",
+  gt:"produk sedia<br>untuk dipesan",
   cats_title:"Beli ikut kategori", view_all:"Lihat semua",
-  pr_e:"Koleksi pilihan", pr_t:"Candat &amp; jig sotong", pr_b:"Lihat candat", pr_s:"candat",
+  pr_e:"Koleksi pilihan", pr_t:"Mata kail &amp; jig head Decoy", pr_b:"Lihat Decoy", pr_s:"item",
   disp_title:"Peralatan pilihan", b_t:"Jenama kami", b_b:"Lihat semua peralatan",
   c_t:"Sertai bulatan Kelip Star", c_d:"Jadi yang pertama tahu tentang barang baharu dan stok semula. Kami hantar makluman melalui WhatsApp.", c_b:"Sertai di WhatsApp",
-  t1:"Jenama tulen", t1s:"Yo-Zuri, Duel, Hayabusa, Santec dan lain-lain.", t2:"Layanan peribadi", t2s:"Tanya apa sahaja sebelum membeli.", t3:"Dihantar kepada anda", t3s:"Diproses dalam 1 hingga 2 hari bekerja.",
+  t1:"Jenama tulen", t1s:"Abu Garcia, Penn, Berkley, Decoy dan lain-lain.", t2:"Layanan peribadi", t2s:"Tanya apa sahaja sebelum membeli.", t3:"Dihantar kepada anda", t3s:"Diproses dalam 1 hingga 2 hari bekerja.",
   t4:"English &amp; BM", t4s:"Layari dalam bahasa pilihan anda.", t5:"Memancing bertanggungjawab", t5s:"Peralatan pancing sukan, digunakan dengan cermat.",
-  shop_t:"Peralatan pancing sukan", shop_d:"Tambah barang ke senarai pertanyaan dan hantar kepada kami. Kami akan balas dengan harga dan stok.", more:"Tunjuk lagi",
+  shop_t:"Peralatan pancing sukan", shop_d:"Tambah barang ke pesanan anda dan hantar kepada kami di WhatsApp. Kami sahkan stok, jumlah dan bayaran di sana.", more:"Tunjuk lagi",
   about_t:"Tentang Kelip Star", about_s:"Kedai atas talian Malaysia untuk peralatan memancing sukan.", about_h:"Cahaya di atas air",
   about_p1:"Diilhamkan oleh sinar kelip-kelip dan cahaya bintang, Kelip Star ditubuhkan untuk membawa peralatan memancing yang boleh dipercayai dan dipilih rapi kepada kaki pancing di seluruh Malaysia.",
   mis_t:"Misi kami", mis_d:"Menyediakan peralatan memancing yang tulen dan berbaloi dengan tempahan mudah serta khidmat pelanggan yang pantas.",
@@ -726,21 +689,21 @@ const BM_UI = {viewAll:"Lihat semua", askWa:"Tanya di WhatsApp", add:"Tambah ke 
   con_t:"Hubungi &amp; Soalan Lazim", con_s:"Tanya tentang produk, tempahan atau penghantaran.", form_t:"Hantar mesej",
   l_name:"Nama anda", l_phone:"Telefon / WhatsApp", l_msg:"Mesej", l_email:"E-mel",
   reg_line:"Kelip Star Business. No. Pendaftaran Perniagaan: TR0354774-X", legal_line:"&copy; 2026 Kelip Star Business (No. Pendaftaran: TR0354774-X)",
-  q1:"Bagaimana cara menempah?", a1:"Tambah barang ke senarai pertanyaan, kemudian hantar senarai melalui WhatsApp. Kami balas dengan harga dan stok.",
-  q2:"Bagaimana cara membayar?", a2:"Butiran bayaran diberi bersama sebut harga. Bayaran atas talian melalui iPay88 sedang disediakan.",
-  q3:"Ke mana anda menghantar?", a3:"Kami menghantar ke Semenanjung Malaysia, Sabah dan Sarawak. Di Semenanjung, penghantaran percuma untuk pesanan melebihi RM150, jika tidak RM8 setiap pesanan. Caj ke Sabah dan Sarawak disahkan bersama sebut harga.",
+  q1:"Bagaimana cara menempah?", a1:"Tambah barang ke pesanan, pilih saiz atau model, kemudian hantar pesanan melalui WhatsApp. Kami balas untuk mengesahkan stok dan jumlah.",
+  q2:"Bagaimana cara membayar?", a2:"Kami hantar butiran bayaran di WhatsApp selepas pesanan disahkan. Bayaran atas talian belum tersedia.",
+  q3:"Ke mana anda menghantar?", a3:"Kami menghantar ke Semenanjung Malaysia, Sabah dan Sarawak. Di Semenanjung, penghantaran percuma untuk pesanan melebihi RM150, jika tidak RM8 setiap pesanan. Caj ke Sabah dan Sarawak disahkan di WhatsApp.",
   a3b:"Pesanan diproses dalam 1 hingga 2 hari bekerja. Penghantaran kemudiannya mengambil masa 2 hingga 4 hari bekerja di Semenanjung dan 4 hingga 7 hari bekerja ke Sabah dan Sarawak.",
   q4:"Boleh pulangkan barang?", a4:"Barang yang diterima rosak atau cacat boleh ditukar atau dibayar balik dalam 7 hari selepas diterima. Simpan pembungkusan asal.",
   pv_t:"Dasar privasi", pv_s:"Cara Kelip Star mengendalikan maklumat peribadi anda. Dikemas kini: Disember 2026.",
   pv1_t:"Apa yang kami kumpul", pv1:"Laman ini tiada akaun pelanggan dan tiada pembayaran atas talian. Kami hanya menerima butiran yang anda pilih untuk hantar melalui WhatsApp atau e-mel, seperti nama, nombor telefon, alamat penghantaran dan barang yang anda tanya.",
-  pv2_t:"Cara kami menggunakannya", pv2:"Kami menggunakan butiran anda hanya untuk menjawab pertanyaan, menyediakan sebut harga, menguruskan bayaran dan menghantar pesanan anda. Kami tidak menjual atau menyewakan maklumat peribadi anda kepada sesiapa.",
-  pv3_t:"Disimpan dalam peranti anda", pv3:"Senarai pertanyaan dan pilihan bahasa anda disimpan dalam pelayar anda sendiri supaya masih ada apabila anda kembali. Ia tidak dihantar kepada kami sehingga anda sendiri menghantar mesej. Anda boleh memadamnya bila-bila masa dengan mengosongkan data laman dalam pelayar.",
+  pv2_t:"Cara kami menggunakannya", pv2:"Kami menggunakan butiran anda hanya untuk menjawab pertanyaan, mengesahkan pesanan, menguruskan bayaran dan menghantar pesanan anda. Kami tidak menjual atau menyewakan maklumat peribadi anda kepada sesiapa.",
+  pv3_t:"Disimpan dalam peranti anda", pv3:"Senarai pesanan dan pilihan bahasa anda disimpan dalam pelayar anda sendiri supaya masih ada apabila anda kembali. Ia tidak dihantar kepada kami sehingga anda sendiri menghantar mesej. Anda boleh memadamnya bila-bila masa dengan mengosongkan data laman dalam pelayar.",
   pv4_t:"Perkhidmatan lain", pv4:"Mesej yang anda hantar melalui WhatsApp dikendalikan di bawah terma privasi WhatsApp sendiri. Laman ini memuatkan fon dari Google Fonts.",
   pv5_t:"Hak anda", pv5:"Di bawah Akta Perlindungan Data Peribadi 2010, anda boleh meminta untuk melihat, membetulkan atau memadam maklumat peribadi anda yang kami simpan. Hubungi kami di kelipstarbusiness@gmail.com atau WhatsApp +60 11-4534 9983.",
   foot_d:"Peralatan memancing sukan di Malaysia, tempah melalui WhatsApp.", foot_help:"Khidmat pelanggan", foot_co:"Syarikat", foot_pay:"Tempahan &amp; bayaran",
   q_order:"Cara menempah", pol_ship:"Penghantaran", pol_ret:"Pemulangan &amp; pertukaran", pol_pay:"Bayaran", pol_priv:"Dasar privasi", all_gear:"Semua peralatan",
-  pay1:"1. Hantar senarai pertanyaan", pay2:"2. Terima sebut harga dan stok", pay3:"3. Bayar mengikut butiran sebut harga", pay4:"Bayaran atas talian melalui iPay88 sedang disediakan.",
-  list_t:"Senarai pertanyaan"};
+  pay1:"1. Hantar pesanan di WhatsApp", pay2:"2. Kami sahkan stok dan jumlah", pay3:"3. Bayar mengikut butiran yang kami hantar", pay4:"Bayaran atas talian belum tersedia.",
+  list_t:"Pesanan anda"};
 const X_ICON = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
 const HEART = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>';
 
@@ -749,29 +712,37 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const store = { get(k){ try{ return localStorage.getItem(k) }catch(e){ return null } }, set(k,v){ try{ localStorage.setItem(k,v) }catch(e){} } };
 
 let lang = store.get("ks_lang") === "bm" ? "bm" : "en";
-let filter = {cat:"all", brand:"all", q:""}, shown = 24, list = {};
-try { list = JSON.parse(store.get("ks_list") || "{}") } catch(e) { list = {} }
+let filter = {cat:"all", brand:"all", q:"", sort:"0"}, shown = 24, list = {};
+/* the order list: {"product id|option number": quantity} */
+try { list = JSON.parse(store.get("ks_order") || "{}") } catch(e) { list = {} }
 const t = k => (lang === "bm" ? BM_UI[k] : EN[k]) ?? EN[k] ?? k;
-const byId = new Map(PRODUCTS.map(p => [p[0], p]));
-const img = p => "images/products/" + p[4];
-const dimg = id => "images/display/" + String(id).padStart(3,"0") + ".webp";
+const byId = new Map(PRODUCTS.map(p => [p.id, p]));
+const RM = n => "RM" + n.toLocaleString("en-MY", {minimumFractionDigits:2, maximumFractionDigits:2});
+const pic = (p, alt = "", extra = "") => p.i ? `<img src="images/products/${p.id}.jpg" alt="${esc(alt)}" ${extra}>` : `<span class="nopic">${t("noPhoto")}</span>`;
+const full = p => (p.b + " " + p.t).trim();
+const inStock = p => p.o.some(o => o[2]);
+const low = p => Math.min(...(inStock(p) ? p.o.filter(o => o[2]) : p.o).map(o => o[1]));
+const priceTag = p => { const v = (inStock(p) ? p.o.filter(o => o[2]) : p.o).map(o => o[1]); return `<span class="price">${new Set(v).size > 1 ? `<small>${t("from")}</small>` : ""}${RM(Math.min(...v))}</span>`; };
+const buyBtn = p => !inStock(p) ? `<a class="btn line sm" href="${waLink(t("restockMsg") + full(p))}" target="_blank" rel="noopener">${t("restock")}</a>`
+  : p.o.length > 1 ? `<button type="button" class="btn dark sm" data-view="${p.id}">${t("choose")}</button>`
+  : `<button type="button" class="btn dark sm" data-add="${p.id}|0">${t("add")}</button>`;
+/* order lines that still exist in the product list */
+const orderLines = () => Object.keys(list).map(k => { const [id, n] = k.split("|"), p = byId.get(id), o = p && p.o[+n]; return o && {k, p, label:o[0], price:o[1], q:list[k]}; }).filter(Boolean);
 const catName = k => CATS[k][lang][0];
 const waLink = text => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-const countIn = k => PRODUCTS.filter(p => p[1] === k).length;
+const countIn = k => PRODUCTS.filter(p => p.c === k).length;
 
 /* ---------- home ---------- */
 function renderHome(){
-  $("#cats").innerHTML = Object.keys(CATS).map(k => `<a class="cat" href="#shop" data-cat="${k}"><span class="pic"><img src="images/cats/${k}.png" alt="" loading="lazy"></span><b>${catName(k)}</b><small>${countIn(k)} ${t("items")}</small></a>`).join("");
-  $("#footCats").innerHTML = ["rods","reels","lines","lures","squid","hooks"].map(k => `<li><a href="#shop" data-cat="${k}">${esc(catName(k))}</a></li>`).join("");
+  $("#cats").innerHTML = Object.keys(CATS).map(k => `<a class="cat" href="#shop" data-cat="${k}"><span class="pic"><img src="images/cats/${k}.jpg" alt="" loading="lazy"></span><b>${catName(k)}</b><small>${countIn(k)} ${t("items")}</small></a>`).join("");
+  $("#footCats").innerHTML = ["rods","spin","cast","lines","lures","hooks"].map(k => `<li><a href="#shop" data-cat="${k}">${esc(catName(k))}</a></li>`).join("");
   const counts = {};
-  PRODUCTS.forEach(p => counts[p[2]] = (counts[p[2]] || 0) + 1);
+  PRODUCTS.forEach(p => { if (p.b) counts[p.b] = (counts[p.b] || 0) + 1; });
   const top = Object.keys(counts).sort((a,b) => counts[b] - counts[a]).slice(0, 8);
   $("#brands").innerHTML = top.map(b => `<a class="bchip" href="#shop" data-brand="${esc(b)}"><b>${esc(b)}</b><span>${counts[b]} ${t("items")}</span></a>`).join("");
-  const sq = PRODUCTS.filter(p => p[1] === "squid");
-  $("#prN").textContent = sq.length;
-  const sb = [...new Set(sq.map(p => p[2]))];
-  $("#prD").textContent = t("prD").replace("{b}", sb.slice(0,-1).join(", ") + (lang === "bm" ? " dan " : " and ") + sb.slice(-1));
-  $("#heroCount").textContent = PRODUCTS.length;
+  $("#prN").textContent = counts["Decoy"] || 0;
+  $("#prD").textContent = t("prD");
+  $("#heroCount").textContent = PRODUCTS.filter(inStock).length;
   renderDisplay(); renderHero();
 }
 
@@ -779,9 +750,9 @@ function renderHome(){
 let heroI = 0, heroTimer;
 function renderHero(){
   const p = byId.get(HERO[heroI]);
-  $("#heroCard").innerHTML = `<button type="button" class="pic" data-view="${p[0]}" aria-label="${esc(p[3])}"><img src="${dimg(p[0])}" alt="" width="600" height="600"></button>
-    <span class="brand">${esc(p[2])}</span><span class="name">${esc(p[3])}</span><span class="price">${t("price")}</span>
-    <div class="row2"><button type="button" class="btn dark sm" data-add="${p[0]}">${t("add")}</button><a class="btn line sm" href="${waLink(t("interested") + p[2] + " " + p[3])}" target="_blank" rel="noopener" aria-label="${t("askWa")}"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></a></div>
+  $("#heroCard").innerHTML = `<button type="button" class="pic" data-view="${p.id}" aria-label="${esc(full(p))}">${pic(p)}</button>
+    <span class="brand">${esc(p.b)}</span><span class="name">${esc(p.t)}</span>${priceTag(p)}
+    <div class="row2">${buyBtn(p)}</div>
     <div class="dots">${HERO.map((id,i) => `<button type="button" data-hero="${i}" aria-label="${i+1}" aria-pressed="${i === heroI}"></button>`).join("")}</div>`;
 }
 function heroAuto(){
@@ -791,73 +762,99 @@ function heroAuto(){
 }
 
 /* ---------- featured gear ---------- */
-let dcat = "reels";
+let dcat = "spin";
+const card = p => `
+    <article class="card${inStock(p) ? "" : " out"}">
+      <button type="button" class="thumb" data-view="${p.id}" aria-label="${esc(full(p))}">${pic(p, "", 'loading="lazy" width="640" height="640"')}</button>
+      ${inStock(p) ? "" : `<span class="soldtag">${t("sold")}</span>`}
+      <span class="brand">${esc(p.b)}</span><h3 class="name">${esc(p.t)}</h3>
+      ${priceTag(p)}
+      ${buyBtn(p)}
+    </article>`;
 function renderDisplay(){
   $("#dtabs").innerHTML = Object.keys(DISPLAY).map(k => `<button type="button" class="pill" data-dcat="${k}" aria-pressed="${dcat === k}">${esc(catName(k))}</button>`).join("");
-  $("#dgrid").innerHTML = DISPLAY[dcat].map(id => { const p = byId.get(id); return `
-    <article class="card">
-      <button type="button" class="thumb" data-view="${id}" aria-label="${esc(p[3])}"><img src="${dimg(id)}" alt="" loading="lazy" width="600" height="600"></button>
-      <button type="button" class="heart" data-add="${id}" aria-label="${t("add")}">${HEART}</button>
-      <span class="brand">${esc(p[2])}</span><h3 class="name">${esc(p[3])}</h3>
-      <span class="price">${t("price")}</span>
-      <a class="btn line sm" href="${waLink(t("interested") + p[2] + " " + p[3])}" target="_blank" rel="noopener">${t("askWa")}</a>
-    </article>`; }).join("");
+  $("#dgrid").innerHTML = DISPLAY[dcat].map(id => card(byId.get(id))).join("");
   const all = $("#dall");
   all.dataset.cat = dcat;
   all.innerHTML = `<span>${t("viewAll")}: ${esc(catName(dcat))} (${countIn(dcat)})</span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
 }
 
 /* ---------- shop ---------- */
+const FEATURED = new Map(Object.values(DISPLAY).flat().map((id,i) => [id, i]));
+const CATORDER = Object.keys(CATS);
 function matches(){
-  const q = filter.q.trim().toLowerCase();
-  return PRODUCTS.filter(p =>
-    (filter.cat === "all" || p[1] === filter.cat || (GROUPS[filter.cat] || []).includes(p[1])) &&
-    (filter.brand === "all" || p[2] === filter.brand) &&
-    (!q || (p[2] + " " + p[3] + " " + catName(p[1])).toLowerCase().includes(q)));
+  const words = filter.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const rank = p => (inStock(p) ? 0 : 1e6) + (FEATURED.has(p.id) ? FEATURED.get(p.id) % 5 * 10 : 1e3) + CATORDER.indexOf(p.c);
+  const by = {"0":(a,b) => rank(a) - rank(b), "1":(a,b) => low(a) - low(b), "2":(a,b) => low(b) - low(a)}[filter.sort];
+  return PRODUCTS.filter(p => {
+    if (filter.cat !== "all" && p.c !== filter.cat || filter.brand !== "all" && p.b !== filter.brand) return false;
+    const hay = (full(p) + " " + catName(p.c) + " " + p.o.map(o => o[0]).join(" ")).toLowerCase();
+    return words.every(w => hay.includes(w));
+  }).sort(by);
 }
 function renderShop(){
   $("#pills").innerHTML = ["all", ...Object.keys(CATS)].map(k => {
     const n = k === "all" ? PRODUCTS.length : countIn(k);
     return `<button type="button" class="pill" data-pill="${k}" aria-pressed="${filter.cat === k}">${k === "all" ? t("all") : catName(k)}<em>${n}</em></button>`;
   }).join("");
-  const brands = [...new Set(PRODUCTS.map(p => p[2]))].sort();
+  const brands = [...new Set(PRODUCTS.map(p => p.b).filter(Boolean))].sort();
   $("#brandSel").innerHTML = `<option value="all">${t("allBrands")}</option>` + brands.map(b => `<option ${filter.brand === b ? "selected" : ""}>${esc(b)}</option>`).join("");
+  $("#sortSel").innerHTML = [0,1,2].map(i => `<option value="${i}" ${filter.sort === String(i) ? "selected" : ""}>${t("s" + i)}</option>`).join("");
+  $("#sortSel").setAttribute("aria-label", t("sort"));
   renderGrid();
 }
 function renderGrid(){
   const found = matches();
   $("#count").textContent = `${found.length} ${t(found.length === 1 ? "item" : "items")}`;
-  $("#grid").innerHTML = found.slice(0, shown).map(p => `
-    <article class="card">
-      <button type="button" class="thumb" data-view="${p[0]}" aria-label="${esc(p[3])}"><img src="${img(p)}" alt="" loading="lazy" width="640" height="640"></button>
-      <span class="brand">${esc(p[2])}</span><h3 class="name">${esc(p[3])}</h3>
-      <span class="price">${t("price")}</span>
-      <button type="button" class="btn dark sm" data-add="${p[0]}">${t("add")}</button>
-    </article>`).join("") || `<p class="empty card-s">${t("none")}</p>`;
+  $("#grid").innerHTML = found.slice(0, shown).map(card).join("") || `<p class="empty card-s">${t("none")}</p>`;
   $("#moreBtn").hidden = found.length <= shown;
 }
 
-/* ---------- enquiry list ---------- */
-function save(){ store.set("ks_list", JSON.stringify(list)); $("#badge").textContent = Object.values(list).reduce((a,b) => a+b, 0); }
-function renderList(){
-  const ids = Object.keys(list).filter(id => byId.has(+id));
-  $("#dbody").innerHTML = !ids.length
-    ? `<p>${t("empty")}</p><a class="btn dark" href="#shop" data-cat="all" data-close>${t("browse")}</a>`
-    : ids.map(id => { const p = byId.get(+id); return `
-        <div class="item"><img src="${img(p)}" alt=""><div><span class="brand">${esc(p[2])}</span><div class="name">${esc(p[3])}</div></div>
-        <div class="qty"><button type="button" data-qty="${id}" data-d="-1" aria-label="${t("remove")}">&minus;</button>${list[id]}<button type="button" data-qty="${id}" data-d="1" aria-label="+">+</button></div></div>`; }).join("")
-      + `<div><label for="eName">${t("yourName")}</label><input class="field" id="eName" autocomplete="name"></div><button type="button" class="btn dark wide" id="sendBtn">${t("prepare")}</button>`;
+/* ---------- order list ---------- */
+function save(){ store.set("ks_order", JSON.stringify(list)); $("#badge").textContent = orderLines().reduce((a,l) => a + l.q, 0); }
+let area = "west", buyer = "";
+function totals(){
+  const sub = orderLines().reduce((a,l) => a + l.price * l.q, 0);
+  const del = area === "east" ? null : sub > FREE_OVER ? 0 : DELIVERY_RM;
+  return {sub, del, delText: del === null ? t("confirm") : del ? RM(del) : t("free")};
 }
+function orderText(){
+  const s = totals();
+  const rows = orderLines().map((l,i) => `${i+1}. ${full(l.p)}${l.label ? `\n   ${t("option")}: ${l.label}` : ""}\n   ${l.q} x ${RM(l.price)} = ${RM(l.price * l.q)}`);
+  return `${t("hello")}\n\n${rows.join("\n")}\n\n${t("sub")}: ${RM(s.sub)}\n${t("deliv")} (${t(area)}): ${s.delText}${s.del === null ? "" : `\n${t("total")}: ${RM(s.sub + s.del)}`}${buyer ? `\n\n${t("name")}: ${buyer}` : ""}`;
+}
+function renderList(){
+  const L = orderLines(), s = totals();
+  $("#dbody").innerHTML = !L.length
+    ? `<p>${t("empty")}</p><a class="btn dark" href="#shop" data-cat="all" data-close>${t("browse")}</a>`
+    : L.map(l => `
+        <div class="item">${pic(l.p)}<div><span class="brand">${esc(l.p.b)}</span><div class="name">${esc(l.p.t)}</div>${l.label ? `<div class="opt">${esc(l.label)}</div>` : ""}<div class="lp">${RM(l.price * l.q)}</div></div>
+        <div class="qty"><button type="button" data-qty="${esc(l.k)}" data-d="-1" aria-label="${t("remove")}">&minus;</button>${l.q}<button type="button" data-qty="${esc(l.k)}" data-d="1" aria-label="+">+</button></div></div>`).join("")
+      + `<div><label for="eName">${t("yourName")}</label><input class="field" id="eName" autocomplete="name" value="${esc(buyer)}"></div>
+        <div><label for="eArea">${t("area")}</label><select class="field" id="eArea"><option value="west">${t("west")}</option><option value="east" ${area === "east" ? "selected" : ""}>${t("east")}</option></select></div>
+        <div class="sum"><div><span>${t("sub")}</span><span>${RM(s.sub)}</span></div><div><span>${t("deliv")}</span><span>${s.delText}</span></div>${s.del === null ? "" : `<div class="tot"><span>${t("total")}</span><span>${RM(s.sub + s.del)}</span></div>`}</div>
+        <a class="btn dark wide" id="sendBtn" target="_blank" rel="noopener" href="${esc(waLink(orderText()))}">${t("order")}</a>
+        <button type="button" class="btn line wide" id="copyOrder">${t("copy")}</button><p class="note">${t("note")}</p>`;
+}
+$("#dbody").addEventListener("input", e => {
+  if (e.target.id === "eName") { buyer = e.target.value.trim(); $("#sendBtn").href = waLink(orderText()); }
+  if (e.target.id === "eArea") { area = e.target.value; renderList(); $("#eArea").focus(); }
+});
 function showMessage(text){
   const wa = WHATSAPP_NUMBER ? `<a class="btn dark wide" target="_blank" rel="noopener" href="${waLink(text)}">${t("openWa")}</a>` : `<p class="note">${t("noNumber")}</p>`;
   openInfo(t("msgT"), `<textarea class="field" id="msgBox" rows="9" readonly>${esc(text)}</textarea><button type="button" class="btn line wide" id="copyBtn">${t("copy")}</button>${wa}`);
 }
 function openInfo(title, html){ $("#iTitle").textContent = title; $("#iBody").innerHTML = html; $("#info").showModal(); }
 function openView(id){
-  const p = byId.get(id);
-  $("#mCat").textContent = catName(p[1]);
-  $("#mBody").innerHTML = `<img src="${img(p)}" alt="${esc(p[3])}"><div><span class="brand">${esc(p[2])}</span><h2>${esc(p[3])}</h2><p class="price">${t("price")}</p>
-    <div class="acts"><button type="button" class="btn dark" data-add="${p[0]}">${t("add")}</button><a class="btn line" target="_blank" rel="noopener" href="${waLink(t("interested") + p[2] + " " + p[3])}">${t("askWa")}</a></div></div>`;
+  const p = byId.get(id), first = Math.max(0, p.o.findIndex(o => o[2])), many = p.o.length > 1;
+  const varied = new Set(p.o.map(o => o[1])).size > 1;
+  $("#mCat").textContent = catName(p.c);
+  $("#mBody").innerHTML = `${pic(p, full(p))}<div><span class="brand">${esc(p.b)}</span><h2>${esc(p.t)}</h2><p class="price" id="mPrice">${RM(p.o[first][1])}</p>
+    ${many ? `<label for="mOpt">${t("choose")}</label><select class="field" id="mOpt">${p.o.map((o,i) => `<option value="${i}" ${i === first ? "selected" : ""} ${o[2] ? "" : "disabled"}>${esc(o[0])}${varied ? " - " + RM(o[1]) : ""}${o[2] ? "" : " (" + t("sold") + ")"}</option>`).join("")}</select>` : inStock(p) ? "" : `<p class="note">${t("sold")}</p>`}
+    <div class="acts">${inStock(p) ? `<button type="button" class="btn dark" id="mAdd" data-add="${p.id}|${first}">${t("add")}</button><a class="btn line" id="mAsk" target="_blank" rel="noopener">${t("askWa")}</a>` : buyBtn(p)}</div></div>`;
+  const ask = () => { if (!$("#mAsk")) return; const o = p.o[$("#mOpt") ? +$("#mOpt").value : first]; $("#mAsk").href = waLink(t("interested") + full(p) + (o[0] ? " (" + o[0] + ")" : "")); };
+  if ($("#mOpt")) $("#mOpt").onchange = e => { const n = +e.target.value; $("#mPrice").textContent = RM(p.o[n][1]); if ($("#mAdd")) $("#mAdd").dataset.add = p.id + "|" + n; ask(); };
+  ask();
   $("#modal").showModal();
 }
 let toastTimer;
@@ -874,7 +871,7 @@ function applyLang(){
     if (!original.has(el)) original.set(el, el.innerHTML);
     el.innerHTML = (lang === "bm" && BM_UI[el.dataset.i18n]) || original.get(el);
   });
-  const nums = {pk4s:new Set(PRODUCTS.map(p => p[2])).size};
+  const nums = {pk4s:new Set(PRODUCTS.map(p => p.b).filter(Boolean)).size};
   Object.entries(nums).forEach(([k,n]) => $$(`[data-i18n="${k}"]`).forEach(el => el.innerHTML = el.innerHTML.replace(/\d+/, n)));
   $$("[data-i18n-ph]").forEach(el => el.placeholder = t(el.dataset.i18nPh));
   $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
@@ -903,23 +900,22 @@ document.addEventListener("click", e => {
   if (d.lang) { lang = d.lang; store.set("ks_lang", lang); applyLang(); }
   else if (d.scroll) { e.preventDefault(); go("home"); scrollToId(d.scroll); }
   else if (d.faq) { e.preventDefault(); go("contact"); scrollToId(d.faq); }
-  else if (d.cat || d.brand) { e.preventDefault(); filter = {cat:d.cat || "all", brand:d.brand || "all", q:""}; shown = 24; $("#q").value = ""; renderShop(); go("shop"); }
+  else if (d.cat || d.brand) { e.preventDefault(); filter = {cat:d.cat || "all", brand:d.brand || "all", q:"", sort:"0"}; shown = 24; $("#q").value = ""; renderShop(); go("shop"); }
   else if (el.id === "joinBtn") joinLink();
   else if (el.tagName === "A" && el.getAttribute("href")?.startsWith("#")) { e.preventDefault(); go(el.getAttribute("href").slice(1)); }
   else if (d.dcat) { dcat = d.dcat; renderDisplay(); $(`[data-dcat="${dcat}"]`).focus(); }
   else if (d.hero) { heroI = +d.hero; renderHero(); heroAuto(); }
   else if (d.pill) { filter.cat = d.pill; shown = 24; renderShop(); }
-  else if (d.view) openView(+d.view);
+  else if (d.view) openView(d.view);
   else if (d.add) { list[d.add] = (list[d.add] || 0) + 1; save(); toast(t("added")); }
   else if (d.qty) { list[d.qty] += +d.d; if (list[d.qty] < 1) delete list[d.qty]; save(); renderList(); }
   else if (el.id === "moreBtn") { shown += 24; renderGrid(); }
   else if (el.id === "listBtn") { renderList(); $("#drawer").showModal(); }
   else if (el.id === "searchBtn") { go("shop"); $("#q").focus(); }
   else if (el.id === "menuBtn") { const open = $("#nav").classList.toggle("open"); el.setAttribute("aria-expanded", open); }
-  else if (el.id === "sendBtn") {
-    const lines = Object.keys(list).map((id,i) => { const p = byId.get(+id); return `${i+1}. ${p[2]} ${p[3]} x${list[id]}`; });
-    const name = $("#eName").value.trim();
-    showMessage(`${t("hello")}\n\n${lines.join("\n")}${name ? `\n\n${t("name")}: ${name}` : ""}`);
+  else if (el.id === "copyOrder") {
+    const text = orderText();
+    navigator.clipboard ? navigator.clipboard.writeText(text).then(() => toast(t("copied")), () => showMessage(text)) : showMessage(text);
   }
   else if (el.id === "copyBtn") {
     const box = $("#msgBox"), fallback = () => { box.select(); toast(t("selectCopy")); };
@@ -929,6 +925,7 @@ document.addEventListener("click", e => {
 $$("dialog").forEach(d => d.addEventListener("click", e => { if (e.target === d) d.close(); }));
 $("#q").addEventListener("input", e => { filter.q = e.target.value; shown = 24; renderGrid(); });
 $("#brandSel").addEventListener("change", e => { filter.brand = e.target.value; shown = 24; renderGrid(); });
+$("#sortSel").addEventListener("change", e => { filter.sort = e.target.value; shown = 24; renderGrid(); });
 $("#contactForm").addEventListener("submit", e => {
   e.preventDefault();
   const phone = $("#cPhone").value.trim();
